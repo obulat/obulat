@@ -406,6 +406,10 @@ h3{margin:var(--s2) 0 calc(-1*var(--s2));font-size:19px;font-weight:700}
 .msq{min-height:220px;display:grid;place-items:center;width:100%}
 .msq .word{font-size:clamp(40px,6vw,64px)}
 .bfig svg{max-width:340px}
+.bart svg{display:block;width:100%;max-width:340px;max-height:72vh;margin:0 auto}
+.bart .org{opacity:1}
+.bart .focus .org:not(.sel):not(.base){opacity:.3}
+.bart .org.sel{filter:drop-shadow(0 0 14px #fff) drop-shadow(0 0 10px var(--brand))}
 .spinx{transform-box:fill-box;transform-origin:50% 50%;animation:spinx 8s linear infinite}
 @keyframes spinx{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
 @media(max-width:899px){.tstage{grid-template-columns:minmax(0,1fr)}.tfig>svg{max-height:60svh}}
@@ -2821,21 +2825,15 @@ $('#tp-matter').addEventListener('input',e=>{if(e.target.id==='m-temp')mSetTemp(
 /* ---------- topic: human body and DNA ---------- */
 const BV={mode:'organs',sel:'',find:null,dz:0};
 const ORGS_B=Object.keys(BODY);
-function bodySVG(){const G=(id,inner,extra='')=>`<g class="org${BV.sel===id&&BV.mode==='organs'?' sel':''}" data-b="${id}" ${extra}>${inner}</g>`;
-  return `<svg viewBox="0 0 300 520" role="img" class="bsvg${BV.sel&&BV.mode==='organs'?' focus':''}">
-   ${G('skin',`<path d="M150 20a50 50 0 0 1 50 50c0 25-12 42-26 50h40c22 0 34 14 36 36l14 140c2 14-18 18-22 4l-18-120v320c0 14-22 14-24 0l-16-170h-8l-16 170c-2 14-24 14-24 0V180l-18 120c-4 14-24 10-22-4l14-140c2-22 14-36 36-36h40c-14-8-26-25-26-50a50 50 0 0 1 50-50z" fill="#ffe8cc" stroke="#e8590c" stroke-width="4"/>`,'style="pointer-events:stroke"')}
-   ${G('muscles',`<path d="M74 170l-8 70c10 6 20 4 24-6l6-66zM226 170l8 70c-10 6-20 4-24-6l-6-66zM118 360l4 90h22l2-90zM182 360l-4 90h-22l-2-90z" fill="#ffa8a8" stroke="#c92a2a" stroke-width="2.5"/>`)}
-   ${G('bones',`<path d="M128 150h44M124 162q26 6 52 0M122 174q28 6 56 0M122 186q28 6 56 0M124 198q26 6 52 0M150 140v160M120 300h60M134 300v160M166 300v160M84 160l-12 110M216 160l12 110" fill="none" stroke="#f8f9fa" stroke-width="7" stroke-linecap="round"/><path d="M128 150h44M124 162q26 6 52 0M122 174q28 6 56 0M122 186q28 6 56 0M124 198q26 6 52 0M150 140v160M120 300h60M134 300v160M166 300v160M84 160l-12 110M216 160l12 110" fill="none" stroke="#adb5bd" stroke-width="2.5" stroke-linecap="round"/>`)}
-   ${G('brain',`<path d="M112 58c0-24 18-36 38-36s38 12 38 36c0 6-4 10-10 10h-56c-6 0-10-4-10-10z" fill="#fcc2d7" stroke="#c2255c" stroke-width="3"/><path d="M130 40q6 8 0 16M150 32q6 10 0 22M170 40q-6 8 0 16" fill="none" stroke="#c2255c" stroke-width="2"/>`)}
-   ${G('eyes',`<circle cx="134" cy="82" r="8" fill="#fff" stroke="#1c7ed6" stroke-width="3"/><circle cx="166" cy="82" r="8" fill="#fff" stroke="#1c7ed6" stroke-width="3"/><circle cx="134" cy="82" r="3.5" fill="#1c7ed6"/><circle cx="166" cy="82" r="3.5" fill="#1c7ed6"/>`)}
-   ${G('ears',`<path d="M100 72q-12 10 0 26M200 72q12 10 0 26" fill="#ffd8a8" stroke="#e8590c" stroke-width="5" stroke-linecap="round"/>`)}
-   ${G('lungs',`<path d="M140 150c-26 0-34 30-34 60s8 40 20 40 16-8 16-30v-60c0-6-2-10-2-10zM160 150c26 0 34 30 34 60s-8 40-20 40-16-8-16-30v-60c0-6 2-10 2-10z" fill="#ffc9c9" stroke="#e03131" stroke-width="3"/>`)}
-   ${G('heart',`<path d="M160 196c0-10 14-14 20-4 6-10 20-6 20 4 0 14-20 24-20 30 0-6-20-16-20-30z" fill="#e03131" stroke="#a61e1e" stroke-width="2"/>`)}
-   ${G('liver',`<path d="M110 256c20-12 60-12 66 0 2 10-10 18-30 20-20 2-40 0-38-20z" fill="#a0522d" stroke="#6b2f12" stroke-width="2.5"/>`)}
-   ${G('stomach',`<path d="M172 258c18-4 28 8 26 22-2 16-18 24-34 20-8-2-10-10-4-14 10-4 16-8 14-16-2-6-10-8-2-12z" fill="#ffa94d" stroke="#d9480f" stroke-width="2.5"/>`)}
-   ${G('kidneys',`<path d="M116 296c-8 2-10 18-2 24 6 4 12-2 10-8-2-6 2-10-8-16zM184 296c8 2 10 18 2 24-6 4-12-2-10-8 2-6-2-10 8-16z" fill="#c92a2a" stroke="#7d1414" stroke-width="2"/>`)}
-   ${G('intestines',`<path d="M124 310q26-10 52 0q8 10-6 16q-20 6-40 0q-12 8 0 16q20 8 44 0q10 8-2 16q-24 8-46 0" fill="none" stroke="#f783ac" stroke-width="9" stroke-linecap="round"/>`)}
-  </svg>`}
+/* the body picture: Mikael Häggström's public-domain girl diagram, built into art/body.svg by tools/body-art.py */
+let BART=null;
+function bodySVG(){
+  if(BART===null){BART='';fetch('art/body.svg').then(r=>r.ok?r.text():Promise.reject()).then(t=>{BART=t;if(!$('#tp-body').hidden)renderBody()}).catch(()=>{BART=null})}
+  return `<div class="bart" role="img" aria-label="${esc(TL().organs)}">${BART||''}</div>`}
+function markBody(){const svg=$('#tp-body .bart svg');if(!svg)return;const on=BV.mode==='organs'&&BV.sel;
+  svg.classList.add('bsvg');svg.classList.toggle('focus',!!on);
+  svg.querySelectorAll('.org').forEach(g=>g.classList.toggle('sel',on&&g.dataset.b===BV.sel));
+  const s=on&&svg.querySelector(`.org[data-b="${BV.sel}"]`);if(s&&BV.sel!=='skin')svg.appendChild(s)}
 const DNAK=['body','cell','nucleus','chromosome','dna','gene'];
 function dnaArt(k){switch(k){
   case'body':return `<circle cx="150" cy="60" r="26" fill="#ffd8a8" stroke="#e8590c" stroke-width="3"/><rect x="120" y="90" width="60" height="90" rx="20" fill="#4dabf7"/><path d="M135 180v80M165 180v80" stroke="#495057" stroke-width="16" stroke-linecap="round"/><circle cx="150" cy="130" r="14" fill="none" stroke="#e03131" stroke-width="3" stroke-dasharray="4 4"/>`;
@@ -2854,7 +2852,7 @@ function bodyCard(){const t=TL(),li=LX();
    +factBox('b-e','',o.easy[li])+(S.sci?factBox('b-s',L().sciL,o.sci[li]):'')+`<div class="list">${ORGS_B.map(k=>`<button data-bs="${k}" aria-pressed="${k===BV.sel}">${esc(BODY[k].name[li])}</button>`).join('')}</div>`}
 function renderBody(){const t=TL();
   $('#tp-body').innerHTML=modeBar('b-modes',[['organs','heart-pulse',t.organs],['dna','dna',t.dnaZ],['find','microscope',t.bfind]],BV.mode)+
-   `<section class="tstage"><div class="tfig bfig">${bodyFigure()}</div><div class="tcard">${bodyCard()}</div></section>`}
+   `<section class="tstage"><div class="tfig bfig">${bodyFigure()}</div><div class="tcard">${bodyCard()}</div></section>`;markBody()}
 function bNewFind(){let q;do q=pick(ORGS_B);while(q===BV.find);BV.find=q}
 $('#tp-body').addEventListener('click',e=>{const t=TL();
   const mb=e.target.closest('#b-modes button');if(mb){BV.mode=mb.dataset.v;BV.sel='';if(BV.mode==='find')bNewFind();renderBody();return}
