@@ -392,6 +392,37 @@ h3{margin:var(--s2) 0 calc(-1*var(--s2));font-size:19px;font-weight:700}
 #tp-cells .cintro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:var(--s4)}
 @media(max-width:899px){#tp-cells .cstage{grid-template-columns:minmax(0,1fr)}#tp-cells .cfig svg{max-height:62svh}}
 @media(max-width:600px){#tp-cells .cfigs{grid-template-columns:minmax(0,1fr)}#tp-cells .choices button{font-size:16px}}
+/* Compare: the two cells side by side on every screen */
+#tp-cells .figs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3);align-items:end}
+#tp-cells .figs .cap{text-align:center;font-weight:700;margin-top:var(--s1)}
+#tp-cells .cmp .lk{min-height:40px;text-align:left;font-weight:600}
+/* phones: modes in one scrolling row, prompts before pictures, controls in tidy rows */
+@media(max-width:600px){
+  :root .cmodes,:root #tp-cells .cmodes,:root .tp .tmodes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .cmodes::-webkit-scrollbar{display:none}
+  :root .cmodes button,:root #tp-cells .cmodes button,:root .tp .tmodes button{flex:none;min-height:44px;padding:0 var(--s3)}
+  .cmodes button:last-child{margin-right:28px}
+}
+@media(max-width:899px){
+  #tp-cells .cstage.cprompt #c-card{order:-1}
+  #tp-cells .cstage.cfind{scroll-margin-top:var(--hdr,0px)}
+  #tp-cells .cstage.cfind #c-card{position:sticky;top:var(--hdr,0px);transition:top .25s;z-index:3;background:var(--bg);padding:var(--s2) 0;gap:var(--s1);box-shadow:0 8px 8px -8px rgba(0,0,0,.25)}
+  #tp-cells .cfind #c-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--s3)}
+  #tp-cells .cfind #c-card .row{grid-column:2;grid-row:1;margin:0}
+  #tp-cells .cfind #c-card .msg{grid-column:1/-1}
+  #tp-cells .cfind #c-card .prompt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--s2);padding:var(--s2) var(--s3)}
+  #tp-cells .cfind #c-card .word{font-size:clamp(26px,7vw,34px)}
+  #tp-cells .cfind #c-card .msg{min-height:1.4em;font-size:17px}
+  #tp-cells .cfind .cfig svg{max-height:calc(100svh - 230px)}
+  #tp-body .tstage:not(.bfind) .bart svg{max-height:calc(100svh - 420px)}
+  #tp-zoom [data-zi]{min-height:40px}
+  .sheet[data-p=lab] .vcap b{font-size:17px}.sheet[data-p=lab] .vcap{bottom:var(--s2);left:var(--s3)}
+  #tp-zoom .zctrl,#tp-matter .mrow{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);justify-items:stretch}
+  #tp-zoom .zctrl .zexp,#tp-matter .mrow input{grid-column:1/-1;grid-row:1}
+  #tp-zoom .zctrl .pill,#tp-matter .mrow .pill{justify-content:center}
+  #tp-matter .mrow input{width:100%;min-height:44px}
+  .zctrl .pill{min-width:52px;justify-content:center}
+}
 
 .tp .th{margin:0;font-size:clamp(26px,3.2vw,38px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
 .tp .tmodes{display:flex;flex-wrap:wrap;gap:var(--s2)}
@@ -516,6 +547,13 @@ h3{margin:var(--s2) 0 calc(-1*var(--s2));font-size:19px;font-weight:700}
 .xc.bad{background:var(--x-bad);color:var(--x-badink)}
 .xstage .tfig{padding:var(--s2)}
 .xdock{display:grid;gap:var(--s3);background:var(--bg)}
+@media(max-width:899px){
+  .rstage .tcard{position:fixed;left:0;right:0;bottom:0;z-index:20;gap:var(--s2);background:var(--bg);padding:var(--s2) max(16px,env(safe-area-inset-right,0px)) calc(var(--s2) + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:0 -6px 16px rgba(0,0,0,.12)}
+  .rstage .tcard .prompt>.qp{display:none}
+  .rstage .tcard .prompt{padding:0;background:none;gap:var(--s2)}
+  .rstage .msg{min-height:0}.rstage .msg:empty{display:none}
+  .rstage .bank{flex-wrap:nowrap;gap:6px}.rstage .bank button{flex:1 1 0;min-width:0;max-width:60px;height:52px;font-size:26px}
+}
 .xbar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:var(--s2);align-items:center;background:var(--soft);border-radius:var(--r3);padding:var(--s2)}
 .xnav{width:44px;height:52px;display:grid;place-items:center;border-radius:var(--r2);background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line)}
 .xnav .ic{width:24px;height:24px}
@@ -654,7 +692,8 @@ h3{margin:var(--s2) 0 calc(-1*var(--s2));font-size:19px;font-weight:700}
 
 @media(max-width:640px){.under{grid-template-columns:minmax(0,1fr)}.bigtile{width:84px;height:94px}.bigtile b{font-size:40px}.namecard{gap:var(--s4)}.quiz,.goal{grid-template-columns:minmax(0,1fr);padding:var(--s3) var(--s4)}.qbtns,.gb{grid-column:1;grid-row:auto;justify-content:flex-start;margin-top:var(--s2)}.fact{padding:var(--s4)}.grown section{padding:var(--s4)}.vrow{grid-template-columns:minmax(0,1fr) auto}.vrow b{grid-column:1/-1}}
 /* phones: in the building games the 3D model stays pinned at the top while the controls scroll under it */
-@media(max-width:899px){.sheet[data-p=build] .view,.sheet[data-p=mbuild] .view{position:sticky;top:var(--sbh);z-index:1;height:30svh;min-height:200px;box-shadow:0 6px 0 var(--bg)}.sheet[data-p=build] .vhint,.sheet[data-p=mbuild] .vhint{display:none}}
+@media(max-width:899px){.sheet[data-p=lab] .view{position:sticky;top:var(--sbh);z-index:1;height:30svh;min-height:200px;box-shadow:0 6px 0 var(--bg)}.sheet[data-p=lab] .vhint,#lab-title{display:none}
+.sheet[data-p=build] .view,.sheet[data-p=mbuild] .view{position:sticky;top:var(--sbh);z-index:1;height:30svh;min-height:200px;box-shadow:0 6px 0 var(--bg)}.sheet[data-p=build] .vhint,.sheet[data-p=mbuild] .vhint{display:none}}
 @media(max-width:640px){.build .bigtile,.made .bigtile{width:64px;height:72px}.made .bigtile b{font-size:30px}.made .bigtile small{font-size:13px;top:4px;left:6px}.made .name{font-size:34px}
   .panel h2{font-size:26px}.step{grid-template-columns:minmax(0,1fr) 56px 56px 56px;padding-left:var(--s3)}.step button{height:52px}.step b{font-size:26px}
   .atomb{width:66px;height:66px;font-size:22px}.atomb small{font-size:11px;max-width:58px}.palette{gap:var(--s2)}
@@ -664,7 +703,9 @@ h3{margin:var(--s2) 0 calc(-1*var(--s2));font-size:19px;font-weight:700}
 @media(max-width:640px){.sheet[data-p=build] .vcap span,.sheet[data-p=mbuild] .vcap span{display:none}.sheet[data-p=build] .vcap b,.sheet[data-p=mbuild] .vcap b{font-size:17px}.sheet[data-p=build] .vcap,.sheet[data-p=mbuild] .vcap{bottom:var(--s2);left:var(--s3)}
   .sheet[data-p=build] .panel h2,.sheet[data-p=mbuild] .panel h2{display:none}.build .bmsg:empty{display:none}
   .build .goal,.quiz{grid-template-columns:minmax(0,1fr) auto}.build .gb,.quiz .qbtns{grid-column:2;grid-row:1/3;margin-top:0;flex-direction:column;align-items:stretch}
-.quiz .qword{font-size:34px}}
+.quiz .qword{font-size:34px}
+  .quiz{grid-template-columns:minmax(0,1fr);padding:var(--s2) var(--s3)}.quiz .qp{font-size:14px}.quiz .qword{font-size:30px;line-height:1.1}
+  .quiz .qbtns{grid-column:1;grid-row:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--s2)}.quiz .qbtns .pill{min-height:44px;padding:0 var(--s3)}}
 @media(max-width:899px){.sheet,.sheet.barup{--sbh:8px}.sheet .sbar,.sheet.barup .sbar{position:relative;transform:none}}
 @media(max-width:1180px){.top .tabs button:not([aria-pressed=true]) span{display:none}}
 /* phones: title and controls on one row, all topic icons on a full-width row under them; game chips scroll sideways */
@@ -672,7 +713,7 @@ h3{margin:var(--s2) 0 calc(-1*var(--s2));font-size:19px;font-weight:700}
   .top .tabs{order:2;flex:1 0 100%;-webkit-mask-image:none;mask-image:none}.top .tabs button{flex:1;justify-content:center;padding:0}.top .tabs button span{display:none}.top .tabs button:last-child{margin-right:0}
   .shelf{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px)}}
 @media(max-width:600px){.top{padding-top:calc(env(safe-area-inset-top,0px) + var(--s2));padding-bottom:var(--s2)}.lang .ic{display:none}.stars{padding:0 var(--s2)}
-  .hcard{padding:var(--s3)}.hcard .it{font-size:21px}.hcard .em{width:44px;height:44px}}
+  .hcard{padding:var(--s3)}.hcard .it{font-size:min(21px,5vw);overflow-wrap:anywhere}.hcard .em{width:44px;height:44px}}
 @media(max-width:760px){.key{justify-self:start;max-width:calc(100vw - 2*max(4vw,16px) - 2*41px - 14px);gap:var(--s2);padding:0}.kf{max-width:100%}}
 @media(max-width:600px){.lf{display:none}.ls{display:inline}.topin{gap:var(--s2)}.ctrls{gap:6px}.shelf{gap:var(--s2)}}
 @media(max-width:420px){#t-back{display:none}#back{width:44px;padding:0}.sl button{padding:0 10px}.sbar{gap:6px}}
@@ -2609,6 +2650,7 @@ function cCard(){
 }
 function cIntro(){const i=cli();$('#c-intro').innerHTML=CELLT.what?factBox('c-iwhat',CELLT.whatT[i],CELLT.what[i])+factBox('c-ilook',CELLT.lookT[i],CELLT.look[i]):''}
 function renderCells(){const t=LC();
+  const st=$('#tp-cells .cstage');st.classList.toggle('cprompt',CV.view==='find'||CV.view==='sort');st.classList.toggle('cfind',CV.view==='find');
   ['animal','plant','compare','find','sort'].forEach(k=>$('#cm-'+k).textContent=t[k]);
   ['animal','plant','compare','find','sort'].forEach(k=>$('#cm-'+k).textContent=t[k]);
   document.querySelectorAll('#c-modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===CV.view));
@@ -2619,6 +2661,7 @@ function cNewSort(){let q;do q=CORGS[Math.floor(Math.random()*CORGS.length)].id;
 
 /* ---------- events ---------- */
 $('#c-modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;CV.view=b.dataset.v;
+  if((CV.view==='find'||CV.view==='sort')&&innerWidth<900)requestAnimationFrame(()=>$('#tp-cells .cstage').scrollIntoView({block:'start',behavior:'smooth'}));
   if(CV.view==='animal'||CV.view==='plant'){CV.cell=CV.view;CV.sel=''}
   if(CV.view==='find'){cNewFind()}if(CV.view==='sort'){cNewSort()}renderCells()});
 $('#c-fig').addEventListener('click',e=>{const o=e.target.closest('.org');if(!o)return;const id=o.dataset.o;
@@ -2657,6 +2700,9 @@ const TL=()=>TT[S.lang],LX=()=>({en:0,ru:1,tr:2})[S.lang];
 const tw=a=>a?a[LX()]:'';
 const nf=n=>Number(n).toLocaleString({en:'en-GB',ru:'ru-RU',tr:'tr-TR'}[S.lang]);
 const bigWord=w=>`<div class="word${useSyl()?' sy':''}">${useSyl()?sylText(w):esc(w)}</div>`;
+/* a mode bar that scrolls sideways on phones: keep the chosen mode in view after it re-renders */
+function showMode(){document.querySelectorAll('.cmodes').forEach(n=>{const b=n.querySelector('[aria-pressed=true]');if(b&&n.scrollWidth>n.clientWidth)n.scrollLeft=Math.max(0,b.offsetLeft-n.offsetLeft-40)})}
+document.addEventListener('click',e=>{if(e.target.closest('.cmodes button'))requestAnimationFrame(showMode)});
 const modeBar=(id,items,cur)=>`<nav class="cmodes tmodes" id="${id}">${items.map(([k,icn,lab])=>`<button data-v="${k}" aria-pressed="${k===cur}"><svg class="ic" aria-hidden="true"><use href="#i-${icn}"/></svg><span>${esc(lab)}</span></button>`).join('')}</nav>`;
 const tStar=n=>{S.stars+=n;save();progress();toast('★ +'+n)};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -2728,17 +2774,20 @@ function spaceFigure(){
       g+=`<g class="org${SPV.moonSel===i?' sel':''}" data-ph="${i}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#343a40"/>${i===0?'':i===4?`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff3bf"/>`:`<path d="${d}" fill="#fff3bf"/>`}<text class="lbl" x="${cx}" y="${cy+r+18}" text-anchor="middle" style="font-size:13px">${SPACET.phases[li][i].split(" ").map((w,j)=>`<tspan x="${cx}" dy="${j?15:0}">${esc(w)}</tspan>`).join("")}</text></g>`}
     return `<svg viewBox="0 0 400 270" role="img"><rect width="400" height="270" fill="#0b0e22" rx="10"/>${g}</svg>`}
   return''}
+/* planet names as buttons: the small planets are only a few pixels wide on a phone */
+function plList(abc){const li=LX(),ps=abc?[...PLANETS].sort((a,b)=>SPACE[a].name[li].localeCompare(SPACE[b].name[li])):PLANETS;
+  return `<div class="list">${ps.map(p=>`<button data-p="${p}" aria-pressed="${p===SPV.sel}"${abc&&SPV.order.includes(p)?' disabled':''}>${esc(SPACE[p].name[li])}</button>`).join('')}</div>`}
 function spaceCard(){
   const t=TL(),li=LX();
-  if(SPV.mode==='order'){const n=SPV.order.length;return `<div class="prompt"><span class="qp">${esc(t.orderP)}</span><div class="word">${n} / 8</div></div><div class="msg" id="sp-msg"></div>${n===8?`<button class="pill alt" id="sp-again">${esc(t.next)}</button>`:''}`}
+  if(SPV.mode==='order'){const n=SPV.order.length;return `<div class="prompt"><span class="qp">${esc(t.orderP)}</span><div class="word">${n} / 8</div></div><div class="msg" id="sp-msg"></div>${n===8?`<button class="pill alt" id="sp-again">${esc(t.next)}</button>`:plList(true)}`}
   if(SPV.mode==='daynight')return factBox('sp-t',SPACET.dayT[li],SPACET.day[li]);
   if(SPV.mode==='seasons')return factBox('sp-t',SPACET.seasonT[li],SPACET.season[li]);
   if(SPV.mode==='moon')return factBox('sp-t',SPACET.moonT[li],SPACET.moon[li]);
-  if(!SPV.sel)return `<div class="prompt"><div class="word" style="font-size:clamp(24px,3vw,32px)">${esc(t.tapPlanet)}</div></div>`+factBox('sp-t',SPACET.sysT[li],SPACET.sys[li]);
+  if(!SPV.sel)return `<div class="prompt"><div class="word" style="font-size:clamp(24px,3vw,32px)">${esc(t.tapPlanet)}</div></div>`+plList()+factBox('sp-t',SPACET.sysT[li],SPACET.sys[li]);
   const p=SPACE[SPV.sel],row=(k,v)=>`<div><span>${esc(k)}</span><b>${v}</b></div>`;
   return `<div class="prompt">${bigWord(p.name[li])}<div class="job"><b>${esc(p.nick[li])}</b></div><div class="row"><button class="pill" data-say="${esc(p.name[li])}"><svg class="ic" aria-hidden="true"><use href="#i-volume-2"/></svg>${esc(L().listen)}</button></div></div>
    <div class="stats">${row(t.dia,nf(p.d)+' '+t.km)}${p.au?row(t.dist,nf(Math.round(p.au*149.6))+' '+t.mkm):''}${row(t.dayL,(p.day>=48?nf(Math.round(p.day/24))+' '+t.days:nf(Math.round(p.day*10)/10)+' '+t.hrs))}${p.year?row(t.yearL,nf(Math.round(p.year*10)/10)+' '+t.days):''}${row(t.moonsL,nf(p.moons))}${row(t.tempL,(p.temp>0?'+':'')+p.temp+' °C')}</div>
-   ${factBox('sp-e','',p.easy[li])}${S.sci?factBox('sp-s',L().sciL,p.sci[li]):''}`}
+   ${factBox('sp-e','',p.easy[li])}${S.sci?factBox('sp-s',L().sciL,p.sci[li]):''}${plList()}`}
 function renderSpace(){const t=TL();
   $('#tp-space').innerHTML=modeBar('sp-modes',[['planets','orbit',t.planets],['daynight','sun',t.daynight],['seasons','leaf',t.seasons],['moon','moon',t.moon],['order','rocket',t.order]],SPV.mode)+
    `<section class="tstage"><div class="tfig" id="sp-fig">${spaceFigure()}</div><div class="tcard">${spaceCard()}</div></section>`}
@@ -2968,10 +3017,10 @@ let BART=null;
 function bodySVG(){
   if(BART===null){BART='';fetch('art/body.svg').then(r=>r.ok?r.text():Promise.reject()).then(t=>{BART=t;if(!$('#tp-body').hidden)renderBody()}).catch(()=>{BART=null})}
   return `<div class="bart" role="img" aria-label="${esc(TL().organs)}">${BART||''}</div>`+(BART?`<p class="bcred"><a href="https://commons.wikimedia.org/wiki/File:Girl_diagram_template.svg" target="_blank" rel="noopener">M. Häggström</a>, public domain · muscles: <a href="https://commons.wikimedia.org/wiki/File:Muscles;_anterior_view;_unlabeled.png" target="_blank" rel="noopener">OpenStax</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, adapted</p>`:'')}
-/* on a phone, Find shows the body down to the knees: every part to find is there, and the picture fits under the prompt */
+/* on a phone the body is shown down to the knees: every organ is there, and they are bigger and fit with the card */
 const BODY_CROP='540 330 1780 2600',narrow=()=>matchMedia('(max-width: 899px)').matches;
 function markBody(){const svg=$('#tp-body .bart svg');if(!svg)return;const on=BV.mode==='organs'&&BV.sel;
-  svg.dataset.vb=svg.dataset.vb||svg.getAttribute('viewBox');svg.setAttribute('viewBox',BV.mode==='find'&&narrow()?BODY_CROP:svg.dataset.vb);
+  svg.dataset.vb=svg.dataset.vb||svg.getAttribute('viewBox');svg.setAttribute('viewBox',narrow()?BODY_CROP:svg.dataset.vb);
   svg.classList.add('bsvg');svg.classList.toggle('focus',!!on);
   svg.querySelectorAll('.org').forEach(g=>g.classList.toggle('sel',on&&g.dataset.b===BV.sel));
   const s=on&&svg.querySelector(`.org[data-b="${BV.sel}"]`);if(s&&BV.sel!=='skin')svg.appendChild(s)}
@@ -3150,12 +3199,14 @@ function renderRebus(){
     const nameHTML=R.hint>=2?`<span class="rname">${[...name].map((c,j)=>R.hint>=3&&j===hi?`<mark>${esc(c)}</mark>`:esc(c)).join('')}</span>`:'';
     return `<div class="rpic"><span class="rbadge ${pt.pos}">${pt.pos==='first'?'▶':'◀'}</span><svg class="ic" aria-hidden="true"><use href="#i-${pt.icon}"/></svg>${nameHTML}</div>`};
   const boxes=[...R.W].map((ch,i)=>`<span class="rbox${R.done?' ok':''}">${esc(R.fill[i]||'')}</span>`).join('');
-  $('#pz-body').innerHTML=`<section class="tstage"><div class="tfig"><p class="qp rlead">${esc(p.rebusP)}</p><div class="rrow">${R.parts.map(card).join('<span class="rplus">+</span>')}</div>
+  $('#pz-body').innerHTML=`<section class="tstage rstage"><div class="tfig"><p class="qp rlead">${esc(p.rebusP)}</p><div class="rrow">${R.parts.map(card).join('<span class="rplus">+</span>')}</div>
      <p class="rlegend"><span class="rbadge first">▶</span> ${esc(p.first)} · <span class="rbadge last">◀</span> ${esc(p.last)}</p><div class="rboxes">${boxes}</div></div>
    <div class="tcard"><div class="prompt">${R.hint>=1?`<div class="words" id="pz-cat" data-text="${esc(p['cat_'+R.x.cat])}">${wordsHTML(p['cat_'+R.x.cat])}</div>`:`<span class="qp">${esc(p.rebusP)}</span>`}
      <div class="row">${R.done?`<button class="pill" id="pz-newr">${esc(p.newP)}</button>`:`<button class="pill alt" id="pz-rhint" ${R.hint>=3?'disabled':''}><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg>${esc(p.hint)}${R.hint?' · '+R.hint+'/3':''}</button>`}</div></div>
      ${R.done?`<div class="prompt">${bigWord(R.x.w)}</div>`:`<div class="bank">${R.bank.map((ch,i)=>`<button data-rch="${i}">${esc(ch)}</button>`).join('')}<button data-rdel="1" aria-label="⌫"><svg class="ic" aria-hidden="true"><use href="#i-delete"/></svg></button></div>`}
-     <div class="msg ${PZ.ok?'ok':'bad'}">${esc(PZ.msg)}</div></div></section>`}
+     <div class="msg ${PZ.ok?'ok':'bad'}">${esc(PZ.msg)}</div></div></section>`;
+  /* on a phone the card with the letters is docked at the bottom, so leave room for it */
+  const st=$('#pz-body .rstage');if(st)st.style.paddingBottom=innerWidth<900?$('#pz-body .rstage .tcard').offsetHeight+'px':''}
 function rebusInput(ch){const R=PZ.rb;if(R.done||R.fill.length>=R.W.length)return;R.fill.push(ch);
   if(R.fill.length===R.W.length){if(R.fill.join('')===R.W){R.done=true;tStar(Math.max(1,3-R.hint));PZ.msg=PL().solved;PZ.ok=true;say('',R.x.w)}else{PZ.msg=PL().tryAgain;PZ.ok=false;R.fill=[]}}
   renderPuzzles()}
