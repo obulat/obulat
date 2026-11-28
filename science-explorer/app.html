@@ -401,6 +401,13 @@ h3{margin:var(--s2) 0 calc(-1*var(--s2));font-size:19px;font-weight:700}
   #tp-cells .cfind .cfig svg{max-height:calc(100svh - 230px)}
   #tp-body .tstage:not(.bfind) .bart svg{max-height:calc(100svh - 420px)}
   #tp-zoom [data-zi]{min-height:40px}
+  body:has(#tp-elements.finding:not([hidden])),body:has(#tp-cells:not([hidden]) .cfind),body:has(#tp-body:not([hidden]) .bfind){--hdr:0px}
+  body:has(#tp-elements.finding:not([hidden])) .top,body:has(#tp-cells:not([hidden]) .cfind) .top,body:has(#tp-body:not([hidden]) .bfind) .top,
+  body:has(#tp-cells:not([hidden]) .cfind) #c-modes,body:has(#tp-body:not([hidden]) .bfind) #b-modes{display:none}
+  :root .fexit{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--soft);font-size:18px;font-weight:800;flex:none}
+  #tp-cells .cfind #c-card .row{display:flex;gap:var(--s2);align-items:center}
+  #tp-elements.finding .under{display:none}
+  #tp-elements.finding #q-exit{width:44px;padding:0;justify-content:center}#tp-elements.finding #q-exit span{display:none}
   .sheet[data-p=lab] .vcap b{font-size:17px}.sheet[data-p=lab] .vcap{bottom:var(--s2);left:var(--s3)}
   #tp-zoom .zctrl,#tp-matter .mrow{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);justify-items:stretch}
   #tp-zoom .zctrl .zexp,#tp-matter .mrow input{grid-column:1/-1;grid-row:1}
@@ -502,7 +509,9 @@ h3{margin:var(--s2) 0 calc(-1*var(--s2));font-size:19px;font-weight:700}
 .bfig svg{max-width:340px}
 .bart svg{display:block;width:100%;max-width:340px;max-height:72vh;margin:0 auto}
 .bfbar{display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
-.bfbar .prompt{min-width:0}
+.bfbar .prompt{min-width:0;flex:1}
+.fexit{display:none}
+.pill:disabled{opacity:.4;cursor:default;filter:none}
 @media(max-width:899px){
   .bfind{scroll-margin-top:var(--hdr,0px)}
   .bfind .tcard{order:-1;position:sticky;top:var(--hdr,0px);transition:top .25s;z-index:3;background:var(--bg);padding:var(--s2) 0;gap:0;box-shadow:0 8px 8px -8px rgba(0,0,0,.25)}
@@ -1223,9 +1232,12 @@ const ZOOM=[
 {id:"dna",m:2e-9,topic:"body",name:["DNA","ДНК","DNA"],big:["A hair is 35,000 times thicker","Волос в 35 000 раз толще","Bir saç teli bundan 35.000 kat kalındır"],easy:["A twisted ladder inside your cells. It holds the instructions for building you!","Закрученная лесенка внутри твоих клеток. В ней записано, как построить тебя!","Hücrelerinin içinde kıvrık bir merdiven. Seni yapmanın tarifi onun içinde yazılı!"]},
 {id:"molecule",m:3e-10,topic:"matter",name:["A water molecule","Молекула воды","Su molekülü"],big:["One drop of water has more molecules than the Milky Way has stars","В одной капле воды молекул больше, чем звёзд в Млечном Пути","Bir damla suda Samanyolu'ndaki yıldızlardan daha çok molekül vardır"],easy:["Two hydrogen atoms hold hands with one oxygen atom. That is H₂O, water!","Два атома водорода держатся за руки с одним атомом кислорода. Это H₂O, вода!","İki hidrojen atomu bir oksijen atomuyla el ele tutuşur. İşte H₂O, yani su!"]},
 {id:"atom",m:1e-10,topic:"elements",name:["An atom","Атом","Bir atom"],big:["A million in a row are as wide as a hair","Миллион атомов в ряд — как толщина волоса","Yan yana bir milyon atom, bir saç teli kalınlığındadır"],easy:["Everything is made of atoms: you, the air and the stars. There are 118 kinds, called elements.","Всё на свете состоит из атомов: ты, воздух и звёзды. Есть 118 видов атомов, это химические элементы.","Her şey atomlardan oluşur: sen, hava ve yıldızlar. 118 çeşit atom vardır, bunlara element denir."]},
-{id:"nucleus",m:1e-14,topic:"elements",name:["Atomic nucleus","Атомное ядро","Atom çekirdeği"],big:["If an atom were a stadium, the nucleus would be a pea","Если атом — стадион, то ядро — горошина в центре","Atom bir stadyum olsaydı, çekirdek ortasındaki bir bezelye olurdu"],easy:["The tiny center of an atom. Almost all of the atom's weight is packed inside it!","Крошечный центр атома. В нём спрятан почти весь вес атома!","Atomun minik merkezi. Atomun neredeyse bütün ağırlığı onun içindedir!"]}
+{id:"nucleus",m:1e-14,topic:"elements",name:["Atomic nucleus","Атомное ядро","Atom çekirdeği"],big:["If an atom were a stadium, the nucleus would be a pea","Если атом — стадион, то ядро — горошина в центре","Atom bir stadyum olsaydı, çekirdek ortasındaki bir bezelye olurdu"],easy:["The tiny center of an atom. Almost all of the atom's weight is packed inside it!","Крошечный центр атома. В нём спрятан почти весь вес атома!","Atomun minik merkezi. Atomun neredeyse bütün ağırlığı onun içindedir!"]},
+{id:"proton",m:1.7e-15,topic:"elements",name:["A proton","Протон","Bir proton"],big:["About 60,000 times smaller than an atom","Примерно в 60 000 раз меньше атома","Bir atomdan yaklaşık 60.000 kat küçük"],easy:["The nucleus is made of protons and neutrons squeezed together. The number of protons tells which element it is: oxygen has 8.","Ядро состоит из протонов и нейтронов, плотно прижатых друг к другу. Сколько протонов, такой и элемент: у кислорода их 8.","Çekirdek, birbirine sıkıca yapışmış proton ve nötronlardan oluşur. Proton sayısı elementin hangisi olduğunu söyler: oksijende 8 tane vardır."]},
+{id:"quark",m:1e-18,name:["A quark","Кварк","Bir kuark"],big:["Inside every proton there are 3 quarks","Внутри каждого протона — 3 кварка","Her protonun içinde 3 kuark vardır"],easy:["So small that nobody has measured one yet. Scientists only know that a quark is smaller than this!","Такой крошечный, что его размер ещё никто не смог измерить. Учёные знают только, что кварк меньше этого!","O kadar küçük ki henüz kimse ölçemedi. Bilim insanları yalnızca kuarkın bundan küçük olduğunu biliyor!"]},
+{id:"planck",m:1.6e-35,name:["Planck length","Планковская длина","Planck uzunluğu"],big:["A proton is almost as much bigger than this as the Milky Way is bigger than you!","Протон больше этой длины почти во столько же раз, во сколько Млечный Путь больше тебя!","Bir proton bundan, neredeyse Samanyolu'nun senden büyük olduğu kadar büyüktür!"],easy:["Scientists think nothing smaller than this can be measured. Nobody knows what space looks like down here!","Учёные думают, что ничего меньше этого измерить нельзя. Никто не знает, как здесь выглядит пространство!","Bilim insanları bundan küçük bir şeyin ölçülemeyeceğini düşünüyor. Burada uzayın neye benzediğini kimse bilmiyor!"]}
 ];
-const ZOOMT={title:["Zoom from a galaxy to an atom","От галактики до атома","Galaksiden atoma yolculuk"],hint:["Tap + to zoom in, − to zoom out. Each step makes things smaller, often 10 times or more.","Нажми +, чтобы приблизить, и −, чтобы отдалить. С каждым шагом всё меньше, часто в 10 раз и больше.","Yakınlaştırmak için +, uzaklaştırmak için − düğmesine dokun. Her adımda her şey küçülür, çoğu zaman 10 kat ya da daha fazla."]};
+const ZOOMT={title:["Zoom from a galaxy to the tiniest length","От галактики до самого крошечного","Galaksiden en küçük uzunluğa yolculuk"],hint:["Tap + to zoom in, − to zoom out. Each step makes things smaller, often 10 times or more.","Нажми +, чтобы приблизить, и −, чтобы отдалить. С каждым шагом всё меньше, часто в 10 раз и больше.","Yakınlaştırmak için +, uzaklaştırmak için − düğmesine dokun. Her adımda her şey küçülür, çoğu zaman 10 kat ya da daha fazla."]};
 const SPACE={
 sun:{
 name:["Sun","Солнце","Güneş"],
@@ -2622,7 +2634,7 @@ function cFig(){
 function cWhere(w){const t=LC();return w==='both'?t.both:w==='plant'?t.onlyPlant:t.onlyAnimal}
 function cCard(){
   const t=LC(),c=$('#c-card');
-  if(CV.view==='find'){const q=CV.find;c.innerHTML=`<div class="prompt"><span class="qp">${esc(t.findP)}</span><div class="word${useSyl()?' sy':''}">${wordHTML(ctx(q,'name'))}</div></div><div class="msg" id="c-fmsg"></div><div class="row"><button class="pill alt" id="c-fnext">${esc(t.next)}</button></div>`;return}
+  if(CV.view==='find'){const q=CV.find;c.innerHTML=`<div class="prompt"><span class="qp">${esc(t.findP)}</span><div class="word${useSyl()?' sy':''}">${wordHTML(ctx(q,'name'))}</div></div><div class="msg" id="c-fmsg"></div><div class="row"><button class="pill alt" id="c-fnext">${esc(t.next)}</button><button class="fexit" id="c-fexit" aria-label="${esc(L().back)}">✕</button></div>`;return}
   if(CV.view==='sort'){const q=CV.sortQ;c.innerHTML=`<div class="prompt"><span class="qp">${esc(t.sortP)}</span><div class="word${useSyl()?' sy':''}">${wordHTML(ctx(q,'name'))}</div></div><div class="choices" id="c-sch"><button data-s="plant">${esc(t.sPlant)}</button><button data-s="animal">${esc(t.sAnimal)}</button><button data-s="both">${esc(t.sBoth)}</button></div><div class="msg" id="c-smsg"></div><div class="row"><button class="pill alt" id="c-snext">${esc(t.next)}</button></div>`;return}
   if(CV.view==='compare'){c.innerHTML=`<div class="fact"><b>${esc(t.cmpT)}</b><div style="overflow-x:auto;width:100%"><table class="cmp"><thead><tr><th>${esc(t.part)}</th><th>${esc(t.animal)}</th><th>${esc(t.plant)}</th></tr></thead><tbody>${CORGS.map(o=>`<tr><td><button class="lk" data-sel="${o.id}">${esc(ctx(o.id,'name'))}</button></td>${CCMP[o.id].map(v=>`<td class="c ${v}">${v==='y'?'✓':v==='n'?'✗':`<span class="m">✓ ${esc(t.cmpM)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`+(CELLT.diff?factBox('c-fdiff',CELLT.diffT[cli()],CELLT.diff[cli()]):'');return}
   if(!CV.sel){c.innerHTML=`<div class="prompt"><div class="word" style="font-size:clamp(26px,3vw,34px)">${esc(t.tap)}</div></div><div class="list">${CIN[CV.cell].map(id=>`<button data-sel="${id}">${esc(ctx(id,'name'))}</button>`).join('')}</div>`;return}
@@ -2658,6 +2670,7 @@ $('#c-fig').addEventListener('click',e=>{const o=e.target.closest('.org');if(!o)
 $('#c-card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.sel){if(CV.view==='compare'){CV.view=CCMP[b.dataset.sel][0]==='n'?'plant':CV.cell;CV.cell=CV.view}CV.sel=b.dataset.sel;if(!CIN[CV.cell].includes(CV.sel)){CV.cell=CV.cell==='plant'?'animal':'plant';CV.view=CV.cell}renderCells();return}
   if(b.id==='c-fnext'){cNewFind();renderCells();return}
+  if(b.id==='c-fexit'){CV.view=CV.cell;CV.sel='';renderCells();scrollTo(0,0);return}
   if(b.id==='c-snext'){cNewSort();renderCells();return}
   if(b.dataset.s){const ans=CORGS.find(o=>o.id===CV.sortQ).where,t=LC(),m=$('#c-smsg');document.querySelectorAll('#c-sch button').forEach(x=>{x.disabled=true;x.classList.toggle('right',x.dataset.s===ans)});
     if(b.dataset.s===ans){m.textContent=t.sortOk;m.className='msg ok';S.cells.sorted++;cStar(1)}else{b.classList.add('no');m.textContent=fill(t.sortNo,{x:cWhere(ans)});m.className='msg bad'}
@@ -2712,6 +2725,9 @@ function zoomArt(id){
   case'molecule':return `<path d="M150 150L85 200M150 150L215 200" stroke="#ced4da" stroke-width="14"/><circle cx="150" cy="140" r="60" fill="#ff3b3b"/><circle cx="80" cy="205" r="38" fill="#f1f3f5" stroke="#adb5bd" stroke-width="3"/><circle cx="220" cy="205" r="38" fill="#f1f3f5" stroke="#adb5bd" stroke-width="3"/><text x="150" y="152" text-anchor="middle" font-size="34" font-weight="800" fill="#fff">O</text><text x="80" y="217" text-anchor="middle" font-size="28" font-weight="800">H</text><text x="220" y="217" text-anchor="middle" font-size="28" font-weight="800">H</text>`;
   case'atom':return `${[0,60,120].map(a=>`<ellipse cx="150" cy="150" rx="120" ry="42" fill="none" stroke="#748ffc" stroke-width="4" transform="rotate(${a} 150 150)"/>`).join('')}<circle cx="150" cy="150" r="20" fill="#ff5a5a"/><circle cx="270" cy="150" r="9" fill="#4dabf7"/><circle cx="90" cy="46" r="9" fill="#4dabf7"/>`;
   case'nucleus':{let d='';const pts=[[150,150],[118,140],[182,142],[150,112],[150,188],[122,176],[178,178],[128,108],[174,110],[100,160],[200,160],[150,150]];pts.forEach(([x,y],i)=>d+=`<circle cx="${x}" cy="${y}" r="30" fill="${i%2?'#ff6b6b':'#adb5bd'}" stroke="#fff" stroke-width="2"/>`);return d}
+  case'proton':return `<circle cx="150" cy="150" r="120" fill="#ffe3e3" stroke="#e03131" stroke-width="6"/>${[[150,95,'#e03131'],[100,185,'#e03131'],[200,185,'#1c7ed6']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="30" fill="${c}"/>`).join('')}<path d="M150 125Q140 140 150 155T150 175M125 175Q150 165 175 175M118 162Q130 140 140 122" fill="none" stroke="#f59f00" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 8"/>`;
+  case'quark':return `<rect width="300" height="300" fill="#0b0e22"/><circle cx="150" cy="150" r="110" fill="#e03131" opacity=".12"/><circle cx="150" cy="150" r="70" fill="#e03131" opacity=".2"/><circle cx="150" cy="150" r="32" fill="#e03131"/><circle cx="140" cy="140" r="9" fill="#fff" opacity=".6"/>`;
+  case'planck':{let d='<rect width="300" height="300" fill="#0b0e22"/>';const r=(()=>{let s=9;return()=>(s=s*16807%2147483647)/2147483647})();for(let i=0;i<46;i++)d+=`<circle cx="${(r()*300).toFixed(0)}" cy="${(r()*300).toFixed(0)}" r="${(8+r()*34).toFixed(0)}" fill="none" stroke="${['#748ffc','#b197fc','#63e6be'][i%3]}" stroke-width="2" opacity="${(.35+r()*.5).toFixed(2)}"/>`;return d}
   }return''}
 function renderZoom(){
   const t=TL(),z=ZOOM[ZV.i],li=LX();
@@ -2719,9 +2735,9 @@ function renderZoom(){
   $('#tp-zoom').innerHTML=`<h2 class="th">${esc(ZOOMT.title[li])}</h2>
    <section class="tstage"><div class="tfig zfig"><svg viewBox="0 0 300 300" class="zart" role="img" aria-label="${esc(z.name[li])}">${zoomArt(z.id)}</svg>
      <div class="zctrl"><button class="pill alt" id="z-out" ${ZV.i?'':'disabled'}><svg class="ic" aria-hidden="true"><use href="#i-zoom-out"/></svg>${esc(t.zoomOut)}</button><span class="zexp">10${sup} m</span><button class="pill" id="z-in" ${ZV.i<ZOOM.length-1?'':'disabled'}><svg class="ic" aria-hidden="true"><use href="#i-zoom-in"/></svg>${esc(t.zoomIn)}</button></div></div>
-   <div class="tcard"><div class="prompt">${bigWord(z.name[li])}<div class="zbig">${esc(z.big[li])}</div><div class="row"><button class="pill alt" data-say="${esc(z.name[li])}"><svg class="ic" aria-hidden="true"><use href="#i-volume-2"/></svg>${esc(L().listen)}</button><button class="pill" data-go-topic="${z.topic}">${esc(t.open)}</button></div></div>
+   <div class="tcard"><div class="prompt">${bigWord(z.name[li])}<div class="zbig">${esc(z.big[li])}</div><div class="row"><button class="pill alt" data-say="${esc(z.name[li])}"><svg class="ic" aria-hidden="true"><use href="#i-volume-2"/></svg>${esc(L().listen)}</button>${z.topic?`<button class="pill" data-go-topic="${z.topic}">${esc(t.open)}</button>`:''}</div></div>
      ${factBox('z-easy','',z.easy[li])}
-     <ol class="zlad">${ZOOM.map((x,i)=>`<li><button data-zi="${i}" aria-pressed="${i===ZV.i}"><span>${esc(x.name[li])}</span><i style="width:${Math.max(4,(Math.log10(x.m)+15)/37*100).toFixed(0)}%"></i></button></li>`).join('')}</ol></div></section>
+     <ol class="zlad">${ZOOM.map((x,i)=>`<li><button data-zi="${i}" aria-pressed="${i===ZV.i}"><span>${esc(x.name[li])}</span><i style="width:${Math.max(3,(Math.log10(x.m)+35)/56*100).toFixed(0)}%"></i></button></li>`).join('')}</ol></div></section>
    <p class="note">${esc(ZOOMT.hint[li])}</p>`;
 }
 $('#tp-zoom').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -3020,7 +3036,7 @@ function dnaArt(k){switch(k){
 function bodyFigure(){if(BV.mode==='dna'){const k=DNAK[BV.dz];return `<svg viewBox="0 0 300 300" class="zart" role="img">${dnaArt(k)}</svg><div class="zctrl"><button class="pill alt" id="d-prev" ${BV.dz?'':'disabled'}>‹</button><span class="zexp">${BV.dz+1} / ${DNAK.length}</span><button class="pill" id="d-next" ${BV.dz<DNAK.length-1?'':'disabled'}>›</button></div>`}return bodySVG()}
 function bodyCard(){const t=TL(),li=LX();
   if(BV.mode==='dna'){const d=DNA[DNAK[BV.dz]];return `<div class="prompt">${bigWord(d.name[li])}</div>`+factBox('b-dz','',d.easy[li])+(BV.dz===DNAK.length-1?factBox('b-dna',BODYT.dnaT[li],BODYT.dna[li])+factBox('b-size',BODYT.sizeT[li],BODYT.size[li]):'')}
-  if(BV.mode==='find')return `<div class="bfbar"><div class="prompt"><span class="qp">${esc(t.findP)}</span>${bigWord(BODY[BV.find].name[li])}</div><button class="pill alt" id="b-next">${esc(t.next)}</button></div><div class="msg" id="b-msg"></div>`;
+  if(BV.mode==='find')return `<div class="bfbar"><div class="prompt"><span class="qp">${esc(t.findP)}</span>${bigWord(BODY[BV.find].name[li])}</div><button class="pill alt" id="b-next">${esc(t.next)}</button><button class="fexit" id="b-fexit" aria-label="${esc(L().back)}">✕</button></div><div class="msg" id="b-msg"></div>`;
   if(!BV.sel)return `<div class="prompt"><div class="word" style="font-size:clamp(24px,3vw,32px)">${esc(t.tapOrgan)}</div></div>`+factBox('b-what',BODYT.whatT[li],BODYT.what[li])+`<div class="list">${ORGS_B.map(k=>`<button data-bs="${k}">${esc(BODY[k].name[li])}</button>`).join('')}</div>`;
   const o=BODY[BV.sel];
   return `<div class="prompt">${bigWord(o.name[li])}<div class="job"><span class="qp">${esc(t.job)}:</span><b>${esc(o.job[li])}</b></div><div class="row"><button class="pill" data-say="${esc(o.name[li])}"><svg class="ic" aria-hidden="true"><use href="#i-volume-2"/></svg>${esc(L().listen)}</button></div></div>`
@@ -3036,6 +3052,7 @@ $('#tp-body').addEventListener('click',e=>{const t=TL();
   if(b&&b.id==='d-next'){BV.dz=Math.min(DNAK.length-1,BV.dz+1);renderBody();say('',DNA[DNAK[BV.dz]].name[LX()]);return}
   if(b&&b.id==='d-prev'){BV.dz=Math.max(0,BV.dz-1);renderBody();return}
   if(b&&b.id==='b-next'){bNewFind();renderBody();return}
+  if(b&&b.id==='b-fexit'){BV.mode='organs';renderBody();scrollTo(0,0);return}
   if(b&&b.dataset.bs){BV.sel=b.dataset.bs;renderBody();say('',BODY[BV.sel].name[LX()]);return}
   const g=e.target.closest('[data-b]');if(!g)return;const id=g.dataset.b;
   if(BV.mode==='find'){const m=$('#b-msg');if(id===BV.find){tStar(1);m.textContent=t.yes;m.className='msg ok';say('',BODY[id].name[LX()]);setTimeout(()=>{bNewFind();renderBody()},1500)}else{m.textContent=fill(t.no,{x:BODY[id].name[LX()]});m.className='msg bad'}return}
