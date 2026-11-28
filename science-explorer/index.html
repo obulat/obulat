@@ -485,6 +485,17 @@ h3{margin:var(--s2) 0 calc(-1*var(--s2));font-size:19px;font-weight:700}
 .msq .word{font-size:clamp(40px,6vw,64px)}
 .bfig svg{max-width:340px}
 .bart svg{display:block;width:100%;max-width:340px;max-height:72vh;margin:0 auto}
+.bfbar{display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
+.bfbar .prompt{min-width:0}
+@media(max-width:899px){
+  .bfind{scroll-margin-top:var(--hdr,0px)}
+  .bfind .tcard{order:-1;position:sticky;top:var(--hdr,0px);transition:top .25s;z-index:3;background:var(--bg);padding:var(--s2) 0;gap:0;box-shadow:0 8px 8px -8px rgba(0,0,0,.25)}
+  .bfind .bfbar .prompt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--s2)}
+  .bfind .bfbar .word{font-size:clamp(28px,8vw,36px)}
+  .bfind .msg{min-height:1.4em;font-size:17px;line-height:1.4}
+  .bfind .bart svg{max-height:calc(100svh - 175px)}
+  .bfind .bcred{display:none}
+}
 .bart .org{opacity:1}
 .bcred{margin:var(--s2) 0 0;font-size:12px;text-align:center;color:var(--mute,#8a8fa8)}
 .bcred a{color:inherit}
@@ -2955,7 +2966,10 @@ let BART=null;
 function bodySVG(){
   if(BART===null){BART='';fetch('art/body.svg').then(r=>r.ok?r.text():Promise.reject()).then(t=>{BART=t;if(!$('#tp-body').hidden)renderBody()}).catch(()=>{BART=null})}
   return `<div class="bart" role="img" aria-label="${esc(TL().organs)}">${BART||''}</div>`+(BART?`<p class="bcred"><a href="https://commons.wikimedia.org/wiki/File:Girl_diagram_template.svg" target="_blank" rel="noopener">M. Häggström</a>, public domain · muscles: <a href="https://commons.wikimedia.org/wiki/File:Muscles;_anterior_view;_unlabeled.png" target="_blank" rel="noopener">OpenStax</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, adapted</p>`:'')}
+/* on a phone, Find shows the body down to the knees: every part to find is there, and the picture fits under the prompt */
+const BODY_CROP='540 330 1780 2600',narrow=()=>matchMedia('(max-width: 899px)').matches;
 function markBody(){const svg=$('#tp-body .bart svg');if(!svg)return;const on=BV.mode==='organs'&&BV.sel;
+  svg.dataset.vb=svg.dataset.vb||svg.getAttribute('viewBox');svg.setAttribute('viewBox',BV.mode==='find'&&narrow()?BODY_CROP:svg.dataset.vb);
   svg.classList.add('bsvg');svg.classList.toggle('focus',!!on);
   svg.querySelectorAll('.org').forEach(g=>g.classList.toggle('sel',on&&g.dataset.b===BV.sel));
   const s=on&&svg.querySelector(`.org[data-b="${BV.sel}"]`);if(s&&BV.sel!=='skin')svg.appendChild(s)}
@@ -2970,17 +2984,18 @@ function dnaArt(k){switch(k){
 function bodyFigure(){if(BV.mode==='dna'){const k=DNAK[BV.dz];return `<svg viewBox="0 0 300 300" class="zart" role="img">${dnaArt(k)}</svg><div class="zctrl"><button class="pill alt" id="d-prev" ${BV.dz?'':'disabled'}>‹</button><span class="zexp">${BV.dz+1} / ${DNAK.length}</span><button class="pill" id="d-next" ${BV.dz<DNAK.length-1?'':'disabled'}>›</button></div>`}return bodySVG()}
 function bodyCard(){const t=TL(),li=LX();
   if(BV.mode==='dna'){const d=DNA[DNAK[BV.dz]];return `<div class="prompt">${bigWord(d.name[li])}</div>`+factBox('b-dz','',d.easy[li])+(BV.dz===DNAK.length-1?factBox('b-dna',BODYT.dnaT[li],BODYT.dna[li])+factBox('b-size',BODYT.sizeT[li],BODYT.size[li]):'')}
-  if(BV.mode==='find')return `<div class="prompt"><span class="qp">${esc(t.findP)}</span>${bigWord(BODY[BV.find].name[li])}</div><div class="msg" id="b-msg"></div><button class="pill alt" id="b-next">${esc(t.next)}</button>`;
+  if(BV.mode==='find')return `<div class="bfbar"><div class="prompt"><span class="qp">${esc(t.findP)}</span>${bigWord(BODY[BV.find].name[li])}</div><button class="pill alt" id="b-next">${esc(t.next)}</button></div><div class="msg" id="b-msg"></div>`;
   if(!BV.sel)return `<div class="prompt"><div class="word" style="font-size:clamp(24px,3vw,32px)">${esc(t.tapOrgan)}</div></div>`+factBox('b-what',BODYT.whatT[li],BODYT.what[li])+`<div class="list">${ORGS_B.map(k=>`<button data-bs="${k}">${esc(BODY[k].name[li])}</button>`).join('')}</div>`;
   const o=BODY[BV.sel];
   return `<div class="prompt">${bigWord(o.name[li])}<div class="job"><span class="qp">${esc(t.job)}:</span><b>${esc(o.job[li])}</b></div><div class="row"><button class="pill" data-say="${esc(o.name[li])}"><svg class="ic" aria-hidden="true"><use href="#i-volume-2"/></svg>${esc(L().listen)}</button></div></div>`
    +factBox('b-e','',o.easy[li])+(S.sci?factBox('b-s',L().sciL,o.sci[li]):'')+`<div class="list">${ORGS_B.map(k=>`<button data-bs="${k}" aria-pressed="${k===BV.sel}">${esc(BODY[k].name[li])}</button>`).join('')}</div>`}
 function renderBody(){const t=TL();
   $('#tp-body').innerHTML=modeBar('b-modes',[['organs','heart-pulse',t.organs],['dna','dna',t.dnaZ],['find','microscope',t.bfind]],BV.mode)+
-   `<section class="tstage"><div class="tfig bfig">${bodyFigure()}</div><div class="tcard">${bodyCard()}</div></section>`;markBody()}
+   `<section class="tstage${BV.mode==='find'?' bfind':''}"><div class="tfig bfig">${bodyFigure()}</div><div class="tcard">${bodyCard()}</div></section>`;markBody()}
 function bNewFind(){let q;do q=pick(ORGS_B);while(q===BV.find);BV.find=q}
 $('#tp-body').addEventListener('click',e=>{const t=TL();
-  const mb=e.target.closest('#b-modes button');if(mb){BV.mode=mb.dataset.v;BV.sel='';if(BV.mode==='find')bNewFind();renderBody();return}
+  const mb=e.target.closest('#b-modes button');if(mb){BV.mode=mb.dataset.v;BV.sel='';if(BV.mode==='find')bNewFind();renderBody();
+    if(BV.mode==='find'&&narrow())$('#tp-body .bfind').scrollIntoView({block:'start',behavior:'smooth'});return}
   const b=e.target.closest('button');
   if(b&&b.id==='d-next'){BV.dz=Math.min(DNAK.length-1,BV.dz+1);renderBody();say('',DNA[DNAK[BV.dz]].name[LX()]);return}
   if(b&&b.id==='d-prev'){BV.dz=Math.max(0,BV.dz-1);renderBody();return}
