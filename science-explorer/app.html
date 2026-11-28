@@ -408,6 +408,8 @@ h3{margin:var(--s2) 0 calc(-1*var(--s2));font-size:19px;font-weight:700}
 .bfig svg{max-width:340px}
 .bart svg{display:block;width:100%;max-width:340px;max-height:72vh;margin:0 auto}
 .bart .org{opacity:1}
+.bcred{margin:var(--s2) 0 0;font-size:12px;text-align:center;color:var(--mute,#8a8fa8)}
+.bcred a{color:inherit}
 .bart .focus .org:not(.sel):not(.base){opacity:.3}
 .bart .org.sel{filter:drop-shadow(0 0 14px #fff) drop-shadow(0 0 10px var(--brand))}
 .spinx{transform-box:fill-box;transform-origin:50% 50%;animation:spinx 8s linear infinite}
@@ -2829,7 +2831,7 @@ const ORGS_B=Object.keys(BODY);
 let BART=null;
 function bodySVG(){
   if(BART===null){BART='';fetch('art/body.svg').then(r=>r.ok?r.text():Promise.reject()).then(t=>{BART=t;if(!$('#tp-body').hidden)renderBody()}).catch(()=>{BART=null})}
-  return `<div class="bart" role="img" aria-label="${esc(TL().organs)}">${BART||''}</div>`}
+  return `<div class="bart" role="img" aria-label="${esc(TL().organs)}">${BART||''}</div>`+(BART?`<p class="bcred"><a href="https://commons.wikimedia.org/wiki/File:Girl_diagram_template.svg" target="_blank" rel="noopener">M. Häggström</a>, public domain · muscles: <a href="https://commons.wikimedia.org/wiki/File:Muscles;_anterior_view;_unlabeled.png" target="_blank" rel="noopener">OpenStax</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, adapted</p>`:'')}
 function markBody(){const svg=$('#tp-body .bart svg');if(!svg)return;const on=BV.mode==='organs'&&BV.sel;
   svg.classList.add('bsvg');svg.classList.toggle('focus',!!on);
   svg.querySelectorAll('.org').forEach(g=>g.classList.toggle('sel',on&&g.dataset.b===BV.sel));
