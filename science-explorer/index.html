@@ -553,6 +553,8 @@ h3{margin:var(--s2) 0 calc(-1*var(--s2));font-size:var(--fs-xl);font-weight:700}
 .mt i{position:absolute;left:0;right:0;bottom:0;background:var(--hot);border-radius:var(--r3);transition:height .3s}
 .mrow{width:100%;justify-content:center}
 #m-temp{flex:1;min-width:120px;accent-color:var(--hot);height:32px}
+#sp-light{flex:1;min-width:120px;accent-color:var(--star);height:32px}
+#sp-ball{cursor:pointer}
 .mex{display:flex;flex-wrap:wrap;gap:var(--s2)}
 .mex span{font-family:var(--read);font-size:var(--fs-lg);font-weight:700;background:var(--bg);border-radius:var(--r1);padding:var(--s0) var(--s3)}
 .mchange{background:var(--sel-bg);color:var(--ink)}
@@ -3039,6 +3041,7 @@ function planetArt(id,cx,cy,r){const c=SPACE[id].col;
   return x}
 function spaceFigure(){
   const t=TL(),li=LX();
+  if(SPX_VIEW[SPV.mode])return SPX_VIEW[SPV.mode][0]();
   if(SPV.mode==='planets'||SPV.mode==='order'){
     const k=70/71492,gap=[26,28,32,40,50,60,72,24];let x=82,items='';const H=240,cy=150;
     const rs=PLANETS.map(p=>Math.max(1.6,SPACE[p].d/2*k));
@@ -3068,20 +3071,202 @@ function spaceFigure(){
     /* seen from above: a near-circular orbit, a Sun much bigger than Earth, and the axis tilted the same way all year */
     const pos=[[105,130,105,172,'middle'],[200,225,226,230,'start'],[295,130,295,172,'middle'],[200,35,226,40,'start']];
     return `<svg viewBox="0 0 400 260" role="img"><rect width="400" height="260" fill="#0b0e22" rx="10"/><circle cx="200" cy="130" r="95" fill="none" stroke="#3b4170" stroke-width="2"/><circle cx="200" cy="130" r="42" fill="#ffb300"/>${pos.map(([x,y,lx,ly,an],i)=>`<g transform="rotate(23 ${x} ${y})"><circle cx="${x}" cy="${y}" r="14" fill="#1c7ed6"/><path d="M${x} ${y-22}V${y+22}" stroke="#fff" stroke-width="2"/><path d="M${x-14} ${y}h28" stroke="#51cf66" stroke-width="2"/></g><text x="${lx}" y="${ly}" text-anchor="${an}" fill="#e9ecef" font-size="14" font-weight="700">${esc(SPACET.months[li][i])}</text>`).join('')}</svg>`}
-  if(SPV.mode==='moon'){let g='';for(let i=0;i<8;i++){const cx=50+(i%4)*100,cy=i<4?60:180,r=32,f=i/8,lit=Math.cos(f*2*Math.PI),sw=f<.5?1:0;
-      const rx=Math.abs(lit)*r;const d=`M${cx} ${cy-r}A${r} ${r} 0 0 ${sw} ${cx} ${cy+r}A${rx.toFixed(1)} ${r} 0 0 ${lit>0?1-sw:sw} ${cx} ${cy-r}Z`;
-      g+=`<g class="org${SPV.moonSel===i?' sel':''}" data-ph="${i}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#343a40"/>${i===0?'':i===4?`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff3bf"/>`:`<path d="${d}" fill="#fff3bf"/>`}<text class="lbl" x="${cx}" y="${cy+r+18}" text-anchor="middle" style="font-size:13px">${SPACET.phases[li][i].split(" ").map((w,j)=>`<tspan x="${cx}" dy="${j?15:0}">${esc(w)}</tspan>`).join("")}</text></g>`}
-    return `<svg viewBox="0 0 400 270" role="img"><rect width="400" height="270" fill="#0b0e22" rx="10"/>${g}</svg>`}
   return''}
 /* planet names as buttons: the small planets are only a few pixels wide on a phone */
 function plList(abc){const li=LX(),ps=abc?[...PLANETS].sort((a,b)=>SPACE[a].name[li].localeCompare(SPACE[b].name[li])):PLANETS;
   return `<div class="list">${ps.map(p=>`<button data-p="${p}" aria-pressed="${p===SPV.sel}"${abc&&SPV.order.includes(p)?' disabled':''}>${esc(SPACE[p].name[li])}</button>`).join('')}</div>`}
+/* Space views added from the misconceptions research: a round Earth where "down" points to the middle,
+   stars and the Sun as a star, what causes Moon phases, and distances on a football-Sun scale.
+   Numbers come from SPACE (NASA planetary fact sheets) plus the constants below. */
+const AU_KM=149.6e6,MOON_KM=384400,MOON_SYN=29.5,PROX_LY=4.24,LY_KM=9.461e12,FOOT_M=.22,STEP_M=.5;
+const SPX={
+en:{ballM:'Round Earth',stars:'Stars',scale:'Distances',
+  ballT:'The Earth is a ball',ball:'The Earth is a huge ball, and people live all over it. Wherever you stand, "down" points to the middle of the Earth. That is why nobody falls off, even at the bottom.',
+  ballNear:'An ant on a football sees flat ground too. The Earth is so big that, up close, it looks flat to us.',
+  ballTap:'Tap the Earth to put a person there. Watch where their ball falls.',ballOk:'Their ball falls toward the middle of the Earth too. That is "down" for them!',
+  addP:'Add a person',drop:'Drop the balls',zoomOut:'Zoom out',zoomIn:'Zoom in',nearCap:'Up close, the ground looks flat.',middle:'middle',ballNote:'People are drawn much bigger than real.',
+  starsT:'The Sun is a star',starsTx:'The Sun is a star. The other stars are suns too. Some are smaller than our Sun, and many are bigger. They look tiny because they are very, very far away.',
+  dayStars:'Stars are in the sky in the daytime too. The sunny sky is so bright that we cannot see them. Turn down the sunlight to find them.',
+  light:'Sunlight',sunStar:'Sun: our star',moonDay:'Moon',skyV:'Daytime sky',coinV:'Why so tiny?',
+  coinTx:'Hold a coin at arm\'s length. It can hide a whole car far away! The car is much bigger than the coin, but it is far away. Stars are like that car: huge, but so far away that they look like dots.',
+  coinMove:'Move the coin',coinBack:'Hide the car',
+  starsSci:'The closest star after the Sun is Proxima Centauri. It is about 40 trillion km away, and its light takes more than 4 years to reach us.',
+  moonSee:'What you see from Earth',moonTop:'Seen from above',sunL:'Sunlight',moonTap:'Tap a Moon on its path around the Earth.',
+  moonShadow:'It is never the Earth\'s shadow. The Earth\'s shadow falls on the Moon only in an eclipse.',
+  moonDayTx:'The Moon is often in the sky in the daytime. Look for it on a clear afternoon about a week after the new moon.',
+  moonNote:'Not to scale: about {n} Earths would fit in a row between the Earth and the Moon.',
+  fromEarth:'From the Earth',goRound:'Goes round the Earth in',phaseL:'From new moon to new moon',
+  spinL:'Spins round once',spinV:'1 day (24 hours)',orbitL:'Goes round the Sun once',orbitV:'1 year (365 days)',
+  opp:'When it is summer in Turkey or Russia, it is winter in Australia. The two halves of the Earth have opposite seasons.',
+  scaleT:'If the Sun were a football',scaleTx:'If the Sun were a football, the Earth would be as small as a pinhead, about {m} metres away. Space is mostly empty!',
+  scaleTap:'Pick where to walk to.',sizeL:'Size',awayL:'From the football Sun',awayMoon:'From the pinhead Earth',stepsL:'Your steps (50 cm each)',
+  mm:'mm',cm:'cm',m:'m',km:'km',about:'about {n}',th:{sand:'like a grain of sand',pin:'like a pinhead',pea:'like a pea',grape:'like a grape'},
+  star:'Nearest star',starTx:'The nearest other star would be another football about {n} km away. You would need a plane to get there!',
+  scaleNote:'Distances on these lines are to scale. The dots are drawn much bigger than real.',inner:'Sun to Mars',outer:'Sun to Neptune'},
+ru:{ballM:'Земля-шар',stars:'Звёзды',scale:'Расстояния',
+  ballT:'Земля — это шар',ball:'Земля — огромный шар, и люди живут на нём повсюду. Где бы ты ни стоял, «вниз» — это к середине Земли. Поэтому никто не падает, даже внизу.',
+  ballNear:'Муравей на футбольном мяче тоже видит под собой ровную землю. Земля такая большая, что вблизи кажется нам плоской.',
+  ballTap:'Нажми на Землю, чтобы поставить туда человечка. Смотри, куда упадёт его мяч.',ballOk:'Его мяч тоже падает к середине Земли. Для него это и есть «вниз»!',
+  addP:'Добавить человечка',drop:'Бросить мячи',zoomOut:'Отдалить',zoomIn:'Приблизить',nearCap:'Вблизи земля кажется плоской.',middle:'середина',ballNote:'Люди нарисованы гораздо больше, чем на самом деле.',
+  starsT:'Солнце — это звезда',starsTx:'Солнце — это звезда. И другие звёзды — тоже солнца. Некоторые меньше нашего Солнца, а многие больше. Они кажутся крошечными, потому что они очень-очень далеко.',
+  dayStars:'Днём звёзды тоже есть на небе. Просто солнечное небо такое яркое, что мы их не видим. Убавь солнечный свет, и ты их найдёшь.',
+  light:'Солнечный свет',sunStar:'Солнце: наша звезда',moonDay:'Луна',skyV:'Небо днём',coinV:'Почему такие маленькие?',
+  coinTx:'Вытяни руку с монеткой. Она может закрыть целую машину вдалеке! Машина гораздо больше монетки, но она далеко. Звёзды как эта машина: огромные, но так далеко, что кажутся точками.',
+  coinMove:'Убрать монетку',coinBack:'Закрыть машину',
+  starsSci:'Ближайшая к нам звезда после Солнца — Проксима Центавра. До неё около 40 триллионов км, и её свет летит к нам больше 4 лет.',
+  moonSee:'Что видно с Земли',moonTop:'Вид сверху',sunL:'Свет Солнца',moonTap:'Нажми на Луну на её пути вокруг Земли.',
+  moonShadow:'Это никогда не тень Земли. Тень Земли падает на Луну только во время лунного затмения.',
+  moonDayTx:'Луну часто видно и днём. Поищи её в ясный день после обеда, примерно через неделю после новолуния.',
+  moonNote:'Не в масштабе: между Землёй и Луной поместилось бы в ряд около {n} Земель.',
+  fromEarth:'От Земли',goRound:'Облетает Землю за',phaseL:'От новолуния до новолуния',
+  spinL:'Один оборот вокруг себя',spinV:'1 сутки (24 часа)',orbitL:'Один круг вокруг Солнца',orbitV:'1 год (365 дней)',
+  opp:'Когда в России или Турции лето, в Австралии зима. У двух половин Земли времена года противоположные.',
+  scaleT:'Если бы Солнце было футбольным мячом',scaleTx:'Если бы Солнце было футбольным мячом, Земля была бы с булавочную головку и лежала бы примерно в {m} метрах от него. В космосе почти везде пусто!',
+  scaleTap:'Выбери, куда идти.',sizeL:'Размер',awayL:'От мяча-Солнца',awayMoon:'От Земли-булавки',stepsL:'Шаги (по 50 см)',
+  mm:'мм',cm:'см',m:'м',km:'км',about:'около {n}',th:{sand:'как песчинка',pin:'как булавочная головка',pea:'как горошина',grape:'как виноградина'},
+  star:'Ближайшая звезда',starTx:'Ближайшая другая звезда была бы ещё одним мячом примерно в {n} км отсюда. Туда пришлось бы лететь на самолёте!',
+  scaleNote:'Расстояния на этих линиях в масштабе. А точки нарисованы гораздо больше, чем на самом деле.',inner:'От Солнца до Марса',outer:'От Солнца до Нептуна'},
+tr:{ballM:'Yuvarlak Dünya',stars:'Yıldızlar',scale:'Uzaklıklar',
+  ballT:'Dünya top gibi yuvarlaktır',ball:'Dünya kocaman bir toptur ve insanlar her yerinde yaşar. Nerede durursan dur, "aşağı" Dünya\'nın ortasını gösterir. Bu yüzden kimse düşmez, en alttakiler bile.',
+  ballNear:'Futbol topunun üstündeki bir karınca da yeri düz görür. Dünya o kadar büyük ki yakından bize düz görünür.',
+  ballTap:'Bir insan koymak için Dünya\'ya dokun. Topunun nereye düştüğüne bak.',ballOk:'Onun topu da Dünya\'nın ortasına doğru düşer. Onun için "aşağı" orasıdır!',
+  addP:'İnsan ekle',drop:'Topları bırak',zoomOut:'Uzaklaş',zoomIn:'Yaklaş',nearCap:'Yakından bakınca yer düz görünür.',middle:'orta',ballNote:'İnsanlar gerçekte olduğundan çok daha büyük çizildi.',
+  starsT:'Güneş bir yıldızdır',starsTx:'Güneş bir yıldızdır. Diğer yıldızlar da birer güneştir. Bazıları Güneş\'imizden küçük, birçoğu ise daha büyüktür. Çok çok uzakta oldukları için minicik görünürler.',
+  dayStars:'Yıldızlar gündüz de gökyüzündedir. Güneşli gökyüzü o kadar parlaktır ki onları göremeyiz. Güneş ışığını azalt ve onları bul.',
+  light:'Güneş ışığı',sunStar:'Güneş: yıldızımız',moonDay:'Ay',skyV:'Gündüz gökyüzü',coinV:'Neden bu kadar küçük?',
+  coinTx:'Kolunu uzat ve bir bozuk para tut. Uzaktaki koca bir arabayı saklayabilir! Araba paradan çok daha büyüktür ama uzaktadır. Yıldızlar da o araba gibidir: kocamandırlar ama o kadar uzaktırlar ki nokta gibi görünürler.',
+  coinMove:'Parayı çek',coinBack:'Arabayı sakla',
+  starsSci:'Güneş\'ten sonra bize en yakın yıldız Proxima Centauri\'dir. Yaklaşık 40 trilyon km uzaktadır ve ışığının bize ulaşması 4 yıldan uzun sürer.',
+  moonSee:'Dünya\'dan görünen',moonTop:'Yukarıdan bakış',sunL:'Güneş ışığı',moonTap:'Dünya\'nın etrafındaki yolunda bir Ay\'a dokun.',
+  moonShadow:'Bu asla Dünya\'nın gölgesi değildir. Dünya\'nın gölgesi Ay\'a yalnızca Ay tutulmasında düşer.',
+  moonDayTx:'Ay çoğu zaman gündüz de gökyüzündedir. Yeni Ay\'dan yaklaşık bir hafta sonra, açık bir öğleden sonra onu ara.',
+  moonNote:'Ölçekli değil: Dünya ile Ay arasına yan yana yaklaşık {n} Dünya sığar.',
+  fromEarth:'Dünya\'ya uzaklık',goRound:'Dünya\'nın etrafında bir tur',phaseL:'Yeni Ay\'dan Yeni Ay\'a',
+  spinL:'Kendi etrafında bir tur',spinV:'1 gün (24 saat)',orbitL:'Güneş\'in etrafında bir tur',orbitV:'1 yıl (365 gün)',
+  opp:'Türkiye\'de ya da Rusya\'da yaz olduğunda Avustralya\'da kış olur. Dünya\'nın iki yarısında mevsimler terstir.',
+  scaleT:'Güneş bir futbol topu olsaydı',scaleTx:'Güneş bir futbol topu olsaydı, Dünya bir topluiğne başı kadar olurdu ve ondan yaklaşık {m} metre uzakta dururdu. Uzay neredeyse bomboştur!',
+  scaleTap:'Nereye yürüyeceğini seç.',sizeL:'Boyut',awayL:'Top Güneş\'e uzaklık',awayMoon:'İğne başı Dünya\'ya uzaklık',stepsL:'Adımlar (her biri 50 cm)',
+  mm:'mm',cm:'cm',m:'m',km:'km',about:'yaklaşık {n}',th:{sand:'bir kum tanesi kadar',pin:'bir topluiğne başı kadar',pea:'bir bezelye tanesi kadar',grape:'bir üzüm tanesi kadar'},
+  star:'En yakın yıldız',starTx:'En yakın diğer yıldız, yaklaşık {n} km uzakta başka bir top olurdu. Oraya uçakla gitmen gerekirdi!',
+  scaleNote:'Bu çizgilerdeki uzaklıklar ölçeklidir. Noktalar gerçekte olduğundan çok daha büyük çizildi.',inner:'Güneş\'ten Mars\'a',outer:'Güneş\'ten Neptün\'e'}};
+const SPT=()=>SPX[S.lang];
+Object.assign(SPV,{people:[0],near:true,ballOk:false,light:100,starView:'sky',coinAway:false,walk:''});
+const spStill=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const spBtn=(id,icn,lab,alt)=>`<button class="pill${alt?' alt':''}" id="${id}"><svg class="ic" aria-hidden="true"><use href="#i-${icn}"/></svg>${esc(lab)}</button>`;
+/* what a Moon phase looks like from Earth (northern half): the same shape the phase grid used */
+function phaseArt(cx,cy,r,i){const f=i/8,lit=Math.cos(f*2*Math.PI),sw=f<.5?1:0,rx=Math.abs(lit)*r;
+  const d=`M${cx} ${cy-r}A${r} ${r} 0 0 ${sw} ${cx} ${cy+r}A${rx.toFixed(1)} ${r} 0 0 ${lit>0?1-sw:sw} ${cx} ${cy-r}Z`;
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#343a40"/>`+(i===0?'':i===4?`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff3bf"/>`:`<path d="${d}" fill="#fff3bf"/>`)}
+/* split a label into two centred lines at the middle space */
+const twoLines=(s,cx)=>{const w=s.split(' '),h=Math.ceil(w.length/2);return [w.slice(0,h).join(' '),w.slice(h).join(' ')].filter(Boolean).map((l,j)=>`<tspan x="${cx}" dy="${j?15:0}">${esc(l)}</tspan>`).join('')};
+const spinOrbit=()=>{const x=SPT();return `<div class="stats"><div><span>${esc(x.spinL)}</span><b>${esc(x.spinV)}</b></div><div><span>${esc(x.orbitL)}</span><b>${esc(x.orbitV)}</b></div></div>`};
+
+/* A4: up close the ground looks flat; zoomed out, people stand all round the ball and every ball falls to the middle */
+const BALL_CX=200,BALL_CY=170,BALL_R=105,BALL_AT=[180,90,270,135,225,45,315],PCOL=['#ff6b6b','#ffd43b','#b197fc','#63e6be','#ffa94d','#f783ac','#74c0fc','#c0eb75'];
+function ballFig(){const x=SPT(),still=spStill();
+  if(SPV.near){const by=still?183:118;
+    return `<svg viewBox="0 0 400 260" role="img" aria-label="${esc(x.nearCap)}"><rect width="400" height="260" fill="#a5d8ff" rx="10"/><circle cx="340" cy="50" r="24" fill="#ffd43b"/>
+    <path d="M0 190H400V250Q400 260 390 260H10Q0 260 0 250Z" fill="#69db7c"/><path d="M0 190H400" stroke="#2f9e44" stroke-width="3"/>
+    <rect x="72" y="140" width="12" height="50" fill="#8d6e63"/><circle cx="78" cy="125" r="30" fill="#2f9e44"/>
+    <g stroke="#343a40" stroke-width="4" stroke-linecap="round" fill="none"><path d="M196 190l8-24 8 24M204 166v-26M190 150h32"/></g><circle cx="204" cy="128" r="10" fill="#343a40"/>
+    <circle cx="222" cy="${by}" r="7" fill="#e03131">${still?'':`<animate attributeName="cy" values="158;183" dur=".7s" begin=".3s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".55 0 1 1"/>`}</circle>
+    <text x="200" y="232" text-anchor="middle" fill="#1b4d2b" font-size="16" font-weight="700">${esc(x.nearCap)}</text></svg>
+    <div class="row">${spBtn('sp-zoom','zoom-out',x.zoomOut)}</div>`}
+  const cx=BALL_CX,cy=BALL_CY,R=BALL_R,top=cy-R,gy=cy-Math.sqrt(R*R-81);
+  const ppl=SPV.people.map((deg,k)=>{const col=PCOL[k%PCOL.length],b0=top-15,b1=(gy-5).toFixed(1);
+    const ball=`<circle cx="${cx+9}" cy="${still?b1:b0}" r="5" fill="#fff">${still?'':`<animate attributeName="cy" values="${b0};${b1}" dur=".8s" begin="${(.3+k*.12).toFixed(2)}s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".55 0 1 1"/>`}</circle>`;
+    return `<g transform="rotate(${deg} ${cx} ${cy})"><path d="M${cx} ${top+6}V${cy-16}M${cx-5} ${cy-24}L${cx} ${cy-16}L${cx+5} ${cy-24}" stroke="${col}" stroke-width="2.5" stroke-dasharray="${still?'none':'5 4'}" fill="none" opacity=".9"/>
+      <g stroke="${col}" stroke-width="3" stroke-linecap="round" fill="none"><path d="M${cx-6} ${top}L${cx} ${top-12}L${cx+6} ${top}M${cx} ${top-12}V${top-24}M${cx-8} ${top-20}H${cx+9}"/></g><circle cx="${cx}" cy="${top-29}" r="5" fill="${col}"/>${ball}</g>`}).join('');
+  return `<svg viewBox="0 0 400 340" role="img" aria-label="${esc(x.ballT)}" id="sp-ball"><rect width="400" height="340" fill="#0b0e22" rx="10"/>
+    <clipPath id="sp-gl"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><circle cx="${cx}" cy="${cy}" r="${R}" fill="#1c7ed6"/><path clip-path="url(#sp-gl)" d="M140 110c25-30 70-25 62 8s-40 25-32 55-45 18-45-12 0-30 15-51zM235 95c38 0 62 30 50 55s-44 6-56-12-19-43 6-43zM225 225c30-6 56 18 44 44s-50 18-56 0 0-38 12-44zM120 215c19 6 31 31 12 44s-38-6-31-25z" fill="#51cf66"/>
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#a5d8ff" stroke-width="3"/>${ppl}
+    <circle cx="${cx}" cy="${cy}" r="6" fill="#fff"/><text x="${cx+10}" y="${cy+20}" fill="#fff" font-size="13" font-weight="700">${esc(x.middle)}</text>
+    <text x="200" y="330" text-anchor="middle" fill="#c8cff5" font-size="12">${esc(x.ballNote)}</text></svg>
+    <div class="row">${spBtn('sp-add','smile-plus',x.addP)}${spBtn('sp-drop','refresh-cw',x.drop,1)}${spBtn('sp-zoom','zoom-in',x.zoomIn,1)}</div>`}
+function ballCard(){const x=SPT();
+  return `<div class="prompt"><span class="qp">${esc(SPV.near?x.ballNear:x.ballTap)}</span>${SPV.near?'':`<div class="msg ok" id="sp-msg">${SPV.ballOk?esc(x.ballOk):''}</div>`}</div>${factBox('sp-x1',x.ballT,x.ball)}${SPV.near?'':factBox('sp-x2','',x.ballNear)}`}
+function ballAdd(deg){const x=SPT();deg=((Math.round(deg)%360)+360)%360;SPV.people.push(deg);if(SPV.people.length>8)SPV.people.shift();
+  const low=deg>100&&deg<260;renderSpace();
+  if(low){if(!SPV.ballOk){SPV.ballOk=true;tStar(2)}$('#sp-msg').textContent=x.ballOk;say('',x.ballOk)}}
+
+/* A5: a daytime sky whose sunlight can be turned down to show the stars that were there all along, and a coin that hides a far-away car */
+const SKY_STARS=(()=>{let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;return Array.from({length:46},()=>[r()*400,r()*165,.8+r()*1.6])})();
+const mixRGB=(a,b,k)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')+')';
+function skySvg(){const x=SPT(),k=SPV.light/100,so=Math.max(0,1-k*1.25).toFixed(2);
+  return `<svg viewBox="0 0 400 260" role="img" aria-label="${esc(x.skyV)}"><rect width="400" height="260" fill="${mixRGB([11,14,34],[116,192,252],k)}" rx="10"/>
+    ${SKY_STARS.map(([sx,sy,r])=>`<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${r.toFixed(1)}" fill="#fff" opacity="${so}"/>`).join('')}
+    <circle cx="320" cy="62" r="36" fill="#fff3bf" opacity="${(.15+.3*k).toFixed(2)}"/><circle cx="320" cy="62" r="22" fill="#ffd43b"/>
+    <text x="320" y="112" text-anchor="middle" fill="${k>.5?'#0b0e22':'#fff'}" font-size="14" font-weight="700">${esc(x.sunStar)}</text>
+    <path d="M95 66A14 14 0 0 1 95 94Z" fill="#f1f3f5" opacity=".9"/><text x="95" y="114" text-anchor="middle" fill="${k>.5?'#0b0e22':'#fff'}" font-size="13" font-weight="700">${esc(x.moonDay)}</text>
+    <path d="M0 200Q90 168 190 196T400 186V250Q400 260 390 260H10Q0 260 0 250Z" fill="${mixRGB([23,52,33],[81,207,102],k)}"/>
+    <path d="M250 206h40v-24l-20-16-20 16z" fill="${mixRGB([60,50,45],[230,119,0],k)}"/></svg>`}
+function coinSvg(){const x=SPT(),a=SPV.coinAway,ccx=a?318:200,ccy=a?178:125;
+  return `<svg viewBox="0 0 400 260" role="img" aria-label="${esc(x.coinV)}"><rect width="400" height="260" fill="#d0ebff" rx="10"/><path d="M0 120H400V250Q400 260 390 260H10Q0 260 0 250Z" fill="#8ce99a"/>
+    <path d="M150 260L197 120H203L250 260Z" fill="#868e96"/><path d="M200 135V260" stroke="#f8f9fa" stroke-width="2" stroke-dasharray="6 8"/>
+    <rect x="193" y="116" width="14" height="6" rx="2" fill="#c92a2a"/><rect x="188" y="121" width="24" height="8" rx="2" fill="#e03131"/><circle cx="193" cy="130" r="2.5" fill="#212529"/><circle cx="207" cy="130" r="2.5" fill="#212529"/>
+    <path d="M${ccx-24} 262V${ccy+46}q0-22 24-22t24 22V262Z" fill="#f4c095"/><ellipse cx="${ccx-6}" cy="${ccy+30}" rx="10" ry="8" fill="#e8a87c"/><ellipse cx="${ccx+8}" cy="${ccy+31}" rx="9" ry="7" fill="#e8a87c"/>
+    <circle cx="${ccx}" cy="${ccy}" r="30" fill="#fcc419" stroke="#e67700" stroke-width="3"/><circle cx="${ccx}" cy="${ccy}" r="21" fill="none" stroke="#e67700" stroke-width="2"/></svg>`}
+function starsFig(){const x=SPT();
+  if(SPV.starView==='coin')return coinSvg()+`<div class="row">${spBtn('sp-coin','hand',SPV.coinAway?x.coinBack:x.coinMove)}</div>`;
+  return skySvg()+`<div class="row" style="width:100%;flex-wrap:nowrap"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><input type="range" id="sp-light" min="0" max="100" step="5" value="${SPV.light}" aria-label="${esc(x.light)}"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></div>`}
+function starsCard(){const x=SPT(),li=LX(),v=SPV.starView;
+  return `<div class="list">${[['sky',x.skyV],['coin',x.coinV]].map(([k,l])=>`<button data-sv="${k}" aria-pressed="${k===v}">${esc(l)}</button>`).join('')}</div>
+    ${factBox('sp-x1',x.starsT,x.starsTx)}${factBox('sp-x2','',v==='coin'?x.coinTx:x.dayStars)}${S.sci?factBox('sp-s',L().sciL,x.starsSci):''}`}
+
+/* A6: the cause of the phases. Seen from above, the Sun lights the same half of the Moon all the way round; the strip and the big disc show what that looks like from Earth */
+function moonFig(){const x=SPT(),t=TL(),li=LX(),sel=SPV.moonSel,ex=160,ey=150,R=95;
+  const pos=i=>{const a=(180+45*i)*Math.PI/180;return [ex+R*Math.cos(a),ey-R*Math.sin(a)]};
+  const rays=[40,70,100,130,160,190,220,250].map(y=>`<path d="M8 ${y}H40" stroke="#ffe066" stroke-width="2.5" stroke-dasharray="7 5"/><path d="M34 ${y-4}L40 ${y}L34 ${y+4}" stroke="#ffe066" stroke-width="2.5" fill="none"/>`).join('');
+  const moons=[...Array(8)].map((_,i)=>{const [mx,my]=pos(i);return `<g class="org${sel===i?' sel':''}" data-ph="${i}"><circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="22" fill="transparent"/><circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="12" fill="#343a40"/><path d="M${mx.toFixed(1)} ${(my-12).toFixed(1)}A12 12 0 0 0 ${mx.toFixed(1)} ${(my+12).toFixed(1)}Z" fill="#fff3bf"/>${sel===i?`<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="17" fill="none" stroke="#ffd43b" stroke-width="3"/>`:''}</g>`}).join('');
+  const strip=[...Array(8)].map((_,i)=>{const sx=34+i*47;return `<g class="org" data-ph="${i}"><circle cx="${sx}" cy="300" r="22" fill="transparent"/>${phaseArt(sx,300,16,i)}${sel===i?`<circle cx="${sx}" cy="300" r="21" fill="none" stroke="#ffd43b" stroke-width="3"/>`:''}</g>`}).join('');
+  const [lx,ly]=sel>=0?pos(sel):[0,0];
+  return `<svg viewBox="0 0 400 335" role="img" aria-label="${esc(x.moonTop)}"><rect width="400" height="335" fill="#0b0e22" rx="10"/>${rays}
+    <text x="8" y="24" fill="#ffe066" font-size="13" font-weight="700">${esc(x.sunL)}</text><text x="${ex}" y="24" text-anchor="middle" fill="#ced4da" font-size="12">${esc(x.moonTop)}</text>
+    <circle cx="${ex}" cy="${ey}" r="${R}" fill="none" stroke="#3b4170" stroke-width="2" stroke-dasharray="4 5"/>
+    ${sel>=0?`<path d="M${ex} ${ey}L${lx.toFixed(1)} ${ly.toFixed(1)}" stroke="#ffd43b" stroke-width="2" stroke-dasharray="3 4"/>`:''}
+    <circle cx="${ex}" cy="${ey}" r="22" fill="#1c7ed6"/><path d="M${ex} ${ey-22}A22 22 0 0 1 ${ex} ${ey+22}Z" fill="#0b0e22" opacity=".6"/><circle cx="${ex}" cy="${ey}" r="22" fill="none" stroke="#a5d8ff" stroke-width="2"/>
+    ${moons}
+    <text x="335" y="70" text-anchor="middle" fill="#ced4da" font-size="12">${twoLines(x.moonSee,335)}</text>
+    ${sel>=0?phaseArt(335,150,40,sel):`<circle cx="335" cy="150" r="40" fill="none" stroke="#3b4170" stroke-width="2" stroke-dasharray="4 5"/>`}
+    ${sel>=0?`<text x="335" y="212" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">${SPACET.phases[li][sel].split(' ').map((w,j)=>`<tspan x="335" dy="${j?15:0}">${esc(w)}</tspan>`).join('')}</text>`:''}
+    ${strip}</svg><p class="note">${esc(fill(x.moonNote,{n:Math.round(MOON_KM/SPACE.earth.d)}))}</p>`}
+function moonCard(){const x=SPT(),t=TL(),li=LX(),m=SPACE.moon,sel=SPV.moonSel,row=(k,v)=>`<div><span>${esc(k)}</span><b>${v}</b></div>`;
+  const head=sel>=0?`<div class="prompt">${bigWord(SPACET.phases[li][sel])}<div class="row"><button class="pill ib" data-say="${esc(SPACET.phases[li][sel])}"><svg class="ic" aria-hidden="true"><use href="#i-volume-2"/></svg><span class="bl">${esc(L().listen)}</span></button></div></div>`:`<div class="prompt"><span class="qp">${esc(x.moonTap)}</span></div>`;
+  return head+factBox('sp-t',SPACET.moonT[li],SPACET.moon[li])+factBox('sp-x1','',x.moonShadow)+
+    `<div class="stats">${row(t.dia,nf(m.d)+' '+t.km)}${row(x.fromEarth,nf(MOON_KM)+' '+t.km)}${row(x.goRound,nf(m.year)+' '+t.days)}${row(x.phaseL,nf(MOON_SYN)+' '+t.days)}</div>`+
+    factBox('sp-x2','',x.moonDayTx)+(S.sci?factBox('sp-s',L().sciL,m.sci[li]):'')}
+
+/* A7: a football-sized Sun; every size and distance is worked out from SPACE, so the walk stays true to the fact sheet */
+const WALK=[...PLANETS,'moon','star'],WALK_TH={mercury:'sand',venus:'pin',earth:'pin',mars:'sand',jupiter:'grape',saturn:'grape',uranus:'pea',neptune:'pea',moon:'sand'};
+const walkMm=id=>FOOT_M*1000*SPACE[id].d/SPACE.sun.d,walkM=id=>id==='moon'?FOOT_M*MOON_KM/SPACE.sun.d:FOOT_M*SPACE[id].au*AU_KM/SPACE.sun.d,
+  starKm=()=>FOOT_M*PROX_LY*LY_KM/SPACE.sun.d/1000,
+  r2=n=>n<10?Math.round(n*10)/10:Number(n.toPrecision(2));
+function scaleFig(){const x=SPT(),li=LX(),sel=SPV.walk,x0=30,x1=376;
+  const line=(y,lab,ids,max)=>`<text x="${x0}" y="${y-30}" fill="#ced4da" font-size="13" font-weight="700">${esc(lab)}</text><path d="M${x0} ${y}H${x1}" stroke="#3b4170" stroke-width="2"/>
+    <circle cx="${x0}" cy="${y}" r="9" fill="#ffd43b"/><path d="M${x0-3} ${y-3}l3-2.5 3 2.5-1 3.5h-4z" fill="#e67700"/>`+
+    ids.map((id,i)=>{const px=x0+(x1-x0)*SPACE[id].au/max,on=sel===id,up=i%2;
+      if(px-x0<24)return `<circle cx="${px.toFixed(1)}" cy="${y}" r="2.5" fill="${SPACE[id].col}"/>`;return `<g class="org" data-w="${id}"><circle cx="${px.toFixed(1)}" cy="${y}" r="16" fill="transparent"/><circle cx="${px.toFixed(1)}" cy="${y}" r="${on?6:4}" fill="${SPACE[id].col}"${on?' stroke="#ffd43b" stroke-width="2.5"':''}/><text x="${px.toFixed(1)}" y="${up?y-12:y+20}" text-anchor="${px>x1-20?'end':'middle'}" fill="${on?'#ffd43b':'#e9ecef'}" font-size="12" font-weight="${on?700:500}">${esc(SPACE[id].name[li])}</text></g>`}).join('');
+  const mx=x0+(x1-x0)*SPACE.mars.au/SPACE.neptune.au;
+  return `<svg viewBox="0 0 400 250" role="img" aria-label="${esc(x.scaleT)}"><rect width="400" height="250" fill="#0b0e22" rx="10"/>
+    ${line(80,x.inner,['mercury','venus','earth','mars'],SPACE.mars.au)}${line(190,x.outer,PLANETS,SPACE.neptune.au)}
+    <path d="M${x0} 212V218H${mx.toFixed(1)}V212" stroke="#ced4da" stroke-width="1.5" fill="none"/>
+    <text x="${x0}" y="236" fill="#ced4da" font-size="11">↑ ${esc(x.inner)}</text></svg><p class="note">${esc(x.scaleNote)}</p>`}
+function scaleCard(){const x=SPT(),t=TL(),li=LX(),sel=SPV.walk,row=(k,v)=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`,ab=n=>fill(x.about,{n:nf(n)});
+  const name=id=>id==='star'?x.star:SPACE[id].name[li];
+  let res='';
+  if(sel==='star')res=factBox('sp-x2','',fill(x.starTx,{n:nf(Number(starKm().toPrecision(2)))}));
+  else if(sel){const mm=walkMm(sel),m=walkM(sel),moon=sel==='moon';
+    res=`<div class="stats"><div class="wide"><span>${esc(x.sizeL)}</span><b>${esc(nf(r2(mm))+' '+x.mm+', '+x.th[WALK_TH[sel]])}</b></div>${moon?row(x.awayMoon,ab(Math.round(m*100))+' '+x.cm):row(x.awayL,ab(r2(m))+' '+x.m)+row(x.stepsL,ab(r2(m/STEP_M)))}</div>`}
+  return `<div class="prompt">${sel?bigWord(name(sel)):`<span class="qp">${esc(x.scaleTap)}</span>`}</div>${res}
+    <div class="list">${WALK.map(id=>`<button data-w="${id}" aria-pressed="${id===sel}">${esc(name(id))}</button>`).join('')}</div>
+    ${factBox('sp-x1',x.scaleT,fill(x.scaleTx,{m:nf(r2(walkM('earth')))}))}`}
+const SPX_VIEW={ball:[ballFig,ballCard],stars:[starsFig,starsCard],moon:[moonFig,moonCard],scale:[scaleFig,scaleCard]};
 function spaceCard(){
   const t=TL(),li=LX();
   if(SPV.mode==='order'){const n=SPV.order.length;return `<div class="prompt"><span class="qp">${esc(t.orderP)}</span><div class="word">${n} / 8</div></div><div class="msg" id="sp-msg"></div>${n===8?`<button class="pill alt ib" id="sp-again"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="bl">${esc(t.next)}</span></button>`:plList(true)}`}
-  if(SPV.mode==='daynight')return factBox('sp-t',SPACET.dayT[li],SPACET.day[li]);
-  if(SPV.mode==='seasons')return factBox('sp-t',SPACET.seasonT[li],SPACET.season[li]);
-  if(SPV.mode==='moon')return factBox('sp-t',SPACET.moonT[li],SPACET.moon[li]);
+  if(SPX_VIEW[SPV.mode])return SPX_VIEW[SPV.mode][1]();
+  if(SPV.mode==='daynight')return factBox('sp-t',SPACET.dayT[li],SPACET.day[li])+spinOrbit();
+  if(SPV.mode==='seasons')return factBox('sp-t',SPACET.seasonT[li],SPACET.season[li])+spinOrbit()+factBox('sp-x1','',SPT().opp);
   if(!SPV.sel)return `<div class="prompt"><div class="word" style="font-size:clamp(var(--fs-2xl),3vw,var(--fs-3xl))">${esc(t.tapPlanet)}</div></div>`+plList()+factBox('sp-t',SPACET.sysT[li],SPACET.sys[li]);
   const p=SPACE[SPV.sel],row=(k,v)=>`<div><span>${esc(k)}</span><b>${v}</b></div>`;
   return `<div class="prompt">${bigWord(p.name[li])}<div class="job"><b>${esc(p.nick[li])}</b></div><div class="row"><button class="pill ib" data-say="${esc(p.name[li])}"><svg class="ic" aria-hidden="true"><use href="#i-volume-2"/></svg><span class="bl">${esc(L().listen)}</span></button></div></div>
@@ -3105,19 +3290,33 @@ const WHO_SPACE=[
  says:[["There is no gravity in space.","В космосе нет притяжения.","Uzayda yer çekimi yoktur."],["They and the station are falling around the Earth all the time.","Они вместе со станцией всё время падают вокруг Земли.","Onlar ve istasyon, Dünya'nın etrafında sürekli düşüyor."],["The air in the station holds them up.","Их держит воздух на станции.","İstasyondaki hava onları tutar."]],ans:1,
  why:["Up there the Earth still pulls almost as hard as on the ground. The station and the astronauts fall together, but they fly sideways so fast that they keep missing the Earth. That is an orbit.","Там, наверху, Земля притягивает почти так же сильно, как у земли. Станция и космонавты падают вместе, но летят вбок так быстро, что всё время пролетают мимо Земли. Это и есть орбита.","Orada Dünya neredeyse yerdeki kadar güçlü çeker. İstasyon ve astronotlar birlikte düşer, ama yana doğru o kadar hızlı giderler ki Dünya'yı hep ıskalarlar. Buna yörünge denir."]}];
 function renderSpace(){const t=TL(),who=SPV.mode==='who'&&whoNow(WHO_SPACE,'space');
-  $('#tp-space').innerHTML=modeBar('sp-modes',[['planets','orbit',t.planets],['daynight','sun',t.daynight],['seasons','leaf',t.seasons],['moon','moon',t.moon],['order','rocket',t.order],['who','smile',t.who]],SPV.mode)+
+  $('#tp-space').innerHTML=modeBar('sp-modes',[['planets','orbit',t.planets],['ball','globe',SPT().ballM],['daynight','sun',t.daynight],['seasons','leaf',t.seasons],['moon','moon',t.moon],['stars','sparkles',SPT().stars],['scale','ruler',SPT().scale],['order','rocket',t.order],['who','smile',t.who]],SPV.mode)+
    `<section class="tstage"><div class="tfig" id="sp-fig">${who?whoFig(who.w,who.v.p,'sp-who'):spaceFigure()}</div><div class="tcard">${who?whoCrd(who.w,who.v.p,'sp-who'):spaceCard()}</div></section>`}
 $('#tp-space').addEventListener('click',e=>{const t=TL();
   const mb=e.target.closest('#sp-modes button');if(mb){SPV.mode=mb.dataset.v;SPV.sel='';SPV.order=[];renderSpace();return}
   if(e.target.closest('#sp-again')){SPV.order=[];renderSpace();return}
   const wb=e.target.closest('[data-who]');if(wb){whoTap(WHO_SPACE,'space',+wb.dataset.who,renderSpace,'#tp-space .tcard');return}
   if(e.target.closest('#sp-whon')){whoNext(WHO_SPACE,'space',renderSpace);return}
+  if(spxClick(e))return;
   const ph=e.target.closest('[data-ph]');if(ph){SPV.moonSel=+ph.dataset.ph;renderSpace();say('',SPACET.phases[LX()][SPV.moonSel]);return}
   const g=e.target.closest('[data-p]');if(!g)return;const p=g.dataset.p;
   if(SPV.mode==='order'){const want=PLANETS[SPV.order.length];if(!want)return;
     if(p===want){SPV.order.push(p);say('',SPACE[p].name[LX()]);if(SPV.order.length===8)tStar(3);renderSpace();if(SPV.order.length===8){$('#sp-msg').textContent=t.orderOk;$('#sp-msg').className='msg ok'}}
     else{const m=$('#sp-msg');m.textContent=t.orderNo;m.className='msg bad'}return}
   SPV.sel=p;renderSpace();say('',SPACE[p].name[LX()])});
+/* clicks and the sunlight slider for the added Space views */
+function spxClick(e){const x=SPT();
+  if(e.target.closest('#sp-zoom')){SPV.near=!SPV.near;renderSpace();return true}
+  if(e.target.closest('#sp-drop')){renderSpace();return true}
+  if(e.target.closest('#sp-add')){ballAdd(BALL_AT.find(a=>!SPV.people.includes(a))??Math.random()*360);return true}
+  if(e.target.closest('#sp-coin')){SPV.coinAway=!SPV.coinAway;renderSpace();return true}
+  const sv=e.target.closest('[data-sv]');if(sv){SPV.starView=sv.dataset.sv;renderSpace();return true}
+  const w=e.target.closest('[data-w]');if(w){SPV.walk=w.dataset.w;renderSpace();say('',w.dataset.w==='star'?x.star:SPACE[w.dataset.w].name[LX()]);return true}
+  const svg=SPV.mode==='ball'&&!SPV.near&&e.target.closest('#sp-ball');
+  if(svg){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());
+    ballAdd(Math.atan2(q.x-BALL_CX,BALL_CY-q.y)*180/Math.PI);return true}
+  return false}
+$('#tp-space').addEventListener('input',e=>{if(e.target.id==='sp-light'){SPV.light=+e.target.value;const f=$('#sp-fig svg');if(f)f.outerHTML=skySvg()}});
 
 /* ---------- topic: matter ---------- */
 const MV={mode:'states',temp:-15,goal:-15,st:'solid',ph:null,chg:[],chgAt:0,sel:'',parts:null,raf:0,last:'',sortQ:null,ex:0,exPick:null,exGo:false,exZoom:false,who:0,whoPick:null};
