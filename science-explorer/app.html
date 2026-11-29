@@ -27,6 +27,7 @@
   /* data colours: fills that carry --on-light text, or swatches next to a label */
   --fam-alk:#ff6b6b;--fam-ae:#ffa94d;--fam-tm:#ffd43b;--fam-ptm:#a9e34b;--fam-mtl:#63e6be;--fam-nm:#4dabf7;--fam-hal:#b197fc;--fam-ng:#f783ac;--fam-lan:#ffc078;--fam-act:#e599f7;
   --game-1:#ffd43b;--game-2:#63e6be;--game-3:#ffa94d;--game-4:#b197fc;--game-5:#74c0fc;--game-6:#c0eb75;
+  --game-7:#ffa8a8;
   --topic-el:#3b5bdb;--topic-mol:#0b7285;--topic-body:#c2255c;--topic-cell:#237a36;
   --player-kid:#f59f00;--player-adult:#845ef7;
   --proton:#e03131;--neutron:#6b7689;--electron:#1971c2;--proton-ink:light-dark(#c92a2a,#ff8787);--electron-ink:light-dark(#1864ab,#74c0fc);
@@ -103,7 +104,7 @@ main{padding:var(--s5) max(var(--gutter),env(safe-area-inset-right,0px)) var(--s
 .ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .game .ic{width:22px;height:22px}
 .ls{display:none}
-.g5{--g:var(--game-5)}.g6{--g:var(--game-6)}.g1{--g:var(--game-1)}.g2{--g:var(--game-2)}.g3{--g:var(--game-3)}.g4{--g:var(--game-4)}
+.g5{--g:var(--game-5)}.g6{--g:var(--game-6)}.g7{--g:var(--game-7)}.g1{--g:var(--game-1)}.g2{--g:var(--game-2)}.g3{--g:var(--game-3)}.g4{--g:var(--game-4)}
 /* the table */
 .scroll{overflow-x:auto;padding-bottom:var(--s1)}
 .pt{display:grid;grid-template-columns:repeat(18,minmax(38px,1fr));grid-template-rows:repeat(7,auto) var(--s4) auto auto;gap:var(--s0);min-width:740px}
@@ -369,6 +370,7 @@ h3{margin:var(--s2) 0 calc(-1*var(--s2));font-size:var(--fs-xl);font-weight:700}
 #tp-cells .cstage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--s5);align-items:start}
 #tp-cells .cfig{position:relative;background:var(--surface);border-radius:var(--r3);padding:var(--s3)}
 #tp-cells .cfig svg{display:block;width:100%;height:auto;max-height:calc(100svh - 190px)}
+#tp-cells .cfig .whofig svg.ic{display:inline;width:40px;height:40px;max-height:none}#tp-cells .cfig .pal .who svg.ic{width:var(--tap);height:var(--tap)}
 .cfig .hit{fill:transparent}
 .cwait{aspect-ratio:1/1.1}
 .cfig .credit{margin:var(--s2) 0 0;font-size:var(--fs-xs);color:var(--ink-mute);text-align:center}
@@ -749,6 +751,27 @@ h3{margin:var(--s2) 0 calc(-1*var(--s2));font-size:var(--fs-xl);font-weight:700}
 #lab .readrow{align-items:center}
 #lab-hint{display:inline-flex;align-items:center;gap:var(--s2)}
 #lab-hint .ic{width:20px;height:20px}
+/* Lab reactions: molecules as rows of atom balls, and an atom tally before and after */
+.rx{display:grid;gap:var(--s3)}
+.rxpick{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.rxpick button{border-radius:var(--r2);padding:0 var(--s3);min-height:var(--tap);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--line)}
+.rxpick button[aria-pressed=true]{background:var(--brand);color:var(--on-brand);box-shadow:none}
+.rxrow{display:grid;gap:var(--s1)}
+.rxms{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.rxm{display:grid;justify-items:center;gap:var(--s0);padding:var(--s1) var(--s2);border-radius:var(--r2);background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line)}
+.rxm b{font-size:var(--fs-sm)}.rxn{display:flex;align-items:center;gap:var(--s1)}.rxn>b{font-size:var(--fs-lg)}
+.rxa{display:flex;flex-wrap:wrap;justify-content:center;max-width:132px}
+.rx i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:var(--r-round);background:var(--c);font-style:normal;font-size:var(--fs-2xs);font-weight:700;box-shadow:0 0 0 1px var(--line);margin:1px}
+.rxt{border-collapse:collapse;font-size:var(--fs-lg)}
+.rxt th,.rxt td{padding:var(--s1) var(--s3);text-align:center}.rxt td:first-child{text-align:left;white-space:nowrap}
+.rxt th{color:var(--ink-mute);font-size:var(--fs-sm)}
+.rx>.pill{justify-self:start}.rxgo{display:inline-flex;align-items:center;gap:var(--s2)}
+/* "Who is right?" for atoms, in the sheet */
+#elwho{display:grid;gap:var(--s4)}
+#elwho .ewcard{display:grid;gap:var(--s3)}
+#elwho .prompt{background:var(--surface);border-radius:var(--r3);padding:var(--s3) var(--s4)}
+#elwho .msg{font-size:var(--fs-xl);font-weight:700}#elwho .msg.ok{color:var(--ok)}#elwho .msg.bad{color:var(--bad)}
+@media(max-width:600px){#lab #lab-rx{order:8}}
 .ltip{font-size:var(--fs-lg);font-weight:600;background:var(--surface);border-radius:var(--r2);padding:var(--s3) var(--s4)}
 .tray{display:flex;flex-wrap:wrap;gap:var(--s2);min-height:48px;align-items:center;padding:var(--s2);border-radius:var(--r2);background:var(--surface)}
 .tray .help{padding-left:var(--s2)}
@@ -849,6 +872,7 @@ h3{margin:var(--s2) 0 calc(-1*var(--s2));font-size:var(--fs-xl);font-weight:700}
     <button class="game g4" data-go="heavy"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg><span id="gs4"></span></button>
     <button class="game g5" data-go="duel"><svg class="ic" aria-hidden="true"><use href="#i-swords"/></svg><span id="gs5"></span></button>
     <button class="game g6" data-go="lab"><svg class="ic" aria-hidden="true"><use href="#i-test-tubes"/></svg><span id="gs6"></span></button>
+    <button class="game g7" data-go="elwho"><svg class="ic" aria-hidden="true"><use href="#i-smile"/></svg><span id="gs7"></span></button>
   </nav>
   <section class="quiz" id="quiz" hidden aria-live="polite">
     <span class="qp" id="q-prompt"></span>
@@ -871,6 +895,7 @@ h3{margin:var(--s2) 0 calc(-1*var(--s2));font-size:var(--fs-xl);font-weight:700}
     <button data-v="compare"><svg class="ic" aria-hidden="true"><use href="#i-split"/></svg><span id="cm-compare"></span></button>
     <button data-v="find"><svg class="ic" aria-hidden="true"><use href="#i-microscope"/></svg><span id="cm-find"></span></button>
     <button data-v="sort"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span id="cm-sort"></span></button>
+    <button data-v="who"><svg class="ic" aria-hidden="true"><use href="#i-smile"/></svg><span id="cm-who"></span></button>
   </nav>
   <section class="cstage"><div class="cfig" id="c-fig"></div><div class="ccard" id="c-card"></div></section>
   <section class="cintro" id="c-intro"></section>
@@ -967,6 +992,7 @@ h3{margin:var(--s2) 0 calc(-1*var(--s2));font-size:var(--fs-xl);font-weight:700}
       <div class="fact"><b class="fbt" id="sx-t1"></b><div class="words" id="sx-w1"></div><button class="along" data-sx="1"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span class="sxal"></span></button></div><div class="fact"><b class="fbt" id="sx-t2"></b><div class="words" id="sx-w2"></div><button class="along" data-sx="2"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span class="sxal"></span></button></div><div class="fact"><b class="fbt" id="sx-t3"></b><div class="words" id="sx-w3"></div><button class="along" data-sx="3"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span class="sxal"></span></button></div><div class="fact"><b class="fbt" id="sx-t4"></b><div class="words" id="sx-w4"></div><button class="along" data-sx="4"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span class="sxal"></span></button></div>
     </div>
     <div class="panel" id="duel" hidden><div id="du-box"></div></div>
+    <div class="panel" id="elwho" hidden><h2 id="ew-title"></h2><div id="ew-box"></div></div>
     <div class="panel" id="lab" hidden>
       <h2 id="lab-title"></h2><p class="help" id="lab-intro" style="margin-top:calc(-1*var(--s2))"></p>
       <p class="help" id="lab-ve"></p>
@@ -976,6 +1002,7 @@ h3{margin:var(--s2) 0 calc(-1*var(--s2));font-size:var(--fs-xl);font-weight:700}
       <div class="bmsg" id="lab-msg" aria-live="polite"></div>
       <div class="ltip" id="lab-tip" aria-live="polite" hidden></div>
       <div class="fact" id="lab-desc" hidden><div class="words" id="lab-words"></div></div>
+      <div class="fact rx" id="lab-rx"></div>
       <div class="mols" id="lab-found"></div>
     </div>
     <div class="panel grown" id="grown" hidden>
@@ -2102,7 +2129,8 @@ function applyLang(){
   renderTable();voiceNotes();
   TOPIC_IDS.forEach(x=>{const e=$('#tab-'+x);if(e){e.textContent=t['tab_'+x];e.parentNode.title=t['tab_'+x];e.parentNode.setAttribute('aria-label',t['tab_'+x])}});if(S.topic&&TOPIC_RENDER[S.topic])TOPIC_RENDER[S.topic]();
   if(quiz.z){showQ();showClue()}
-  if(!$('#sheet').hidden){if(panel==='build'){setWord($('#b-goal'),nm(B.goal));renderBuild()}else if(panel==='info'&&cur)openEl(cur,true);else if(panel==='mbuild')renderMB();else if(panel==='home')renderHome();else if(panel==='heavy')renderHeavy();else if(panel==='grown')renderGrown();else if(panel==='shellsx')renderShells();else if(panel==='duel')renderDuel();else if(panel==='lab')renderLab()}
+  if(!$('#sheet').hidden){if(panel==='build'){setWord($('#b-goal'),nm(B.goal));renderBuild()}else if(panel==='info'&&cur)openEl(cur,true);else if(panel==='mbuild')renderMB();else if(panel==='home')renderHome();else if(panel==='heavy')renderHeavy();else if(panel==='grown')renderGrown();else if(panel==='shellsx')renderShells();else if(panel==='duel')renderDuel();else if(panel==='lab')renderLab();else if(panel==='elwho')renderElWho()}
+  $('#gs7').textContent=TL().who;
 }
 ['#langs2'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.lang=b.dataset.l;save();applyLang()}));
 $('#gearBtn').onclick=()=>{location.hash='grown'};
@@ -2186,7 +2214,7 @@ $('#back').onclick=()=>{location.hash='table'};
 $('#prev').onclick=()=>{location.hash='el-'+(cur>1?cur-1:118)};
 $('#next').onclick=()=>{location.hash='el-'+(cur<118?cur+1:1)};
 document.addEventListener('keydown',e=>{if($('#sheet').hidden)return;if(e.key==='Escape')$('#back').click();if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click()});
-function route(){const tm=/^#t-(\w+)$/.exec(location.hash);if(tm){if(!$('#sheet').hidden)closeEl();setTopic(tm[1]);return}const P={duel:openDuel,lab:openLab,shells:()=>openShells(SX.z||cur||8),build:openBuild,molecule:openMB,home:openHome,heavy:openHeavy,grown:openGrown}[location.hash.slice(1)];if(P)return P();const m=/^#el-(\d{1,3})$/.exec(location.hash);const z=m?+m[1]:0;if(z>=1&&z<=118)openEl(z);else if(!$('#sheet').hidden)closeEl()}
+function route(){const tm=/^#t-(\w+)$/.exec(location.hash);if(tm){if(!$('#sheet').hidden)closeEl();setTopic(tm[1]);return}const P={duel:openDuel,lab:openLab,shells:()=>openShells(SX.z||cur||8),build:openBuild,molecule:openMB,home:openHome,heavy:openHeavy,grown:openGrown,elwho:openElWho}[location.hash.slice(1)];if(P)return P();const m=/^#el-(\d{1,3})$/.exec(location.hash);const z=m?+m[1]:0;if(z>=1&&z<=118)openEl(z);else if(!$('#sheet').hidden)closeEl()}
 window.addEventListener('hashchange',route);
 
 /* ---------- 3D viewer ---------- */
@@ -2439,13 +2467,67 @@ function renderLab(){
     if(isNew){S.lab.push(hit.f);S.stars+=1;save();progress();toast('★ +1');say(`mol/${S.lang}/${hit.f}`,txt);$('#lab-count').textContent=fill(t.labFound,{n:S.lab.length,m:MOLS.length})}
     LAB.goal=null;LAB.h=0}
   else{$('#lab-desc').hidden=true;m.textContent=tr.length?t.labHint:'';m.className='bmsg';drawLoose(LAB.tray,t.labT)}
-  labTip()
+  labTip();renderRx()
 }
 $('#lab-pal').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if((LAB.tray[a]||0)<12){LAB.tray[a]=(LAB.tray[a]||0)+1;renderLab()}});
 $('#lab-hint').onclick=()=>{LAB.h=Math.min(LAB.h+1,2);labTip()};
 $('#lab-tray').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){LAB.tray[b.dataset.r]--;renderLab()}});
 $('#lab-empty').onclick=()=>{LAB.tray={};LAB.goal=null;LAB.h=0;renderLab()};
 $('#lab-found').addEventListener('click',e=>{const b=e.target.closest('[data-lf]');if(!b)return;const x=MOLS.find(y=>y.f===b.dataset.lf);if(x){LAB.tray=parseF(x.f);renderLab()}});
+
+/* Lab reactions: start from whole molecules, count every atom before and after; nothing is made or lost, only the partners change */
+const LABRX=[{id:'water',ic:'droplet',b:['H2','H2','O2'],a:['H2O','H2O'],show:'H2O'},
+ {id:'wood',ic:'flame',b:['C6H10O5','O2','O2','O2','O2','O2','O2'],a:['CO2','CO2','CO2','CO2','CO2','CO2','H2O','H2O','H2O','H2O','H2O'],show:'CO2'}];
+const LABRXT={
+en:{t:'Count the atoms',water:'Hydrogen + oxygen',wood:'Burning wood',ask:'Count the atoms before. Then mix and count again.',go:{water:'Mix them!',wood:'Burn it!'},before:'Before',after:'After',
+  wood1:'A tiny piece of wood',same:'Same atoms, new partners. None made, none lost.',
+  why:{water:'Two hydrogen molecules and one oxygen molecule swap partners. They make two water molecules.',wood:'Wood is made mostly of carbon, hydrogen and oxygen atoms. When it burns, they join oxygen from the air and fly away as carbon dioxide and water vapour. You cannot see these gases. The ash is the little bit that does not burn.'},again:'Again'},
+ru:{t:'Посчитай атомы',water:'Водород + кислород',wood:'Горит дерево',ask:'Посчитай атомы до. Потом смешай и посчитай снова.',go:{water:'Смешать!',wood:'Поджечь!'},before:'До',after:'После',
+  wood1:'Крошечный кусочек дерева',same:'Те же атомы, новые партнёры. Ни один не появился и не пропал.',
+  why:{water:'Две молекулы водорода и одна молекула кислорода меняются партнёрами. Получаются две молекулы воды.',wood:'Дерево состоит в основном из атомов углерода, водорода и кислорода. Когда оно горит, они соединяются с кислородом из воздуха и улетают углекислым газом и водяным паром. Эти газы не видно. Зола — это та малая часть, которая не горит.'},again:'Ещё раз'},
+tr:{t:'Atomları say',water:'Hidrojen + oksijen',wood:'Odun yanıyor',ask:'Önce atomları say. Sonra karıştır ve yeniden say.',go:{water:'Karıştır!',wood:'Yak!'},before:'Önce',after:'Sonra',
+  wood1:'Minicik bir odun parçası',same:'Aynı atomlar, yeni eşler. Hiçbiri yoktan var olmadı, hiçbiri kaybolmadı.',
+  why:{water:'İki hidrojen molekülü ve bir oksijen molekülü eş değiştirir. İki su molekülü oluşur.',wood:'Odun çoğunlukla karbon, hidrojen ve oksijen atomlarından oluşur. Yanınca bu atomlar havadaki oksijenle birleşir ve karbondioksit ile su buharı olarak uçar. Bu gazları göremeyiz. Kül, yanmayan küçük kısımdır.'},again:'Yeniden'}};
+const RX={k:0,done:false};
+const rxSum=fs=>fs.reduce((c,f)=>{Object.entries(parseF(f)).forEach(([e,n])=>c[e]=(c[e]||0)+n);return c},{});
+const rxAtoms=f=>Object.entries(parseF(f)).flatMap(([e,n])=>Array(n).fill(e)).map(e=>`<i style="--c:${hex(e)};color:${inkOn(e)}">${e}</i>`).join('');
+const rxMol=(f,t)=>`<span class="rxm${f.length>4?' big':''}"><span class="rxa">${rxAtoms(f)}</span><b>${f.length>4?esc(t.wood1):f.replace(/(\d+)/g,'<sub>$1</sub>')}</b></span>`;
+/* two or three of a molecule are drawn one by one; more are drawn once with "6 ×" so the card stays short on a phone */
+const rxList=(fs,t)=>[...new Set(fs)].map(f=>{const n=fs.filter(x=>x===f).length;return n>2?`<span class="rxn"><b>${n} ×</b>${rxMol(f,t)}</span>`:rxMol(f,t).repeat(n)}).join('');
+function renderRx(){const t=LABRXT[S.lang],r=LABRX[RX.k],bs=rxSum(r.b),as=rxSum(r.a);
+  $('#lab-rx').innerHTML=`<b class="fbt">${esc(t.t)}</b><div class="rxpick">${LABRX.map((x,i)=>`<button data-rx="${i}" aria-pressed="${i===RX.k}">${esc(t[x.id])}</button>`).join('')}</div>
+   <div class="rxrow"><span class="qp">${esc(t.before)}</span><div class="rxms">${rxList(r.b,t)}</div></div>
+   ${RX.done?`<div class="rxrow"><span class="qp">${esc(t.after)}</span><div class="rxms">${rxList(r.a,t)}</div></div>`:`<p class="help">${esc(t.ask)}</p>`}
+   <table class="rxt"><thead><tr><th></th><th>${esc(t.before)}</th><th>${esc(t.after)}</th></tr></thead><tbody>${Object.keys(bs).map(e=>`<tr><td><i style="--c:${hex(e)};color:${inkOn(e)}">${e}</i> ${esc(lowNm(e))}</td><td>${bs[e]}</td><td>${RX.done?as[e]+' ✓':'?'}</td></tr>`).join('')}</tbody></table>
+   ${RX.done?`<div class="bmsg ok">${esc(t.same)}</div>${factBox('lab-rxw','',t.why[r.id])}<button class="pill alt ib" id="lab-rxa"><svg class="ic" aria-hidden="true"><use href="#i-refresh-cw"/></svg><span class="bl">${esc(t.again)}</span></button>`
+     :`<button class="pill rxgo" id="lab-rxgo"><svg class="ic" aria-hidden="true"><use href="#i-${r.ic}"/></svg><span>${esc(t.go[r.id])}</span></button>`}`}
+$('#lab-rx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.rx){RX.k=+b.dataset.rx;RX.done=false;renderRx();return}
+  if(b.id==='lab-rxa'){RX.done=false;renderRx();return}
+  if(b.id==='lab-rxgo'){const r=LABRX[RX.k],t=LABRXT[S.lang];RX.done=true;S.labRx=S.labRx||[];
+    if(!S.labRx.includes(r.id)){S.labRx.push(r.id);S.stars+=1;save();progress();toast('★ +1')}
+    renderRx();const m=MOLS.find(x=>x.f===r.show);if(m)showMol(m);say('',t.same)}});
+
+/* "Who is right?" for atoms opens from the shelf, like the other element games */
+function openElWho(){showPanel('elwho',false);renderElWho()}
+function renderElWho(){const {v,w}=whoNow(WHO_ATOMS,'atoms');$('#ew-title').textContent=TL().who;$('#ew-box').innerHTML=whoFig(w,v.p,'ew-who')+`<div class="ewcard">${whoCrd(w,v.p,'ew-who')}</div>`}
+$('#ew-box').addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(b){whoTap(WHO_ATOMS,'atoms',+b.dataset.who,renderElWho,'#ew-box');return}
+  if(e.target.closest('#ew-whon')){whoNext(WHO_ATOMS,'atoms',renderElWho);$('#sheet').scrollTop=0}});
+
+/* "Who is right?" for atoms: inherence, "atoms are alive", "cells are not made of atoms", atoms destroyed by fire (Talanquer 2006; AAAS 2011) */
+const WHO_ATOMS=[
+{ic:'gem',sit:["If you could see one single gold atom, would it be golden?","Если бы ты увидел один атом золота, был бы он золотым?","Tek bir altın atomunu görebilseydin, altın renginde mi olurdu?"],
+ says:[["Yes, of course. Gold is golden.","Конечно. Золото же золотое.","Elbette. Altın, altın renklidir."],["No. One atom is not golden or shiny. Gold looks golden when very many atoms are together.","Нет. Один атом не золотой и не блестит. Золото выглядит золотым, когда вместе очень много атомов.","Hayır. Tek atom altın renkli ya da parlak değildir. Çok sayıda atom bir araya gelince altın, altın rengi görünür."],["It would be silver.","Он был бы серебряным.","Gümüş renginde olurdu."]],ans:1,
+ why:["Colour, shine and softness are not inside one atom. They come from very, very many atoms together. An atom is also far too small to see, even in a microscope.","Цвет, блеск и мягкость не прячутся внутри одного атома. Они появляются, когда вместе очень-очень много атомов. И атом слишком мал, его не увидеть даже в микроскоп.","Renk, parlaklık ve yumuşaklık tek bir atomun içinde değildir. Bunlar çok çok sayıda atom bir arada olunca ortaya çıkar. Ayrıca atom, mikroskopla bile görülemeyecek kadar küçüktür."]},
+{ic:'atom',sit:["Are atoms alive?","Атомы живые?","Atomlar canlı mı?"],
+ says:[["Yes. I am alive, so my atoms are alive too.","Да. Я живой, значит, и мои атомы живые.","Evet. Ben canlıyım, o yüzden atomlarım da canlı."],["Only the atoms in animals and plants are alive.","Живые только атомы в животных и растениях.","Sadece hayvanlardaki ve bitkilerdeki atomlar canlıdır."],["No. Atoms are not alive. Living things are made of atoms that are not alive.","Нет. Атомы не живые. Живое состоит из неживых атомов.","Hayır. Atomlar canlı değildir. Canlılar, canlı olmayan atomlardan oluşur."]],ans:2,
+ why:["Atoms do not eat, grow or have babies. The same kinds of atoms are in you, in rocks and in the air. Life comes from how very many atoms work together in cells.","Атомы не едят, не растут и не размножаются. Такие же атомы есть в тебе, в камнях и в воздухе. Жизнь получается, когда очень много атомов работают вместе в клетках.","Atomlar yemek yemez, büyümez, yavru yapmaz. Aynı tür atomlar sende, taşlarda ve havada vardır. Yaşam, çok sayıda atomun hücrelerde birlikte çalışmasından doğar."]},
+{ic:'microscope',sit:["Are your cells made of atoms?","Твои клетки состоят из атомов?","Hücrelerin atomlardan mı oluşur?"],
+ says:[["No. Cells are made of cell stuff, not atoms.","Нет. Клетки из клеточного вещества, а не из атомов.","Hayır. Hücreler atomdan değil, hücre maddesinden yapılır."],["Yes. Cells are made of molecules, and molecules are made of atoms.","Да. Клетки состоят из молекул, а молекулы из атомов.","Evet. Hücreler moleküllerden, moleküller de atomlardan oluşur."],["Only the nucleus is made of atoms.","Из атомов сделано только ядро клетки.","Sadece çekirdek atomlardan yapılır."]],ans:1,
+ why:["Everything is made of atoms: you, your cells, water, air and rocks. One cell is built from a huge number of molecules, and every molecule is built from atoms.","Всё на свете состоит из атомов: ты, твои клетки, вода, воздух и камни. Одна клетка построена из огромного числа молекул, а каждая молекула из атомов.","Her şey atomlardan oluşur: sen, hücrelerin, su, hava ve taşlar. Bir hücre çok büyük sayıda molekülden, her molekül de atomlardan yapılır."]},
+{ic:'flame',sit:["When wood burns, what happens to its atoms?","Что происходит с атомами дерева, когда оно горит?","Odun yanınca atomlarına ne olur?"],
+ says:[["They burn up and are gone.","Они сгорают и исчезают.","Yanıp yok olurlar."],["They turn into fire.","Они превращаются в огонь.","Ateşe dönüşürler."],["They join oxygen from the air and fly away as gases. A few stay in the ash.","Они соединяются с кислородом из воздуха и улетают газами. Немного остаётся в золе.","Havadaki oksijenle birleşip gaz olarak uçarlar. Birazı külde kalır."]],ans:2,
+ why:["A fire never destroys atoms. They get new partners and make carbon dioxide and water vapour, gases you cannot see. Try it in the Lab!","Огонь никогда не уничтожает атомы. Они находят новых партнёров и становятся углекислым газом и водяным паром, а их не видно. Попробуй в Лаборатории!","Ateş atomları asla yok etmez. Atomlar yeni eşler bulup karbondioksit ve su buharı olur. Bu gazları göremeyiz. Laboratuvarda dene!"]}];
 
 /* ---------- duel for two: one device split in halves, or two devices through the room ---------- */
 let ROOM=null;(async()=>{try{ROOM=await window.claude?.use?.('room')}catch(e){ROOM=null}if(panel==='duel'&&DU.st==='setup')renderDuel()})();
@@ -2768,6 +2850,7 @@ function cLabels(svg,show){const lb=svg.querySelector('#lbls');if(!lb)return;lb.
 function cMark(){document.querySelectorAll('#c-fig svg').forEach(svg=>{svg.classList.toggle('focus',!!CV.sel&&CV.view!=='find');svg.querySelectorAll('.org').forEach(o=>o.classList.toggle('sel',o.dataset.o===CV.sel&&CV.view!=='find'))})}
 function cFig(){
   const f=$('#c-fig'),t=LC();
+  if(CV.view==='who'){const {v,w}=whoNow(WHO_CELLS,'cells');f.innerHTML=whoFig(w,v.p,'c-who');return}
   if(CV.view==='compare'){f.innerHTML=`<div class="figs"><div>${animalSVG()}<div class="cap">${esc(t.animal)}</div></div><div>${plantSVG()}<div class="cap">${esc(t.plant)}</div></div></div>`}
   else{const cell=CV.view==='plant'||(CV.view!=='animal'&&CV.cell==='plant')?'plant':'animal';CV.cell=cell;f.innerHTML=cell==='plant'?plantSVG():animalSVG()}
   f.insertAdjacentHTML('beforeend','<p class="credit">Pictures based on <a href="https://commons.wikimedia.org/wiki/File:Simple_diagram_of_animal_cell_(blank).svg" target="_blank" rel="noopener">domdomegg’s cell diagrams</a>, CC BY 4.0</p>')
@@ -2776,6 +2859,7 @@ function cFig(){
 function cWhere(w){const t=LC();return w==='both'?t.both:w==='plant'?t.onlyPlant:t.onlyAnimal}
 function cCard(){
   const t=LC(),c=$('#c-card');
+  if(CV.view==='who'){const {v,w}=whoNow(WHO_CELLS,'cells');c.innerHTML=whoCrd(w,v.p,'c-who');return}
   if(CV.view==='find'){const q=CV.find;c.innerHTML=`<div class="prompt"><span class="qp">${esc(t.findP)}</span><div class="word${useSyl()?' sy':''}">${wordHTML(ctx(q,'name'))}</div></div><div class="msg" id="c-fmsg"></div><div class="row"><button class="pill alt ib" id="c-fnext"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="bl">${esc(t.next)}</span></button><button class="fexit" id="c-fexit" aria-label="${esc(L().back)}">✕</button></div>`;return}
   if(CV.view==='sort'){const q=CV.sortQ;c.innerHTML=`<div class="prompt"><span class="qp">${esc(t.sortP)}</span><div class="word${useSyl()?' sy':''}">${wordHTML(ctx(q,'name'))}</div></div><div class="choices" id="c-sch"><button data-s="plant">${esc(t.sPlant)}</button><button data-s="animal">${esc(t.sAnimal)}</button><button data-s="both">${esc(t.sBoth)}</button></div><div class="msg" id="c-smsg"></div><div class="row"><button class="pill alt ib" id="c-snext"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="bl">${esc(t.next)}</span></button></div>`;return}
   if(CV.view==='compare'){c.innerHTML=`<div class="fact"><b>${esc(t.cmpT)}</b><div style="overflow-x:auto;width:100%"><table class="cmp"><thead><tr><th>${esc(t.part)}</th><th>${esc(t.animal)}</th><th>${esc(t.plant)}</th></tr></thead><tbody>${CORGS.map(o=>`<tr><td><button class="lk" data-sel="${o.id}">${esc(ctx(o.id,'name'))}</button></td>${CCMP[o.id].map(v=>`<td class="c ${v}">${v==='y'?'✓':v==='n'?'✗':`<span class="m">✓ ${esc(t.cmpM)}</span>`}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`+(CELLT.diff?factBox('c-fdiff',CELLT.diffT[cli()],CELLT.diff[cli()]):'');return}
@@ -2791,7 +2875,7 @@ function cIntro(){const i=cli();$('#c-intro').innerHTML=CELLT.what?factBox('c-iw
 function renderCells(){const t=LC();
   const st=$('#tp-cells .cstage');st.classList.toggle('cprompt',CV.view==='find'||CV.view==='sort');st.classList.toggle('cfind',CV.view==='find');
   st.classList.toggle('cexplore',CV.view==='animal'||CV.view==='plant');st.classList.toggle('ccompare',CV.view==='compare');
-  ['animal','plant','compare','find','sort'].forEach(k=>$('#cm-'+k).textContent=t[k]);
+  ['animal','plant','compare','find','sort'].forEach(k=>$('#cm-'+k).textContent=t[k]);$('#cm-who').textContent=TL().who;
   document.querySelectorAll('#c-modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===CV.view));
   cFig();cCard();cIntro();cPhoneFit();
   const svg=$('#c-fig svg');if(svg&&CV.view!=='find'&&CV.view!=='compare')requestAnimationFrame(()=>cLabels(svg,!CV.sel))}
@@ -2823,6 +2907,16 @@ $('#c-card').addEventListener('click',e=>{const b=e.target.closest('button');if(
     if(b.dataset.s===ans){m.textContent=t.sortOk;m.className='msg ok';S.cells.sorted++;cStar(1)}else{b.classList.add('no');m.textContent=fill(t.sortNo,{x:cWhere(ans)});m.className='msg bad'}
     setTimeout(()=>{cNewSort();renderCells()},1900)}});
 
+/* "Who is right?" for cells: one cell can be a whole living thing, and big animals have more cells, not bigger ones */
+const WHO_CELLS=[
+{ic:'bug',sit:["A bacterium is just one tiny cell. Is it alive?","Бактерия — это всего одна крошечная клетка. Она живая?","Bir bakteri sadece tek bir minicik hücredir. Canlı mıdır?"],
+ says:[["No. It is only a little piece of something.","Нет. Это просто кусочек чего-то.","Hayır. Sadece bir şeyin küçük bir parçasıdır."],["Yes. One cell can be a whole living thing. It eats, grows and makes new bacteria.","Да. Одна клетка может быть целым живым существом. Она питается, растёт и делает новые бактерии.","Evet. Tek bir hücre bütün bir canlı olabilir. Beslenir, büyür ve yeni bakteriler yapar."],["Only when it is inside a person.","Только когда она внутри человека.","Sadece bir insanın içindeyken."]],ans:1,
+ why:["Many living things are just one cell: bacteria and lots of tiny creatures in pond water. That one cell does everything it needs to live.","Многие живые существа — это всего одна клетка: бактерии и много крошечных жителей прудов. Эта одна клетка делает всё, что нужно для жизни.","Birçok canlı sadece tek bir hücredir: bakteriler ve gölet suyundaki pek çok minik canlı. O tek hücre, yaşamak için gereken her şeyi yapar."]},
+{ic:'paw-print',sit:["An elephant is much bigger than a mouse. What about its cells?","Слон гораздо больше мыши. А его клетки?","Fil, fareden çok daha büyüktür. Peki hücreleri?"],
+ says:[["An elephant's cells are giant.","У слона клетки огромные.","Filin hücreleri dev gibidir."],["An elephant is one huge cell.","Слон — это одна огромная клетка.","Fil, kocaman tek bir hücredir."],["Its cells are about the same size. It just has many, many more of them.","Клетки примерно такого же размера. Просто у слона их намного-намного больше.","Hücreleri aşağı yukarı aynı boydadır. Sadece filde çok çok daha fazla hücre vardır."]],ans:2,
+ why:["Most animal cells are about the same tiny size. A big animal is big because it has far more cells, not bigger ones.","Большинство клеток у животных примерно одного крошечного размера. Большое животное большое, потому что у него гораздо больше клеток, а не потому, что они крупнее.","Hayvan hücrelerinin çoğu aşağı yukarı aynı minicik boydadır. Büyük bir hayvan, hücreleri daha büyük olduğu için değil, çok daha fazla hücresi olduğu için büyüktür."]}];
+$('#c-fig').addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(b)whoTap(WHO_CELLS,'cells',+b.dataset.who,renderCells,'#c-card')});
+$('#c-card').addEventListener('click',e=>{if(e.target.closest('#c-whon'))whoNext(WHO_CELLS,'cells',renderCells)});
 
 /* ---------- texts shared by the new topics ---------- */
 const TT={
@@ -2978,12 +3072,31 @@ function spaceCard(){
   return `<div class="prompt">${bigWord(p.name[li])}<div class="job"><b>${esc(p.nick[li])}</b></div><div class="row"><button class="pill ib" data-say="${esc(p.name[li])}"><svg class="ic" aria-hidden="true"><use href="#i-volume-2"/></svg><span class="bl">${esc(L().listen)}</span></button></div></div>
    <div class="stats">${row(t.dia,nf(p.d)+' '+t.km)}${p.au?row(t.dist,nf(Math.round(p.au*149.6))+' '+t.mkm):''}${row(t.dayL,(p.day>=48?nf(Math.round(p.day/24))+' '+t.days:nf(Math.round(p.day*10)/10)+' '+t.hrs))}${p.year?row(t.yearL,nf(Math.round(p.year*10)/10)+' '+t.days):''}${row(t.moonsL,nf(p.moons))}${row(t.tempL,(p.temp>0?'+':'')+p.temp+' °C')}</div>
    ${factBox('sp-e','',p.easy[li])}${S.sci?factBox('sp-s',L().sciL,p.sci[li]):''}${plList()}`}
-function renderSpace(){const t=TL();
-  $('#tp-space').innerHTML=modeBar('sp-modes',[['planets','orbit',t.planets],['daynight','sun',t.daynight],['seasons','leaf',t.seasons],['moon','moon',t.moon],['order','rocket',t.order]],SPV.mode)+
-   `<section class="tstage"><div class="tfig" id="sp-fig">${spaceFigure()}</div><div class="tcard">${spaceCard()}</div></section>`}
+/* "Who is right?" for space: the rival ideas children hold most often (Baxter 1989; Sharp 1996; Trumper 2001) */
+const WHO_SPACE=[
+{ic:'sun',sit:["Why does it get dark at night?","Почему ночью темно?","Gece neden karanlık olur?"],
+ says:[["The Sun goes down behind the hills.","Солнце прячется за холмы.","Güneş tepelerin arkasına saklanır."],["The Earth goes round the Sun once every day.","Земля каждый день облетает вокруг Солнца.","Dünya her gün Güneş'in etrafında bir tur atar."],["The Earth spins. Our side turns away from the Sun.","Земля вертится. Наша сторона поворачивается от Солнца.","Dünya kendi etrafında döner. Bizim taraf Güneş'ten uzağa döner."]],ans:2,
+ why:["The Earth spins once every day. When your side faces the Sun, it is day. When it turns away, it is night. Going once round the Sun takes a whole year.","Земля делает один оборот вокруг себя за сутки. Когда твоя сторона смотрит на Солнце, у тебя день. Когда она отворачивается, наступает ночь. А один круг вокруг Солнца занимает целый год.","Dünya her gün kendi etrafında bir kez döner. Senin tarafın Güneş'e bakınca gündüz olur. Güneş'ten uzağa dönünce gece olur. Güneş'in etrafında bir tur ise tam bir yıl sürer."]},
+{ic:'moon',sit:["Why does the Moon change its shape?","Почему Луна меняет форму?","Ay neden şekil değiştirir?"],
+ says:[["The Earth's shadow covers part of it.","Тень Земли закрывает её часть.","Dünya'nın gölgesi bir kısmını örter."],["Clouds hide part of it.","Облака закрывают её часть.","Bulutlar bir kısmını saklar."],["The Sun always lights half of the Moon. We see more or less of that bright half.","Солнце всегда освещает половину Луны. Мы видим то больше, то меньше этой светлой половины.","Güneş her zaman Ay'ın yarısını aydınlatır. Biz o aydınlık yarının bazen çoğunu, bazen azını görürüz."]],ans:2,
+ why:["As the Moon goes round the Earth, we look at its lit half from different sides. The Earth's shadow falls on the Moon only in an eclipse, and that is rare.","Луна летает вокруг Земли, и мы смотрим на её светлую половину с разных сторон. Тень Земли падает на Луну только во время затмения, а это бывает редко.","Ay Dünya'nın etrafında dolanırken aydınlık yarısına farklı yönlerden bakarız. Dünya'nın gölgesi Ay'a sadece tutulmada düşer ve bu nadiren olur."]},
+{ic:'leaf',sit:["Why is summer warmer than winter?","Почему летом теплее, чем зимой?","Yaz neden kıştan daha sıcaktır?"],
+ says:[["In summer the Earth is closer to the Sun.","Летом Земля ближе к Солнцу.","Yazın Dünya Güneş'e daha yakındır."],["The Earth is tilted. In summer our half leans toward the Sun.","Земля наклонена. Летом наша половина наклонена к Солнцу.","Dünya eğiktir. Yazın bizim yarımız Güneş'e doğru eğilir."],["In summer the Sun burns hotter.","Летом Солнце горит сильнее.","Yazın Güneş daha çok yanar."]],ans:1,
+ why:["The Earth's distance from the Sun hardly changes. When our half leans toward the Sun, sunlight hits it more straight on and the days are longer. When it is summer in Turkey or Russia, it is winter in Australia!","Расстояние от Земли до Солнца почти не меняется. Когда наша половина наклонена к Солнцу, лучи падают прямее, а дни длиннее. Когда в России или Турции лето, в Австралии зима!","Dünya ile Güneş arasındaki uzaklık neredeyse hiç değişmez. Bizim yarımız Güneş'e eğilince ışınlar daha dik gelir ve günler uzar. Türkiye'de ya da Rusya'da yaz olunca Avustralya'da kış olur!"]},
+{ic:'globe',sit:["The Earth is a ball. What about people on the other side, at the bottom?","Земля — это шар. А как же люди на другой стороне, внизу?","Dünya bir top gibi yuvarlaktır. Peki öbür taraftaki, alttaki insanlar ne olacak?"],
+ says:[["They would fall off into space.","Они бы упали в космос.","Uzaya düşerler."],["They live inside the ball.","Они живут внутри шара.","Topun içinde yaşarlar."],["Everyone's feet point to the middle of the Earth. There is no bottom.","У всех ноги смотрят к середине Земли. Никакого низа нет.","Herkesin ayakları Dünya'nın ortasına bakar. Alt taraf diye bir yer yok."]],ans:2,
+ why:["Gravity pulls everything toward the middle of the Earth. So for everyone, everywhere, \"down\" means toward the middle. People in Australia stand on the ground just like you.","Притяжение тянет всё к середине Земли. Поэтому для всех и везде «вниз» значит «к середине». Люди в Австралии стоят на земле так же, как ты.","Yer çekimi her şeyi Dünya'nın ortasına doğru çeker. Bu yüzden herkes için, her yerde \"aşağı\" ortaya doğru demektir. Avustralya'daki insanlar da tıpkı senin gibi yerde durur."]},
+{ic:'rocket',sit:["Astronauts float inside the space station. Why?","Космонавты парят внутри космической станции. Почему?","Astronotlar uzay istasyonunun içinde süzülür. Neden?"],
+ says:[["There is no gravity in space.","В космосе нет притяжения.","Uzayda yer çekimi yoktur."],["They and the station are falling around the Earth all the time.","Они вместе со станцией всё время падают вокруг Земли.","Onlar ve istasyon, Dünya'nın etrafında sürekli düşüyor."],["The air in the station holds them up.","Их держит воздух на станции.","İstasyondaki hava onları tutar."]],ans:1,
+ why:["Up there the Earth still pulls almost as hard as on the ground. The station and the astronauts fall together, but they fly sideways so fast that they keep missing the Earth. That is an orbit.","Там, наверху, Земля притягивает почти так же сильно, как у земли. Станция и космонавты падают вместе, но летят вбок так быстро, что всё время пролетают мимо Земли. Это и есть орбита.","Orada Dünya neredeyse yerdeki kadar güçlü çeker. İstasyon ve astronotlar birlikte düşer, ama yana doğru o kadar hızlı giderler ki Dünya'yı hep ıskalarlar. Buna yörünge denir."]}];
+function renderSpace(){const t=TL(),who=SPV.mode==='who'&&whoNow(WHO_SPACE,'space');
+  $('#tp-space').innerHTML=modeBar('sp-modes',[['planets','orbit',t.planets],['daynight','sun',t.daynight],['seasons','leaf',t.seasons],['moon','moon',t.moon],['order','rocket',t.order],['who','smile',t.who]],SPV.mode)+
+   `<section class="tstage"><div class="tfig" id="sp-fig">${who?whoFig(who.w,who.v.p,'sp-who'):spaceFigure()}</div><div class="tcard">${who?whoCrd(who.w,who.v.p,'sp-who'):spaceCard()}</div></section>`}
 $('#tp-space').addEventListener('click',e=>{const t=TL();
   const mb=e.target.closest('#sp-modes button');if(mb){SPV.mode=mb.dataset.v;SPV.sel='';SPV.order=[];renderSpace();return}
   if(e.target.closest('#sp-again')){SPV.order=[];renderSpace();return}
+  const wb=e.target.closest('[data-who]');if(wb){whoTap(WHO_SPACE,'space',+wb.dataset.who,renderSpace,'#tp-space .tcard');return}
+  if(e.target.closest('#sp-whon')){whoNext(WHO_SPACE,'space',renderSpace);return}
   const ph=e.target.closest('[data-ph]');if(ph){SPV.moonSel=+ph.dataset.ph;renderSpace();say('',SPACET.phases[LX()][SPV.moonSel]);return}
   const g=e.target.closest('[data-p]');if(!g)return;const p=g.dataset.p;
   if(SPV.mode==='order'){const want=PLANETS[SPV.order.length];if(!want)return;
@@ -3194,12 +3307,20 @@ function exCard(){const t=TL(),li=LX(),e=EXP[MV.ex],p=MV.exPick;
   const ch=e.opts.map((o,i)=>`<button data-exo="${i}" ${p!=null?'disabled':''} class="${p!=null&&i===e.ans?'right':p===i?'no':''}">${esc(o[li])}</button>`).join('');
   return factBox('m-exq','',e.q[li])+`<div class="choices exch">${ch}</div>`+
    (p==null?`<p class="note">${esc(t.exThink)}</p>`:`<div class="msg ${p===e.ans?'ok':'bad'}">${esc(p===e.ans?t.exRight:t.exWrong)}</div>`+factBox('m-exr','',e.res[li]+' '+e.why[li])+`<div class="row"><button class="pill ib" id="m-exn"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="bl">${esc(t.exNext)}</span></button></div>`)}
-function whoFigure(){const li=LX(),w=WHO[MV.who],p=MV.whoPick,t=TL();
-  return `<div class="whofig"><div class="whosit"><svg class="ic" aria-hidden="true"><use href="#i-${w.ic}"/></svg><div class="words" id="m-whos" data-text="${esc(w.sit[li])}">${wordsHTML(w.sit[li])}</div></div>
+/* "Who is right?" in any topic: w is one item, p the pal the child tapped (null before the guess), x the id prefix */
+function whoFig(w,p,x){const li=LX(),t=TL();
+  return `<div class="whofig"><div class="whosit"><svg class="ic" aria-hidden="true"><use href="#i-${w.ic}"/></svg><div class="words" id="${x}s" data-text="${esc(w.sit[li])}">${wordsHTML(w.sit[li])}</div></div>
    <div class="pals">${w.says.map((s,i)=>`<button class="pal${p!=null&&i===w.ans?' right':p===i?' no':''}" data-who="${i}" ${p!=null?'disabled':''} style="--pc:${PALS[i][1]}"><span class="bub">${esc(s[li])}</span><span class="who"><svg class="ic" aria-hidden="true"><use href="#i-${PALS[i][0]}"/></svg>${esc(t.pals[i])}</span></button>`).join('')}</div></div>`}
-function whoCard(){const t=TL(),li=LX(),w=WHO[MV.who],p=MV.whoPick;
-  return `<div class="prompt"><span class="qp">${esc(t.whoP)}</span></div><button class="along" data-along="m-whos"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>${esc(L().along)}</span></button>`+
-   (p==null?'':`<div class="msg ${p===w.ans?'ok':'bad'}">${esc(p===w.ans?t.whoRight:t.whoWrong+' '+t.pals[w.ans])}</div>`+factBox('m-whow','',w.why[li])+`<div class="row"><button class="pill ib" id="m-whon"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="bl">${esc(t.exNext)}</span></button></div>`)}
+function whoCrd(w,p,x){const t=TL(),li=LX();
+  return `<div class="prompt"><span class="qp">${esc(t.whoP)}</span></div><button class="along" data-along="${x}s"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>${esc(L().along)}</span></button>`+
+   (p==null?'':`<div class="msg ${p===w.ans?'ok':'bad'}">${esc(p===w.ans?t.whoRight:t.whoWrong+' '+t.pals[w.ans])}</div>`+factBox(x+'w','',w.why[li])+`<div class="row"><button class="pill ib" id="${x}n"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="bl">${esc(t.exNext)}</span></button></div>`)}
+const whoFigure=()=>whoFig(WHO[MV.who],MV.whoPick,'m-who'),whoCard=()=>whoCrd(WHO[MV.who],MV.whoPick,'m-who');
+/* the other topics keep their place in their own set; a guess earns stars as in Matter, and the answer is read aloud */
+const WHOV={};
+const whoNow=(set,k)=>{const v=WHOV[k]||(WHOV[k]={i:0,p:null});return {v,w:set[v.i%set.length]}};
+function whoTap(set,k,i,render,box){const {v,w}=whoNow(set,k);if(v.p!=null)return;v.p=i;tStar(i===w.ans?2:1);render();
+  const m=document.querySelector(box+' .msg');if(m&&innerWidth<900)m.scrollIntoView({behavior:'smooth',block:'center'});say('',w.says[w.ans][LX()])}
+function whoNext(set,k,render){const {v}=whoNow(set,k);v.i=(v.i+1)%set.length;v.p=null;render()}
 function exPick(i){const e=EXP[MV.ex];MV.exPick=i;MV.exGo=true;MV.exZoom=false;S.mexp=S.mexp||[];if(!S.mexp.includes(e.id))S.mexp.push(e.id);tStar(i===e.ans?2:1);renderMatter();if(innerWidth<900)$('#tp-matter .exs').scrollIntoView({behavior:'smooth',block:'center'});
   clearTimeout(MV.exT);MV.exT=setTimeout(()=>{MV.exGo=false},3200)}
 
@@ -3258,9 +3379,21 @@ function bodyCard(){const t=TL(),li=LX();
   const o=BODY[BV.sel];
   return `<div class="prompt">${bigWord(o.name[li])}<div class="job"><span class="qp">${esc(t.job)}:</span><b>${esc(o.job[li])}</b></div><div class="row"><button class="pill ib" data-say="${esc(o.name[li])}"><svg class="ic" aria-hidden="true"><use href="#i-volume-2"/></svg><span class="bl">${esc(L().listen)}</span></button></div></div>`
    +factBox('b-e','',o.easy[li])+(S.sci?factBox('b-s',L().sciL,o.sci[li]):'')+`<div class="list">${ORGS_B.map(k=>`<button data-bs="${k}" aria-pressed="${k===BV.sel}">${esc(BODY[k].name[li])}</button>`).join('')}</div>`}
-function renderBody(){const t=TL();
-  $('#tp-body').innerHTML=modeBar('b-modes',[['organs','heart-pulse',t.organs],['dna','dna',t.dnaZ],['find','microscope',t.bfind]],BV.mode)+
-   `<section class="tstage${BV.mode==='find'?' bfind':''}"><div class="tfig bfig">${bodyFigure()}</div><div class="tcard">${bodyCard()}</div></section>`;markBody()}
+/* "Who is right?" for the body: blue blood, where breath goes, separate drink routes (Garcia-Barros et al. 2011; Keogh & Naylor 1999) */
+const WHO_BODY=[
+{ic:'droplet',sit:["What colour is the blood in your veins?","Какого цвета кровь в твоих венах?","Toplardamarlarındaki kan ne renktir?"],
+ says:[["Blue. Look at my wrist!","Синяя. Посмотри на моё запястье!","Mavi. Bileğime bak!"],["Dark red. Veins only look blue through the skin.","Тёмно-красная. Вены только кажутся синими через кожу.","Koyu kırmızı. Toplardamarlar sadece deriden bakınca mavi görünür."],["Green.","Зелёная.","Yeşil."]],ans:1,
+ why:["Blood is always red. Blood full of oxygen is bright red, and blood in the veins is darker red. Skin changes the light that comes back to your eyes, so veins look blue.","Кровь всегда красная. Кровь с большим количеством кислорода ярко-красная, а в венах она темнее. Кожа меняет свет, который попадает тебе в глаза, поэтому вены кажутся синими.","Kan her zaman kırmızıdır. Oksijeni bol olan kan parlak kırmızı, toplardamarlardaki kan daha koyu kırmızıdır. Deri gözüne gelen ışığı değiştirir, bu yüzden toplardamarlar mavi görünür."]},
+{ic:'wind',sit:["You breathe in. Where does the air go after your lungs?","Ты вдыхаешь. Куда идёт воздух после лёгких?","Nefes alıyorsun. Hava akciğerlerinden sonra nereye gider?"],
+ says:[["Into your tummy. That is why it gets big.","В живот. Поэтому он надувается.","Karnına. Bu yüzden karnın şişer."],["Down tubes into your arms and legs.","По трубочкам в руки и ноги.","Borulardan kollarına ve bacaklarına."],["Oxygen from it goes into your blood, and the blood carries it everywhere. The rest of the air goes back out.","Кислород из него переходит в кровь, и кровь разносит его повсюду. Остальной воздух выходит обратно.","İçindeki oksijen kanına geçer, kan da onu her yere taşır. Havanın geri kalanı dışarı çıkar."]],ans:2,
+ why:["Air only goes into your lungs and back out. In the lungs, oxygen passes into the blood, and the heart pumps that blood all over your body. Your tummy moves because a muscle under your lungs pulls down.","Воздух попадает только в лёгкие и выходит обратно. В лёгких кислород переходит в кровь, а сердце гонит эту кровь по всему телу. А живот двигается, потому что мышца под лёгкими тянет вниз.","Hava sadece akciğerlerine girer ve geri çıkar. Akciğerlerde oksijen kana geçer, kalp de bu kanı bütün vücuduna pompalar. Karnın ise akciğerlerin altındaki bir kas aşağı çektiği için hareket eder."]},
+{ic:'utensils',sit:["Do food and drink go down the same tube?","Еда и питьё идут по одной трубке?","Yiyecek ve içecek aynı borudan mı iner?"],
+ says:[["No. Drinks go down one tube and food goes down another.","Нет. Питьё идёт по одной трубке, а еда по другой.","Hayır. İçecekler bir borudan, yiyecekler başka bir borudan iner."],["Yes. Both go down the food pipe to your stomach.","Да. И то и другое идёт по пищеводу в желудок.","Evet. İkisi de yemek borusundan midene iner."],["Drinks go to your lungs.","Питьё идёт в лёгкие.","İçecekler akciğerlerine gider."]],ans:1,
+ why:["Food and drink both go down the food pipe to your stomach. Next to it is the windpipe, for air. When you swallow, a little flap closes the windpipe, so everything goes the right way.","Еда и питьё идут по пищеводу в желудок. Рядом проходит дыхательное горло, для воздуха. Когда ты глотаешь, маленькая заслонка закрывает дыхательное горло, и всё идёт куда надо.","Yiyecek ve içecek yemek borusundan midene iner. Yanında hava için soluk borusu vardır. Yutkunduğunda küçük bir kapak soluk borusunu kapatır, böylece her şey doğru yere gider."]}];
+function renderBody(){const t=TL(),who=BV.mode==='who'&&whoNow(WHO_BODY,'body');
+  $('#tp-body').innerHTML=modeBar('b-modes',[['organs','heart-pulse',t.organs],['dna','dna',t.dnaZ],['find','microscope',t.bfind],['who','smile',t.who]],BV.mode)+
+   (who?`<section class="tstage"><div class="tfig">${whoFig(who.w,who.v.p,'b-who')}</div><div class="tcard">${whoCrd(who.w,who.v.p,'b-who')}</div></section>`:
+   `<section class="tstage${BV.mode==='find'?' bfind':''}"><div class="tfig bfig">${bodyFigure()}</div><div class="tcard">${bodyCard()}</div></section>`);markBody()}
 function bNewFind(){let q;do q=pick(ORGS_B);while(q===BV.find);BV.find=q}
 $('#tp-body').addEventListener('click',e=>{const t=TL();
   const mb=e.target.closest('#b-modes button');if(mb){BV.mode=mb.dataset.v;BV.sel='';if(BV.mode==='find')bNewFind();renderBody();
@@ -3269,6 +3402,8 @@ $('#tp-body').addEventListener('click',e=>{const t=TL();
   if(b&&b.id==='d-next'){BV.dz=Math.min(DNAK.length-1,BV.dz+1);renderBody();say('',DNA[DNAK[BV.dz]].name[LX()]);return}
   if(b&&b.id==='d-prev'){BV.dz=Math.max(0,BV.dz-1);renderBody();return}
   if(b&&b.id==='b-next'){bNewFind();renderBody();return}
+  if(b&&b.dataset.who){whoTap(WHO_BODY,'body',+b.dataset.who,renderBody,'#tp-body .tcard');return}
+  if(b&&b.id==='b-whon'){whoNext(WHO_BODY,'body',renderBody);return}
   if(b&&b.id==='b-fexit'){BV.mode='organs';renderBody();scrollTo(0,0);return}
   if(b&&b.dataset.bs){BV.sel=b.dataset.bs;renderBody();say('',BODY[BV.sel].name[LX()]);return}
   const g=e.target.closest('[data-b]');if(!g)return;const id=g.dataset.b;
@@ -3458,7 +3593,7 @@ if(location.search.includes('debug')){window.__mb=f=>{S.mbBag=[f];newMB()};windo
 /* ---------- sheet panels ---------- */
 let panel='';
 function showPanel(name,view){panel=name;const sh=$('#sheet');sh.dataset.p=name;sh.hidden=false;document.body.style.overflow='hidden';sh.classList.toggle('noview',!view);
-  ['info','build','mbuild','home','heavy','grown','shellsx','duel','lab'].forEach(p=>{$('#'+p).hidden=p!==name});$('#nav').hidden=name!=='info';if(!view)V.on=false;
+  ['info','build','mbuild','home','heavy','grown','shellsx','duel','lab','elwho'].forEach(p=>{$('#'+p).hidden=p!==name});$('#nav').hidden=name!=='info';if(!view)V.on=false;
   markModes(name==='info'?mode:'');sh.scrollTop=0;sh.classList.remove('barup');hideTip()}
 $('#shelf').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
 const zOf=e=>SYM.indexOf(e)+1;
