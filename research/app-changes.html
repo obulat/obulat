@@ -1,0 +1,626 @@
+<title>Science Explorer research plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{
+  --bg:#f5f7f9;--surface:#ffffff;--ink:#1c2630;--muted:#53616e;--line:#d9e0e6;--soft:#eaf0f3;
+  --accent:#0b6b6f;--accent-ink:#ffffff;--link:#0a5d8c;
+  --fix:#a3261c;--fix-bg:#fbe9e6;--next:#1f5aa6;--next-bg:#e6eefa;--later:#5c5a8a;--later-bg:#ecebf5;
+  --chip-bg:#eef2f4;--chip-ink:#34414c;--code-bg:#eef2f4;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12181d;--surface:#192127;--ink:#e3e9ee;--muted:#9eabb6;--line:#2c3740;--soft:#1f2a31;
+  --accent:#5cc2c0;--accent-ink:#0d1a1c;--link:#7cc4ee;
+  --fix:#f2948a;--fix-bg:#3a1f1c;--next:#93b8f0;--next-bg:#1b2a40;--later:#b9b6e6;--later-bg:#272640;
+  --chip-bg:#24303a;--chip-ink:#c9d3db;--code-bg:#24303a;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12181d;--surface:#192127;--ink:#e3e9ee;--muted:#9eabb6;--line:#2c3740;--soft:#1f2a31;
+  --accent:#5cc2c0;--accent-ink:#0d1a1c;--link:#7cc4ee;
+  --fix:#f2948a;--fix-bg:#3a1f1c;--next:#93b8f0;--next-bg:#1b2a40;--later:#b9b6e6;--later-bg:#272640;
+  --chip-bg:#24303a;--chip-ink:#c9d3db;--code-bg:#24303a;
+  color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Source Serif 4","Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:1.0625rem;line-height:1.6}
+.wrap{max-width:60rem;margin:0 auto;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:2.5rem 4rem}
+.ui,h1,h2,h3,.chip,.filters,table,.glance,.meta,nav{font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.15;margin:0 0 .6rem;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:3rem 0 .4rem;line-height:1.25}
+h3{font-size:1.08rem;margin:0;line-height:1.35}
+p,li{max-width:65ch}
+a{color:var(--link);text-underline-offset:2px}
+code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:var(--code-bg);padding:.05em .3em;border-radius:4px;overflow-wrap:anywhere}
+.lede{color:var(--muted);font-size:1.08rem;margin:0 0 1.6rem}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.75rem;margin:1.5rem 0 1rem}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;border-top:4px solid var(--c)}
+.stat b{display:block;font-size:1.9rem;line-height:1;color:var(--c)}
+.stat span{display:block;font-weight:700;margin:.3rem 0 .2rem}
+.stat small{color:var(--muted);font-size:.9rem;line-height:1.4;display:block}
+.stat.fix{--c:var(--fix)}.stat.next{--c:var(--next)}.stat.later{--c:var(--later)}
+.top3{background:var(--soft);border-radius:10px;padding:1rem 1.2rem;margin:0 0 1rem}
+.top3 h3{margin-bottom:.4rem}
+.top3 ol{margin:0;padding-left:1.3rem}
+.note{font-size:.95rem;color:var(--muted)}
+ol.lessons{padding-left:0;list-style:none;counter-reset:l;margin:1rem 0}
+ol.lessons li{counter-increment:l;position:relative;padding:0 0 1.1rem 2.6rem}
+ol.lessons li::before{content:counter(l);position:absolute;left:0;top:.1rem;width:1.8rem;height:1.8rem;border-radius:50%;
+  background:var(--accent);color:var(--accent-ink);font:700 .95rem/1.8rem "Atkinson Hyperlegible",system-ui,sans-serif;text-align:center}
+ol.lessons strong{display:block;font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
+.filters{position:sticky;top:env(safe-area-inset-top, 0px);z-index:2;background:var(--bg);padding:.6rem 0;margin:2rem 0 0;border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.filters .lab{font-size:.9rem;color:var(--muted);margin-right:.2rem}
+.filters button{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:999px;padding:.3rem .8rem;cursor:pointer;min-height:2rem}
+.filters button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.filters button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section.pri{margin-top:2.2rem}
+section.pri > h2{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+section.pri > h2 .count{font-size:.9rem;font-weight:400;color:var(--muted)}
+.pri-desc{color:var(--muted);margin:0 0 1rem}
+.change{border-left:3px solid var(--c);background:var(--surface);border-radius:0 8px 8px 0;padding:1rem 1.1rem 1.05rem;margin:0 0 .8rem}
+.change.fix{--c:var(--fix)}.change.next{--c:var(--next)}.change.later{--c:var(--later)}
+.change .head{display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap;margin-bottom:.5rem}
+.change .id{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-weight:700;color:var(--c);min-width:2rem}
+.chips{display:flex;flex-wrap:wrap;gap:.3rem;margin:0 0 .6rem}
+.chip{display:inline-block;font-size:.78rem;line-height:1.5;padding:.05rem .55rem;border-radius:999px;background:var(--chip-bg);color:var(--chip-ink);white-space:nowrap}
+.chip.p-fix{background:var(--fix-bg);color:var(--fix);font-weight:700}
+.chip.p-next{background:var(--next-bg);color:var(--next);font-weight:700}
+.chip.p-later{background:var(--later-bg);color:var(--later);font-weight:700}
+.chip.size{border:1px solid var(--line);background:transparent}
+.change dl{margin:0;display:grid;grid-template-columns:7.5rem 1fr;gap:.35rem .9rem}
+.change dt{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:.85rem;color:var(--muted);padding-top:.15rem}
+.change dd{margin:0;max-width:65ch}
+.change dd.res{font-size:.95rem;color:var(--muted)}
+@media (max-width:560px){.change dl{grid-template-columns:1fr}.change dt{padding-top:.3rem}.change{padding:.9rem .9rem}}
+.tablebox{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:1rem 0}
+table{border-collapse:collapse;width:100%;min-width:38rem;font-size:.95rem;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:.7rem .85rem;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-size:.88rem}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;white-space:nowrap}
+ul.src{padding-left:1.2rem}
+ul.src li{margin:.25rem 0}
+footer{margin-top:3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:1rem}
+</style>
+<div class="wrap">
+<header>
+<p class="meta note">Science Explorer · learning design plan · November 2026</p>
+<h1>What to change in Science Explorer, based on the misconceptions research</h1>
+<p class="lede">Six research files looked at what children aged 6 to 11 believe about scale, atoms, cells, space, matter and the body, and how the app handles each. This page turns them into 40 changes. Plain factual errors are already fixed in <a href="https://github.com/obulat/obulat/pull/35">Fix facts found in the fact-check - obulat#35</a> and are not repeated here.</p>
+</header>
+<section aria-labelledby="g"><h2 id="g">At a glance</h2>
+<div class="glance">
+<div class="stat fix"><b>19</b><span>Fix now</span><small>Things in the app that teach a misconception now: wrong pictures, misleading wording, a scoring bug.</small></div>
+<div class="stat next"><b>14</b><span>Add next</span><small>Small new content or games that fill the biggest gaps.</small></div>
+<div class="stat later"><b>7</b><span>Later / bigger</span><small>New modes and age layering.</small></div>
+</div>
+<div class="top3"><h3>Start here</h3><ol>
+<li>Redraw the space pictures that contradict their own text: the Sun smaller than the Earth (F2), the oval seasons orbit (F3), the planet gaps (F4).</li>
+<li>Stop the matter and atom pictures from giving particles the look of the stuff: colour by state (F7), gold-coloured nuclei (F10), electrons on tracks (F11).</li>
+<li>Make the states slider show evaporation below 100 °C (F6), and fix the lysosome scoring bug (F1).</li>
+<li>Rewrite the body texts so every organ connects to the blood, and move the key corrections out of the science layer (F17).</li>
+<li>Then build the shared "cut it in half" activity (A1) and "Who is right?" sets for space and the other topics (A3, A8).</li>
+</ol></div>
+<p class="note">Size: S is under a day of work, M is a few days, L is a new mode.</p>
+</section>
+<section aria-labelledby="l"><h2 id="l">Six lessons that cut across topics</h2><ol class="lessons">
+<li><strong>Children believe what they can see, and pictures beat text.</strong>Before about 11, children reason from what they see and feel. When a picture and a sentence disagree, the picture wins. The app has several pictures that teach the error its text corrects: a Sun smaller than the Earth, an oval seasons orbit, electrons on tracks, a gold-coloured gold nucleus, particles that change colour, vapour drawn as visible lines. Fixing a picture is usually cheaper and does more than adding a sentence. (Sharp 1996; Baxter 1989; Joyce et al. 2008; Harrison &amp; Treagust 1996)</li>
+<li><strong>Teach early that tiny, invisible bits still exist and weigh something.</strong>About 90% of 8-year-olds say a speck too small to feel weighs nothing. That one idea sits under "air weighs nothing", "evaporated water is gone", "dissolved sugar disappeared" and "atoms are nothing". A short halving activity moved third graders from under 10% to 60%. It connects Zoom, Matter and Atoms, so it is worth building once and linking from all three. (TERC Inquiry Project, Wiser et al. 2009; Smith, Solomon &amp; Carey 2005; NRC 2007)</li>
+<li><strong>Teach connections and chains along with the names.</strong>Children learn organ names and places by 7 or 8 and then stop. Only 2% of drawings show blood circulation. The biggest cell misconception is that cells don't do life's jobs (71%). Middle-schoolers think cells are not made of atoms (27%). The app teaches one part at a time in every topic. The research gaps are chains and journeys: you are made of cells, cells of molecules, molecules of atoms; food goes into the blood; blood comes back to the heart. (Reiss &amp; Tunnicliffe 2001; AAAS 2011; AAAS Project 2061 cell items)</li>
+<li><strong>Every picture that simplifies should say how.</strong>Children read diagrams as true size, true colour and true paths. Short honest captions help: "not to scale", "colours are a code", "our pictures are slices", "arrows show the order of steps", "rings show layers". Each costs one line. (Vlaardingerbroek et al. 2014; Talanquer 2006; Joyce et al. 2008; Swarat et al. 2011)</li>
+<li><strong>Predict first, then check. "Who is right?" is the best format the app has.</strong>Concept cartoons with real rival ideas, and predict-then-watch experiments, are the methods with the most support at this age. The Matter topic already does both well. Space has the best-documented rival ideas of any topic and has no such items yet. Atoms, Cells and Body have none either. (Keogh &amp; Naylor 1999; Baxter 1989; Samarapungavan et al. 2017; Plummer 2009)</li>
+<li><strong>Watch words that mean two things.</strong>Russian ядро and Turkish çekirdek (and English nucleus) name both the cell nucleus and the atom's nucleus, and students mix the two up. Other clashes in the app: "cell" for a periodic-table box, «Дальше» for both "zoom out" and "next", two Turkish words for one electron shell, Turkish "eritmek" (melt) for breaking food down, "mix" for joining atoms, and "leans toward the Sun" heard as "gets closer". (Harrison &amp; Treagust 1996; Keeley 2018; Çakıcı 2005; Sanger 2000)</li>
+</ol></section>
+<nav class="filters" aria-label="Filter changes by topic"><span class="lab">Show:</span>
+<button type="button" data-t="any" aria-pressed="true">All</button>
+<button type="button" data-t="scale" aria-pressed="false">Zoom</button>
+<button type="button" data-t="atoms" aria-pressed="false">Atoms</button>
+<button type="button" data-t="cells" aria-pressed="false">Cells</button>
+<button type="button" data-t="space" aria-pressed="false">Space</button>
+<button type="button" data-t="matter" aria-pressed="false">Matter</button>
+<button type="button" data-t="body" aria-pressed="false">Body</button>
+</nav>
+<section class="pri" id="fix" aria-labelledby="h-fix"><h2 id="h-fix">Fix now <span class="count">19 changes</span></h2>
+<p class="pri-desc">Things in the app that teach a misconception now: wrong pictures, misleading wording, a scoring bug.</p>
+<article class="change fix" data-topics="cells" id="F1">
+<div class="head"><span class="id">F1</span><h3>Sort game marks a correct lysosome answer wrong</h3></div>
+<div class="chips">
+<span class="chip p-fix">Fix now</span>
+<span class="chip">Cells</span>
+<span class="chip size" title="Small">Size S</span>
+</div><dl>
+<dt>Change</dt><dd>In the Sort game <code>CORGS.lyso</code> is <code>where:'animal'</code>, so "Both" is scored wrong. The comparison table (<code>CCMP.lyso:['y','m']</code>) shows plant cells with "✓ small", and the label says "Mostly in animal cells". Score lysosomes as <code>both</code>, the same way the vacuole (<code>['m','y']</code>) is already scored. Add a check that every <code>CORGS.where</code> agrees with <code>CCMP</code>, so the two can't drift apart again.</dd>
+<dt>Misconception</dt><dd>A child who learns from the table and answers "Both" is told "Not quite". It punishes careful reading and pushes the "one generic cell per kind" idea.</dd>
+<dt>Research</dt><dd class="res">AAAS Project 2061 item CEM001 (generic cell, 43% of grades 6–8); Clément 2007.</dd>
+</dl></article>
+<article class="change fix" data-topics="space" id="F2">
+<div class="head"><span class="id">F2</span><h3>Day and night picture draws the Sun smaller than the Earth</h3></div>
+<div class="chips">
+<span class="chip p-fix">Fix now</span>
+<span class="chip">Space</span>
+<span class="chip size" title="Small">Size S</span>
+</div><dl>
+<dt>Change</dt><dd>In the Day and night figure the Sun is <code>r=60</code> and half off the edge, and the Earth is <code>r=90</code>. Draw the Sun as a huge arc filling the left edge, as the Planets view already does, and draw the sunlight as parallel rays.</dd>
+<dt>Misconception</dt><dd>Children judge real size by drawn size. The Sun-smaller-than-Earth order is common among 10-year-olds.</dd>
+<dt>Research</dt><dd class="res">Sharp 1996 (16 of 42 Year 6 children did not order Sun &gt; Earth &gt; Moon).</dd>
+</dl></article>
+<article class="change fix" data-topics="space" id="F3">
+<div class="head"><span class="id">F3</span><h3>Seasons picture draws a long oval orbit and a tiny Sun</h3></div>
+<div class="chips">
+<span class="chip p-fix">Fix now</span>
+<span class="chip">Space</span>
+<span class="chip size" title="Small">Size S</span>
+</div><dl>
+<dt>Change</dt><dd>The orbit is <code>ellipse rx=150 ry=90</code>, the Sun <code>r=30</code> and each Earth <code>r=18</code>. Draw a near-circular orbit seen from above, make the Sun clearly bigger than the Earths, label each position with a month, and draw the axis tilted the same way at every position. Keep the text "not because it gets closer to the Sun".</dd>
+<dt>Misconception</dt><dd>"Closer in summer" is the most common seasons idea at every age, adults included. The stretched oval is the textbook picture that creates it, and here it sits right next to the text that denies it.</dd>
+<dt>Research</dt><dd class="res">Baxter 1989; Trumper 2001 (45% of 13–15-year-olds chose distance); Schneps &amp; Sadler, A Private Universe.</dd>
+</dl></article>
+<article class="change fix" data-topics="space" id="F4">
+<div class="head"><span class="id">F4</span><h3>Planet row puts the outer planets closer together</h3></div>
+<div class="chips">
+<span class="chip p-fix">Fix now</span>
+<span class="chip">Space</span>
+<span class="chip size" title="Small">Size S</span>
+</div><dl>
+<dt>Change</dt><dd>In <code>spaceFigure()</code> the gap after each planet is 22 px for the inner four and 12 px for the outer four. Make the gaps grow outward, or at least make them equal. The wording of the distance note is already fixed in <a href="https://github.com/obulat/obulat/pull/35">obulat#35</a>.</dd>
+<dt>Misconception</dt><dd>Children copy the evenly spaced "linear solar system" from wall charts. Here the picture shows the opposite of reality: Neptune is about 30 times further out than the Earth.</dd>
+<dt>Research</dt><dd class="res">Sharp 1996; Miller &amp; Brewer 2010.</dd>
+</dl></article>
+<article class="change fix" data-topics="space" id="F5">
+<div class="head"><span class="id">F5</span><h3>Day and night animation slides the land sideways</h3></div>
+<div class="chips">
+<span class="chip p-fix">Fix now</span>
+<span class="chip">Space</span>
+<span class="chip size" title="Medium">Size M</span>
+</div><dl>
+<dt>Change</dt><dd><code>@keyframes spinx</code> moves the continents left to right and then jumps back. Replace it with a globe that turns, with a marked stick person who goes into night and comes back out. Show one full turn and label it "one day".</dd>
+<dt>Misconception</dt><dd>Day and night comes from a turning ball. Land that slides and jumps reads as something else. Children who can't picture the spin reuse "the Earth goes round the Sun" for the daily cycle.</dd>
+<dt>Research</dt><dd class="res">Baxter 1989; Vosniadou &amp; Brewer 1994; Plummer 2009 (children acted the spin out with their bodies).</dd>
+</dl></article>
+<article class="change fix" data-topics="matter" id="F6">
+<div class="head"><span class="id">F6</span><h3>States slider turns water to gas only at 100 °C, and can show "Sublimation" for ice</h3></div>
+<div class="chips">
+<span class="chip p-fix">Fix now</span>
+<span class="chip">Matter</span>
+<span class="chip size" title="Medium">Size M</span>
+</div><dl>
+<dt>Change</dt><dd><code>mState</code> makes every particle liquid at 99 °C and every particle gas at 100 °C. <code>mSetTemp</code> maps only <code>liquid&gt;gas</code> to boiling, so the evaporation card never appears here. Let a few fast particles leave the surface at any liquid temperature (more when warmer) and show the evaporation card when they do. Hold the temperature at 0 °C and 100 °C while the change happens. When one tap on the track jumps water from solid to gas, step through melting and then boiling and show both cards, instead of the sublimation card.</dd>
+<dt>Misconception</dt><dd>The main simulation teaches "water becomes gas only when it boils", while the app's own text says evaporation happens at any temperature. Heated ice melts first; it does not sublimate on a stove.</dd>
+<dt>Research</dt><dd class="res">Stavy 1990; Joyce et al. 2008; Tytler 2000.</dd>
+</dl></article>
+<article class="change fix" data-topics="matter atoms" id="F7">
+<div class="head"><span class="id">F7</span><h3>Water particles change colour with the state</h3></div>
+<div class="chips">
+<span class="chip p-fix">Fix now</span>
+<span class="chip">Matter</span>
+<span class="chip">Atoms</span>
+<span class="chip size" title="Small">Size S</span>
+</div><dl>
+<dt>Change</dt><dd>The canvas uses <code>fillStyle</code> pale blue for solid, dark blue for liquid and very pale for gas. Use one colour in every state and show the state only through spacing and motion. Pack liquid particles almost touching, and make ice slightly less dense than liquid water, as <code>CHANGE.freeze.sci</code> already says.</dd>
+<dt>Misconception</dt><dd>Children give particles the properties of the bulk stuff: they think molecules melt, swell or change. This picture is the one place the app contradicts its own "molecules do not change" message.</dd>
+<dt>Research</dt><dd class="res">Özmen &amp; Kenan 2007 (35–45% of Turkish grade 4–6 pupils said particles grow when heated); Talanquer 2006; Novick &amp; Nussbaum 1978.</dd>
+</dl></article>
+<article class="change fix" data-topics="matter" id="F8">
+<div class="head"><span class="id">F8</span><h3>Water cycle draws vapour as visible lines flying to the Sun</h3></div>
+<div class="chips">
+<span class="chip p-fix">Fix now</span>
+<span class="chip">Matter</span>
+<span class="chip size" title="Small">Size S</span>
+</div><dl>
+<dt>Change</dt><dd>The <code>evap</code> group draws solid blue wavy arrows rising toward the Sun at the top left. Draw them as thin dotted outlines labelled "invisible", point them at the cloud, add one arrow from land or a plant, and add a caption: "Arrows show the order of steps. Water vapour is invisible."</dd>
+<dt>Misconception</dt><dd>This exact diagram teaches that evaporated water goes to the Sun, that vapour can be seen, and that water only evaporates from the sea.</dd>
+<dt>Research</dt><dd class="res">Joyce, Bull, Hipkins &amp; MacIntyre 2008; Bar 1989.</dd>
+</dl></article>
+<article class="change fix" data-topics="matter" id="F9">
+<div class="head"><span class="id">F9</span><h3>"Does air weigh anything?" gives two messages</h3></div>
+<div class="chips">
+<span class="chip p-fix">Fix now</span>
+<span class="chip">Matter</span>
+<span class="chip size" title="Small">Size S</span>
+</div><dl>
+<dt>Change</dt><dd>The correct <code>WHO</code> answer says "Yes, but very little", and its explanation says a bedroom of air weighs about as much as a ten-year-old. Reword the answer to: "Yes. A little air weighs very little, and a lot of air weighs a lot."</dd>
+<dt>Misconception</dt><dd>Children keep one half of a mixed message. Air having weight is an idea children do not form on their own.</dd>
+<dt>Research</dt><dd class="res">Stavy 1988 (via Kind 2004); TERC Inquiry Project.</dd>
+</dl></article>
+<article class="change fix" data-topics="atoms" id="F10">
+<div class="head"><span class="id">F10</span><h3>Atoms are drawn in the colour of their substance</h3></div>
+<div class="chips">
+<span class="chip p-fix">Fix now</span>
+<span class="chip">Atoms</span>
+<span class="chip size" title="Small">Size S</span>
+</div><dl>
+<dt>Change</dt><dd><code>atomShells</code> draws each nucleus "in the element's colour" (gold's is yellow), and metal crystal pieces are tinted gold or copper. Use one neutral nucleus colour in <code>atomShells</code> and a neutral code for crystals. Keep CPK colours for molecules, and add one caption wherever coloured atoms appear: "Colours are a code so you can tell atoms apart. Real atoms have no colour."</dd>
+<dt>Misconception</dt><dd>The most stubborn atom idea at every age is that one atom has the properties of the stuff: a copper atom is red, a gold atom is golden. These pictures confirm it.</dd>
+<dt>Research</dt><dd class="res">Ben-Zvi, Eylon &amp; Silberstein 1986; Talanquer 2006; Samarapungavan et al. 2021.</dd>
+</dl></article>
+<article class="change fix" data-topics="atoms scale" id="F11">
+<div class="head"><span class="id">F11</span><h3>Electrons run on spinning tracks around a big nucleus</h3></div>
+<div class="chips">
+<span class="chip p-fix">Fix now</span>
+<span class="chip">Atoms</span>
+<span class="chip">Zoom</span>
+<span class="chip size" title="Medium">Size M</span>
+</div><dl>
+<dt>Change</dt><dd>The 3D atom (<code>drawAtom</code>) puts glowing electrons on visible rings that spin, with a nucleus that fills a visible share of the atom. The shell explainer animates dots on circles. The Zoom carbon art and the <code>i-atom</code> icon are the three-orbit logo, though the app shows carbon with two shells. Draw shells as soft fuzzy bands, slow or stop the ring spin, shrink the nucleus and add "Not to scale: a real nucleus would be too small to see here", redraw carbon with two shells, and add to the explainer: "The rings show layers. Electrons don't run on tracks. They make a fuzzy cloud."</dd>
+<dt>Misconception</dt><dd>The planetary atom is the main atom picture students hold, and it lasts into university. Almost every Year 8–10 student drew big nuclei with close, still electrons. Seeing the planetary picture first is what fixes the "set path" idea.</dd>
+<dt>Research</dt><dd class="res">Harrison &amp; Treagust 1996 (46 of 48); BU "Beyond Bohr"; CERP 2024 (75% of Turkish science high school students held a cloud-orbit hybrid).</dd>
+</dl></article>
+<article class="change fix" data-topics="atoms" id="F12">
+<div class="head"><span class="id">F12</span><h3>Atoms "want" eight electrons</h3></div>
+<div class="chips">
+<span class="chip p-fix">Fix now</span>
+<span class="chip">Atoms</span>
+<span class="chip size" title="Small">Size S</span>
+</div><dl>
+<dt>Change</dt><dd>Replace "The outer shell makes friends", "Noble gases like to be alone" and "Atoms share them until each has 8" with pattern wording: "Scientists noticed that atoms often end up with 8 outer electrons" and "Noble gases hardly ever join other atoms". In the explorers layer give the cause: "Positive nuclei pull on negative electrons." "Holding hands" is fine for the youngest.</dd>
+<dt>Misconception</dt><dd>When the octet is taught as the reason atoms join, it becomes "atoms want a full shell", and that blocks later learning about bonding. The app teaches it years earlier than the students in these studies.</dd>
+<dt>Research</dt><dd class="res">Taber 1998; Taber 2002; Talanquer 2015.</dd>
+</dl></article>
+<article class="change fix" data-topics="atoms" id="F13">
+<div class="head"><span class="id">F13</span><h3>The Lab "mixes" atoms and counts salt as a molecule</h3></div>
+<div class="chips">
+<span class="chip p-fix">Fix now</span>
+<span class="chip">Atoms</span>
+<span class="chip size" title="Medium">Size M</span>
+</div><dl>
+<dt>Change</dt><dd>Rename "Lab: mix atoms" to "Lab: join atoms" and "Keep mixing!" to "Keep building!". Change "If they make a real molecule, you discover it!" to "real substance". In the collection, mark NaCl, KCl, MgO, CaO, LiF, LiCl, LiH and Li₂O as crystals, and draw MgO, CaO, LiF and LiH as small lattices, the way NaCl already is.</dd>
+<dt>Misconception</dt><dd>"Mixing" hydrogen and oxygen to get water is the compound-is-a-mixture idea. Listing NaCl beside H₂O as an equal teaches that salt is made of molecules, which large shares of students and even teachers believe.</dd>
+<dt>Research</dt><dd class="res">Sanger 2000; Taber 1997; CERP 2016 (Croatian study, 650 secondary students, 264 undergraduates, 86 teachers).</dd>
+</dl></article>
+<article class="change fix" data-topics="atoms" id="F14">
+<div class="head"><span class="id">F14</span><h3>Shell text contradicts the shell picture, and substance facts read as atom facts</h3></div>
+<div class="chips">
+<span class="chip p-fix">Fix now</span>
+<span class="chip">Atoms</span>
+<span class="chip size" title="Small">Size S</span>
+</div><dl>
+<dt>Change</dt><dd>The explainer says the third shell holds up to 18 and shells fill one by one, while <code>shellsOf</code> shows potassium as 2, 8, 8, 1. Reword: "The third shell can hold more, but after 8 the next shell usually starts first." On the element card beside the one-atom picture, write substance facts about the substance: "A lump of sulfur is yellow. One sulfur atom has no colour."</dd>
+<dt>Misconception</dt><dd>A careful child sees the shell contradiction. "Sulfur is yellow" next to a picture of one atom turns into "sulfur atoms are yellow".</dd>
+<dt>Research</dt><dd class="res">Talanquer 2006; Kind 2004 (element versus elemental substance); Sanger 2000.</dd>
+</dl></article>
+<article class="change fix" data-topics="cells" id="F15">
+<div class="head"><span class="id">F15</span><h3>The nucleus is "the boss", and cell shapes are overgeneralised</h3></div>
+<div class="chips">
+<span class="chip p-fix">Fix now</span>
+<span class="chip">Cells</span>
+<span class="chip size" title="Small">Size S</span>
+</div><dl>
+<dt>Change</dt><dd><code>ORGT.nucleus</code> job "The boss" becomes "The instruction keeper". The English DNA zoom line "Most cells have a nucleus in the middle" becomes "inside", as Russian and Turkish already say (the duel clue is fixed in <a href="https://github.com/obulat/obulat/pull/35">obulat#35</a>). <code>CELLT.diff</code> "Animal cells are rounder and softer" becomes "Animal cells have no wall, so they come in many shapes." <code>DUCELL.wall</code> "around plant cells only" becomes "around plant cells, but not animal cells".</dd>
+<dt>Misconception</dt><dd>Children think the nucleus is a brain that sits in the centre and runs digestion. The app's own plant picture has the nucleus at the side. "All cells of a kind look the same" is one of the most chosen cell errors.</dd>
+<dt>Research</dt><dd class="res">Riemeier 2005; Bozdağ &amp; Ok 2019; AAAS Project 2061 CEM001.</dd>
+</dl></article>
+<article class="change fix" data-topics="cells" id="F16">
+<div class="head"><span class="id">F16</span><h3>Plant sugar never reaches the plant's own mitochondria</h3></div>
+<div class="chips">
+<span class="chip p-fix">Fix now</span>
+<span class="chip">Cells</span>
+<span class="chip size" title="Small">Size S</span>
+</div><dl>
+<dt>Change</dt><dd>Add to the chloroplast easy text: "The plant's own mitochondria use this sugar, day and night." Add to the wall easy text: "Under the wall there is still a soft membrane." (The mitochondria wording itself is fixed in <a href="https://github.com/obulat/obulat/pull/35">obulat#35</a>.)</dd>
+<dt>Misconception</dt><dd>"Plants do photosynthesis, animals do respiration" and "plant cells have no membrane" are both common. The app has the facts, but only in separate lines or in the science layer.</dd>
+<dt>Research</dt><dd class="res">Canal 1999; Haslam &amp; Treagust 1987; Bozdağ &amp; Ok 2019; SAPS.</dd>
+</dl></article>
+<article class="change fix" data-topics="body" id="F17">
+<div class="head"><span class="id">F17</span><h3>Body texts stop before the blood, and the key corrections hide in the science layer</h3></div>
+<div class="chips">
+<span class="chip p-fix">Fix now</span>
+<span class="chip">Body</span>
+<span class="chip size" title="Medium">Size M</span>
+</div><dl>
+<dt>Change</dt><dd>Lungs: job "Air balloons" becomes "Air sponges", and the easy text ends "…and pass oxygen into your blood". Heart: "pumps blood all around your body" becomes "…round your body and back again". Intestines: "take the good parts of food into your body" becomes "pass tiny broken-down bits of food into your blood". Brain: add "Nerves bring messages back from your eyes, ears and skin. Your brain also keeps your heart beating while you sleep." Move one-line versions of "blood is always red", "bones are alive and grow" and "muscles can only pull" from <code>sci</code> to <code>easy</code>. Add to the DNA text: "A skin cell and a muscle cell have the same DNA. They use different parts of it." Update the matching duel clues.</dd>
+<dt>Misconception</dt><dd>Children who know "the heart is a pump" still don't know blood comes back. Many think air travels round the body in air tubes, food in special tubes, and that the heart mixes air and blood. Most think different cells hold different DNA. Today 6–8-year-olds never see the corrections, because <code>sci</code> is off by default.</dd>
+<dt>Research</dt><dd class="res">AAAS 2011 (air tubes 43%, food tubes 38%, heart mixes 40%, different DNA 58%); Carey 1985; Arnaudin &amp; Mintzes 1985; Çakıcı 2005; Johnson &amp; Wellman 1982.</dd>
+</dl></article>
+<article class="change fix" data-topics="scale" id="F18">
+<div class="head"><span class="id">F18</span><h3>Zoom labels promise even steps and use exponents for 6-year-olds</h3></div>
+<div class="chips">
+<span class="chip p-fix">Fix now</span>
+<span class="chip">Zoom</span>
+<span class="chip size" title="Small">Size S</span>
+</div><dl>
+<dt>Change</dt><dd><code>ZOOMT.hint</code> says "often 10 times or more", while real steps range from under 2 times to 100 million times. Show each step's ratio in words instead: "About a million times smaller than the last one." Show the <code>× 10ⁿ</code> badge only in the explorers layer. Hide the log-length ladder bars in the kid layer, or caption them for explorers: "Each mark along the bar means ten times bigger." Russian <code>zoomOut:'Дальше'</code> is the same word as "Next"; use «Отдалить». The carbon line "a million in a row are as wide as a hair" disagrees with the app's own hair width; "about 500,000" fits (check <a href="https://github.com/obulat/obulat/pull/35">obulat#35</a> first).</dd>
+<dt>Misconception</dt><dd>Children feel each step as the same amount of shrinking. A 6–9-year-old reads the bars as real lengths, so the bars say a cell is half the size of the galaxy. Negative exponents mean nothing before about grade 4.</dd>
+<dt>Research</dt><dd class="res">Tretter, Jones &amp; Minogue 2006; Siegler &amp; Opfer 2003; Landy, Silbert &amp; Goldin 2013; Swarat et al. 2011.</dd>
+</dl></article>
+<article class="change fix" data-topics="all" id="F19">
+<div class="head"><span class="id">F19</span><h3>Words that mean two things</h3></div>
+<div class="chips">
+<span class="chip p-fix">Fix now</span>
+<span class="chip">All topics</span>
+<span class="chip size" title="Small">Size S</span>
+</div><dl>
+<dt>Change</dt><dd>(1) Nucleus: on the first atomic-nucleus screen add "This is the atom's nucleus. A cell has a different thing with the same name.", and the reverse on the cell nucleus. This matters most for ядро and çekirdek. (2) Periodic table: "How to read a cell" becomes "How to read a box", and Russian «Как читать клетку» becomes «…ячейку» (Turkish already says kutu). (3) Turkish shells: pick one of katman and kabuk and use it everywhere. (4) Turkish "eritmek" (melt): the lysosome clue "eriten" becomes "parçalayan"; never use melt for digestion or dissolving. (5) Seasons: "leans toward the Sun" becomes "gets the Sun high in the sky" in all three languages. (6) Moon: pair the nickname "Earth's friend" with "the Moon is Earth's satellite".</dd>
+<dt>Misconception</dt><dd>Shared words make children merge two ideas: atom and cell, table box and living cell, melting and digesting, leaning and moving closer.</dd>
+<dt>Research</dt><dd class="res">Harrison &amp; Treagust 1996; Keeley 2018; Çakıcı 2005; Vosniadou &amp; Brewer 1992; Kaur et al. 2023.</dd>
+</dl></article>
+</section>
+<section class="pri" id="next" aria-labelledby="h-next"><h2 id="h-next">Add next <span class="count">14 changes</span></h2>
+<p class="pri-desc">Small new content or games that fill the biggest gaps.</p>
+<article class="change next" data-topics="scale matter" id="A1">
+<div class="head"><span class="id">A1</span><h3>"Cut it in half": tiny pieces still weigh something</h3></div>
+<div class="chips">
+<span class="chip p-next">Add next</span>
+<span class="chip">Zoom</span>
+<span class="chip">Matter</span>
+<span class="chip size" title="Medium">Size M</span>
+</div><dl>
+<dt>Change</dt><dd>A short activity reachable from the hair step in Zoom and from Matter. Halve a 4 g ball of clay again and again on a scale. Before each cut ask "Will it ever weigh 0 g?". The grams shrink but never reach zero. Past the "too small to see" line the piece becomes a dot labelled "still there, still weighs a tiny bit", and the last steps reach a cell, a molecule and an atom.</dd>
+<dt>Misconception</dt><dd>Tiny or invisible pieces weigh nothing and take no space. This sits under "air weighs nothing", "evaporated water is gone" and "dissolved sugar disappeared".</dd>
+<dt>Research</dt><dd class="res">TERC Inquiry Project, Wiser, Smith, Asbell-Clarke &amp; Doubler 2009 (grade 3: under 10% to about 60%); Smith, Solomon &amp; Carey 2005; NRC 2007.</dd>
+</dl></article>
+<article class="change next" data-topics="scale cells atoms" id="A2">
+<div class="head"><span class="id">A2</span><h3>Zoom landmarks, "how we see it" bands, and the "made of" chain</h3></div>
+<div class="chips">
+<span class="chip p-next">Add next</span>
+<span class="chip">Zoom</span>
+<span class="chip">Cells</span>
+<span class="chip">Atoms</span>
+<span class="chip size" title="Medium">Size M</span>
+</div><dl>
+<dt>Change</dt><dd>Add items in the big gaps: a building or mountain, a city, the Moon and the Sun between Earth and the child; an ant and a grain of sand between hand and hair; a virus between bacterium and DNA. Mark bands on the ladder: eye, magnifying glass, microscope, and "no microscope can show it" at the atoms. At the molecule step add: "You are made of cells, cells are made of molecules, molecules are made of atoms. Atoms are not alive." Beside the cell add: "An elephant has more cells than a mouse. Its cells are about the same size."</dd>
+<dt>Misconception</dt><dd>Size sense breaks far from human size. Children think atoms can be seen in a microscope, that cells are not made of atoms, and that big animals have big cells.</dd>
+<dt>Research</dt><dd class="res">Tretter et al. 2006; Jones &amp; Taylor 2009; AAAS 2011 (27% of middle-schoolers: cells are not made of atoms); Nakhleh &amp; Samarapungavan 1999; Stavy &amp; Tirosh 2000.</dd>
+</dl></article>
+<article class="change next" data-topics="space" id="A3">
+<div class="head"><span class="id">A3</span><h3>"Who is right?" for space</h3></div>
+<div class="chips">
+<span class="chip p-next">Add next</span>
+<span class="chip">Space</span>
+<span class="chip size" title="Medium">Size M</span>
+</div><dl>
+<dt>Change</dt><dd>Reuse the <code>WHO</code> format with the rival ideas the research found. Day and night: "The Sun hides behind the hills" / "The Earth goes round the Sun every day" / "The Earth spins". Moon shape: "The Earth's shadow" / "Clouds" / "We see more or less of its lit half". Seasons: "Closer to the Sun" / "Tilt". Round Earth: "People at the bottom fall off" / "Everyone's feet point to the middle". Gravity: "There is no gravity in space" / "Astronauts are falling around the Earth". Ask for a guess before the answer shows.</dd>
+<dt>Misconception</dt><dd>Space has the best-documented rival ideas of any topic, and the app has no item that puts them side by side.</dd>
+<dt>Research</dt><dd class="res">Baxter 1989 (used this exact format); Keogh &amp; Naylor 1999; Trumper 2001; Sharp 1996.</dd>
+</dl></article>
+<article class="change next" data-topics="space" id="A4">
+<div class="head"><span class="id">A4</span><h3>The Earth is a ball, and "down" points to the middle</h3></div>
+<div class="chips">
+<span class="chip p-next">Add next</span>
+<span class="chip">Space</span>
+<span class="chip size" title="Medium">Size M</span>
+</div><dl>
+<dt>Change</dt><dd>A globe where the child places stick people anywhere and drops a ball from each hand: it always falls toward the centre. Zoom out from a flat-looking park to the whole ball: "An ant on a football sees flat ground too."</dd>
+<dt>Misconception</dt><dd>This is the base for day and night. Children say "round" and still have people on top only, or "down" fixed in space. All but one of 42 ten-year-olds who picked a sphere had gravity pointing to the surface.</dd>
+<dt>Research</dt><dd class="res">Vosniadou &amp; Brewer 1992; Sharp 1996; Agan &amp; Sneider 2004; Kallery 2011; NGSS 5-PS2-1.</dd>
+</dl></article>
+<article class="change next" data-topics="space" id="A5">
+<div class="head"><span class="id">A5</span><h3>Stars, and the Sun as a star</h3></div>
+<div class="chips">
+<span class="chip p-next">Add next</span>
+<span class="chip">Space</span>
+<span class="chip size" title="Medium">Size M</span>
+</div><dl>
+<dt>Change</dt><dd>A Stars card or mode: "The Sun is a star. Other stars are suns, many bigger than ours. They look tiny because they are very far away." A daytime sky with a slider that dims the sunlight to show the stars that are there all day. A coin at arm's length that covers a far-away car.</dd>
+<dt>Misconception</dt><dd>Many children say the Sun is not a star, that stars are smaller than the Earth, and that stars are not there in the day.</dd>
+<dt>Research</dt><dd class="res">Sharp 1996 (13 of 42 said the Sun is not a star; 21 said stars are smaller than the Earth); MOSART; NGSS 5-ESS1-1.</dd>
+</dl></article>
+<article class="change next" data-topics="space" id="A6">
+<div class="head"><span class="id">A6</span><h3>Moon phases: show the cause, and the Moon by day</h3></div>
+<div class="chips">
+<span class="chip p-next">Add next</span>
+<span class="chip">Space</span>
+<span class="chip size" title="Medium">Size M</span>
+</div><dl>
+<dt>Change</dt><dd>Next to the eight-phase grid add a top view (Sun at one side, Earth, Moon on its orbit) linked to "what you see from Earth". Add one line: "It is never the Earth's shadow. That only happens in an eclipse." Add a daytime scene with the Moon in it. If the unreachable <code>SPACE.moon</code> card gets wired up, show its distance from the Earth (about 384,000 km) and say "goes round the Earth in 27 days" instead of "one year".</dd>
+<dt>Misconception</dt><dd>The Earth's shadow is the most common phase explanation at every age from 9 to 16. Few children know the Moon is often up in the daytime, and it is one of the hardest facts to shift.</dd>
+<dt>Research</dt><dd class="res">Baxter 1989; Trundle, Atwood &amp; Christopher 2007; Plummer 2009; Trumper 2001.</dd>
+</dl></article>
+<article class="change next" data-topics="space" id="A7">
+<div class="head"><span class="id">A7</span><h3>Distances, one day against one year, and opposite seasons</h3></div>
+<div class="chips">
+<span class="chip p-next">Add next</span>
+<span class="chip">Space</span>
+<span class="chip size" title="Medium">Size M</span>
+</div><dl>
+<dt>Change</dt><dd>A separate, labelled distance view or scale walk (for example, if the Sun is a football, how many steps away is the peppercorn Earth; compute it from real data). In Day and night and Seasons, show "spins once: one day" and "goes round the Sun once: one year" side by side. Add to Seasons: "When it is summer in Turkey or Russia, it is winter in Australia."</dd>
+<dt>Misconception</dt><dd>Children copy the poster's distances. They merge spinning and orbiting into "the Earth goes round the Sun once a day". The two-hemispheres fact defeats the distance idea of seasons by itself.</dd>
+<dt>Research</dt><dd class="res">Sharp 1996; Trumper 2001 (28% correct on the southern hemisphere item); Miller &amp; Brewer 2010; Baxter 1989.</dd>
+</dl></article>
+<article class="change next" data-topics="atoms cells body" id="A8">
+<div class="head"><span class="id">A8</span><h3>"Who is right?" for atoms, cells and the body</h3></div>
+<div class="chips">
+<span class="chip p-next">Add next</span>
+<span class="chip">Atoms</span>
+<span class="chip">Cells</span>
+<span class="chip">Body</span>
+<span class="chip size" title="Medium">Size M</span>
+</div><dl>
+<dt>Change</dt><dd>Atoms: "If you could see one gold atom, would it be golden?", "Are atoms alive?", "Are cells made of atoms?", "When wood burns, are its atoms gone?". Cells: "Is a bacterium a whole living thing?", "Does an elephant have bigger cells than a mouse?". Body: "What colour is the blood in your veins?", "Where does your breath go after your lungs?", "Do food and drink go down the same tube?".</dd>
+<dt>Misconception</dt><dd>These target inherence, "atoms are alive", "cells are not made of atoms", atoms destroyed by burning, blue blood, air tubes and separate drink routes.</dd>
+<dt>Research</dt><dd class="res">Talanquer 2006; AAAS 2011; Gençbay 2016; Garcia-Barros et al. 2011; Keogh &amp; Naylor 1999.</dd>
+</dl></article>
+<article class="change next" data-topics="atoms" id="A9">
+<div class="head"><span class="id">A9</span><h3>Count the atoms before and after in the Lab</h3></div>
+<div class="chips">
+<span class="chip p-next">Add next</span>
+<span class="chip">Atoms</span>
+<span class="chip size" title="Medium">Size M</span>
+</div><dl>
+<dt>Change</dt><dd>Start reactions from H₂ and O₂ instead of loose single atoms, and show an atom tally before and after: "Same atoms, new partners. None made, none lost." Add one burning example: the wood's atoms go into the air as gases.</dd>
+<dt>Misconception</dt><dd>Many students believe reactions create, destroy or change atoms.</dd>
+<dt>Research</dt><dd class="res">AAAS Project 2061, Lane 2011 (40% created, 40% transformed, 36% destroyed); NRC 2007.</dd>
+</dl></article>
+<article class="change next" data-topics="cells" id="A10">
+<div class="head"><span class="id">A10</span><h3>"Is it made of cells?" sort</h3></div>
+<div class="chips">
+<span class="chip p-next">Add next</span>
+<span class="chip">Cells</span>
+<span class="chip size" title="Medium">Size M</span>
+</div><dl>
+<dt>Change</dt><dd>Sort flower, skin, bone, apple, worm, mushroom, meat and leaf against sand, rock, water, milk and sugar, then show the rule. Add the line: "You are built of cells, like a wall is built of bricks. Unlike bricks, cells are alive and come in many shapes."</dd>
+<dt>Misconception</dt><dd>Children think the body is a bag that contains cells, that some living parts are not cells, and that sugar or water are made of cells.</dd>
+<dt>Research</dt><dd class="res">Keeley 2018; AAAS Project 2061 CEM003 (36% of grades 6–8); Riemeier 2005.</dd>
+</dl></article>
+<article class="change next" data-topics="cells" id="A11">
+<div class="head"><span class="id">A11</span><h3>A cell is a living thing: its jobs, one-celled life, growing and splitting</h3></div>
+<div class="chips">
+<span class="chip p-next">Add next</span>
+<span class="chip">Cells</span>
+<span class="chip size" title="Medium">Size M</span>
+</div><dl>
+<dt>Change</dt><dd>Three short cards in Cells. "Each cell eats, drinks, throws away rubbish and builds new bits of itself." "A bacterium or a yeast is a whole living thing made of one cell. It has no stomach and no legs, but it still eats and grows." "To grow, a cell gets bigger, then splits in two. You began as one cell."</dd>
+<dt>Misconception</dt><dd>The most chosen cell misconception is that cells don't build their own parts. Many think there are no one-celled living things, and that dividing makes cells smaller.</dd>
+<dt>Research</dt><dd class="res">AAAS Project 2061 CEM056 (71%) and CEM005 (39%); Hasiloglu &amp; Eminoglu 2017; Riemeier &amp; Gropengießer 2008.</dd>
+</dl></article>
+<article class="change next" data-topics="cells" id="A12">
+<div class="head"><span class="id">A12</span><h3>Cells are 3D and come in many shapes</h3></div>
+<div class="chips">
+<span class="chip p-next">Add next</span>
+<span class="chip">Cells</span>
+<span class="chip size" title="Medium">Size M</span>
+</div><dl>
+<dt>Change</dt><dd>One line on the cell screen: "Cells are not flat. Our pictures are slices, like an orange cut in half." A gallery: nerve, muscle, red blood, skin, root hair, bacterium. Caption both diagrams "Parts not to scale". In <code>CELLT.look</code>, say what onion skin really shows (walls and a dot of nucleus, no colours) beside a real micrograph.</dd>
+<dt>Misconception</dt><dd>Children think cells are flat drawings and that all cells are the round or the brick-shaped one. They read diagram parts as true size.</dd>
+<dt>Research</dt><dd class="res">Vijapurkar, Kawalkar &amp; Nambiar 2014; Clément 2007; Vlaardingerbroek, Taylor &amp; Bale 2014; Lazarowitz &amp; Naim 2014.</dd>
+</dl></article>
+<article class="change next" data-topics="body" id="A13">
+<div class="head"><span class="id">A13</span><h3>Tap the tubes, and find parts by their job</h3></div>
+<div class="chips">
+<span class="chip p-next">Add next</span>
+<span class="chip">Body</span>
+<span class="chip size" title="Medium">Size M</span>
+</div><dl>
+<dt>Change</dt><dd>Add tap targets for blood and blood vessels (bright and dark red, never blue), the food pipe, the windpipe (already drawn but unnamed), and nerves with the spinal cord. Give the bladder its own target. Add a "Find the one that…" round: "Find the part that sends blood round your body."</dd>
+<dt>Misconception</dt><dd>Children draw scattered organs with no tubes between them. Only 2% of drawings show circulation. Knowing where a part is doesn't predict understanding; knowing what it is for does.</dd>
+<dt>Research</dt><dd class="res">Reiss &amp; Tunnicliffe 2001; Jaakkola &amp; Slaughter 2002; Gençbay 2016.</dd>
+</dl></article>
+<article class="change next" data-topics="matter" id="A14">
+<div class="head"><span class="id">A14</span><h3>New matter experiments and harder sort items</h3></div>
+<div class="chips">
+<span class="chip p-next">Add next</span>
+<span class="chip">Matter</span>
+<span class="chip size" title="Medium">Size M</span>
+</div><dl>
+<dt>Change</dt><dd>Experiments or "Who is right?" cards: a metal and a wooden spoon in one room have the same temperature; a thermometer in an empty mitten doesn't warm up; melted chocolate sets again, a cooked egg never turns raw; an upside-down cup with a tissue pushed into water keeps the tissue dry; a dish of salt water dries and leaves the salt (why rain isn't salty). Sort it: add sand, sugar, sponge, dough, honey, oil and toothpaste, with the reason shown.</dd>
+<dt>Misconception</dt><dd>Heat versus temperature, reversible changes, air taking up space and non-typical solids and liquids have no coverage now. The sort game only confirms the prototypes children already hold.</dd>
+<dt>Research</dt><dd class="res">Erickson 1979; Keeley probes; NGSS 2-PS1-4; Stavy 1988; Stavy &amp; Stachel 1985.</dd>
+</dl></article>
+</section>
+<section class="pri" id="later" aria-labelledby="h-later"><h2 id="h-later">Later / bigger <span class="count">7 changes</span></h2>
+<p class="pri-desc">New modes and age layering.</p>
+<article class="change later" data-topics="scale" id="L1">
+<div class="head"><span class="id">L1</span><h3>True-scale zoom and a powers-of-ten mode</h3></div>
+<div class="chips">
+<span class="chip p-later">Later / bigger</span>
+<span class="chip">Zoom</span>
+<span class="chip size" title="Large">Size L</span>
+</div><dl>
+<dt>Change</dt><dd>Keep the previous object visible in the next frame (the hair as a thick bar behind the cell, the child as a dot beside the Earth) and make the zoom animation longer for bigger jumps. For explorers, a mode with exactly ×10 per press and a counter: "You are 7 zooms away from the Earth."</dd>
+<dt>Misconception</dt><dd>Every object fills the same frame, so a galaxy and a proton look alike. Stepping between neighbouring scales with the last one in view improves estimates, and true-scale zooms beat exaggerated ones.</dd>
+<dt>Research</dt><dd class="res">Resnick, Newcombe &amp; Shipley 2017; Schneps et al. 2014; Jones et al. 2011.</dd>
+</dl></article>
+<article class="change later" data-topics="body" id="L2">
+<div class="head"><span class="id">L2</span><h3>Body journeys and teams</h3></div>
+<div class="chips">
+<span class="chip p-later">Later / bigger</span>
+<span class="chip">Body</span>
+<span class="chip size" title="Large">Size L</span>
+</div><dl>
+<dt>Change</dt><dd>"Follow your sandwich" (mouth, food pipe, stomach, small intestine, into the blood; the rest goes out), "Follow a breath", "Follow the blood" (heart, body, heart, lungs, heart) and "Who helps you run?". Start with "Put what's inside you" on a blank outline, then reveal the real picture.</dd>
+<dt>Misconception</dt><dd>Children's drawings level off at isolated organs by 7 or 8 and stay there into adulthood. A journey is the simplest way to show a system.</dd>
+<dt>Research</dt><dd class="res">Reiss &amp; Tunnicliffe 2001; Inagaki &amp; Hatano 1994; Teixeira 2000.</dd>
+</dl></article>
+<article class="change later" data-topics="space" id="L3">
+<div class="head"><span class="id">L3</span><h3>Sky patterns for the youngest, the seasons cause for the oldest</h3></div>
+<div class="chips">
+<span class="chip p-later">Later / bigger</span>
+<span class="chip">Space</span>
+<span class="chip size" title="Large">Size L</span>
+</div><dl>
+<dt>Change</dt><dd>For 6–8: drag the Sun from sunrise to sunset and guess where it will be at lunchtime; a Moon diary that shows the next shape. For 10–11 explorers: a torch test where straight light and slanted light fall on squared paper, for the cause of seasons.</dd>
+<dt>Misconception</dt><dd>At 6–8 the research supports observing patterns. The causes of phases and seasons fit about 10–11.</dd>
+<dt>Research</dt><dd class="res">Plummer 2009; Agan &amp; Sneider 2004; NGSS 1-ESS1 and MS-ESS1-1.</dd>
+</dl></article>
+<article class="change later" data-topics="cells" id="L4">
+<div class="head"><span class="id">L4</span><h3>Fewer organelles by default</h3></div>
+<div class="chips">
+<span class="chip p-later">Later / bigger</span>
+<span class="chip">Cells</span>
+<span class="chip size" title="Medium">Size M</span>
+</div><dl>
+<dt>Change</dt><dd>Default layer: membrane, wall, cytoplasm, nucleus, chloroplast, mitochondria and vacuole. Ribosomes, ER, Golgi, lysosomes and centrioles move to explorers, together with their Find and Sort items. In explorers, give each analogy its limit: "The nucleus keeps the instructions. It does not think."</dd>
+<dt>Misconception</dt><dd>Twelve named parts compete with the core ideas. Analogies that nobody questions keep misconceptions alive.</dd>
+<dt>Research</dt><dd class="res">NGSS MS-LS1-2 (five parts even for grades 6–8); Dreyfus &amp; Jungwirth 1989; Flores, Tovar &amp; Gallegos 2003.</dd>
+</dl></article>
+<article class="change later" data-topics="atoms" id="L5">
+<div class="head"><span class="id">L5</span><h3>Inside the atom, for explorers</h3></div>
+<div class="chips">
+<span class="chip p-later">Later / bigger</span>
+<span class="chip">Atoms</span>
+<span class="chip size" title="Medium">Size M</span>
+</div><dl>
+<dt>Change</dt><dd>An electron-cloud view beside the shell view. Ball-and-stick and space-filling models side by side, each with "what it shows and what it hides". "Atoms stick because positive nuclei pull on negative electrons." A magnet-ball feel for bonds.</dd>
+<dt>Misconception</dt><dd>Students who see one model take it as the real thing. Bonds get pictured as sticks.</dd>
+<dt>Research</dt><dd class="res">Harrison &amp; Treagust 2000; Kaur et al. 2023 (magnetic tennis-ball atoms for Year 3).</dd>
+</dl></article>
+<article class="change later" data-topics="matter" id="L6">
+<div class="head"><span class="id">L6</span><h3>A second substance in the states mode</h3></div>
+<div class="chips">
+<span class="chip p-later">Later / bigger</span>
+<span class="chip">Matter</span>
+<span class="chip size" title="Medium">Size M</span>
+</div><dl>
+<dt>Change</dt><dd>Add chocolate, butter or wax to the slider with its own melting point, and one demonstration of a liquid other than water boiling.</dd>
+<dt>Misconception</dt><dd>Learning about changes of state from water alone doesn't carry over to other substances.</dd>
+<dt>Research</dt><dd class="res">Coştu 2008; Kind 2004.</dd>
+</dl></article>
+<article class="change later" data-topics="all" id="L7">
+<div class="head"><span class="id">L7</span><h3>An age setting that drives the layers</h3></div>
+<div class="chips">
+<span class="chip p-later">Later / bigger</span>
+<span class="chip">All topics</span>
+<span class="chip size" title="Large">Size L</span>
+</div><dl>
+<dt>Change</dt><dd>Replace the single "For explorers" switch with a younger or older choice (about 6–8 and 9–11) that sets the defaults: which modes show, whether exponents appear, how many organelles, pattern or cause. Keep "For explorers" as an extra opt-in on top.</dd>
+<dt>Misconception</dt><dd>The research gives clear age orders: patterns before causes, tiny bits before the inside of the atom, organs before systems before cells.</dd>
+<dt>Research</dt><dd class="res">NRC 2007; NGSS progressions; Agan &amp; Sneider 2004.</dd>
+</dl></article>
+</section>
+<section aria-labelledby="a"><h2 id="a">Age layering</h2>
+<p>The kid layer is what every child sees. "For explorers" is the opt-in science layer, and later the older setting from L7. The research suggests a simple rule: patterns and comparisons first, causes and notation later, and any correction of a common misconception belongs in the kid layer.</p>
+<div class="tablebox"><table><thead><tr><th scope="col">Topic</th><th scope="col">Kid layer (default)</th><th scope="col">For explorers</th></tr></thead><tbody>
+<tr><td>Zoom</td><td>Comparisons in words ("about a million times smaller"), body anchors, landmarks, what you can see with which tool, "you are made of cells, cells of molecules, molecules of atoms", cut-it-in-half.</td><td>Powers of ten and ×10ⁿ notation, the log ladder with its caption, a constant ×10 mode, quarks and the Planck length.</td></tr>
+<tr><td>Atoms</td><td>Everything, air included, is made of tiny bits that keep existing; one atom has no colour, shine or wetness; about 118 kinds; atoms are not alive; atoms join in fixed numbers; the Lab without the octet.</td><td>Protons decide the element, ions and isotopes, shells as layers, the electron cloud, why atoms stick (electric pull), crystals against molecules, atom counting in reactions.</td></tr>
+<tr><td>Cells</td><td>Living things are built of cells; you need a microscope; each cell is alive and does jobs; one-celled life; cells are 3D and many-shaped; grow then split; seven parts.</td><td>Ribosomes, ER, Golgi, lysosomes, centrioles, cytoskeleton, analogies with their limits, the plant and animal comparison table.</td></tr>
+<tr><td>Space</td><td>Sky patterns, the Moon and stars in the daytime, the Sun is a star, sizes by comparison, the Earth is a ball and "down" points to the middle. From about 8: spin is a day, orbit is a year, gravity reaches into space.</td><td>Why the Moon changes shape, the cause of seasons (tilt and light angle), distances in km, elliptical orbits.</td></tr>
+<tr><td>Matter</td><td>Solid and liquid by behaviour, changes that go back and changes that don't, tiny bits still weigh something, air is stuff, evaporation and condensation, weight stays the same, warm clothes keep your heat in.</td><td>The particle rules in full, sublimation and deposition, boiling points of other substances, heat against temperature, why ice floats.</td></tr>
+<tr><td>Body</td><td>Organs and their jobs, one food tube, a windpipe to sponge-like lungs, blood that loops back and is always red, living bones, muscles that pull, nerves both ways.</td><td>Villi and air sacs, gas exchange, oxygen-poor and oxygen-rich blood, "same DNA, different pages", genes from both parents.</td></tr>
+</tbody></table></div></section>
+<section aria-labelledby="s"><h2 id="s">Research files and related PR</h2><ul class="src">
+<li><a href="https://github.com/obulat/obulat/blob/research/research/misconceptions-scale.md">Children's misconceptions: Scale and size - misconceptions-scale.md</a></li>
+<li><a href="https://github.com/obulat/obulat/blob/research/research/misconceptions-atoms.md">Children's misconceptions: Atoms, elements and molecules - misconceptions-atoms.md</a></li>
+<li><a href="https://github.com/obulat/obulat/blob/research/research/misconceptions-cells.md">Children's misconceptions: Cells - misconceptions-cells.md</a></li>
+<li><a href="https://github.com/obulat/obulat/blob/research/research/misconceptions-space.md">Children's misconceptions: Space and astronomy - misconceptions-space.md</a></li>
+<li><a href="https://github.com/obulat/obulat/blob/research/research/misconceptions-matter.md">Children's misconceptions: Matter and its changes - misconceptions-matter.md</a></li>
+<li><a href="https://github.com/obulat/obulat/blob/research/research/misconceptions-body.md">Children's misconceptions: The human body - misconceptions-body.md</a></li>
+<li><a href="https://github.com/obulat/obulat/pull/35">Fix facts found in the fact-check - obulat#35</a></li>
+</ul></section>
+<footer>Each change lists the main studies behind it. The research files give full references and say how each source was checked. Most studies are of children older than 9, so treat the 6 to 8 advice as well grounded but not tested at that age.</footer>
+</div>
+<script>
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('.filters button'));
+  var items=[].slice.call(document.querySelectorAll('.change'));
+  var secs=[].slice.call(document.querySelectorAll('section.pri'));
+  function apply(t){
+    btns.forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.t===t))});
+    items.forEach(function(el){
+      var ts=el.dataset.topics.split(' ');
+      el.hidden=!(t==='any'||ts.indexOf(t)>-1||ts.indexOf('all')>-1);
+    });
+    secs.forEach(function(s){
+      var vis=s.querySelectorAll('.change:not([hidden])').length;
+      var c=s.querySelector('.count'); if(c) c.textContent=vis+(vis===1?' change':' changes');
+    });
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.t)})});
+})();
+</script>
