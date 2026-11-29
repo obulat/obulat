@@ -426,6 +426,20 @@ h3{margin:var(--s2) 0 calc(-1*var(--s2));font-size:var(--fs-xl);font-weight:700}
 #tp-cells .cintro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:var(--s4)}
 @media(max-width:899px){#tp-cells .cstage{grid-template-columns:minmax(0,1fr)}#tp-cells .cfig svg{max-height:62svh}}
 @media(max-width:600px){#tp-cells .cfigs{grid-template-columns:minmax(0,1fr)}#tp-cells .choices button{font-size:var(--fs-md)}}
+/* Cells: made of cells?, cells are alive, cell shapes */
+#tp-cells .cmk{display:grid;justify-items:center;gap:var(--s3);padding:var(--s5) var(--s3)}
+#tp-cells .cmk .ic{width:min(140px,30vw);height:min(140px,30vw);stroke-width:1.6;color:var(--brand-ink)}
+#tp-cells .choices.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#tp-cells .clife svg{max-height:min(50svh,360px)}
+#tp-cells .cfig .zctrl{margin-top:var(--s2)}
+#tp-cells .cshapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+#tp-cells .cshapes button{display:grid;justify-items:center;gap:var(--s1);padding:var(--s2);border-radius:var(--r2);background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;font-size:var(--fs-sm);line-height:1.2}
+#tp-cells .cshapes button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--focus)}
+#tp-cells .cshapes button.wide{grid-column:1/-1}
+#tp-cells .cshapes svg{width:100%;height:auto;max-height:110px}
+#tp-cells .cfig .cnote{margin:var(--s1) 0 0;font-size:var(--fs-xs);color:var(--ink-mute);text-align:center}
+@media(max-width:600px){#tp-cells .cshapes{grid-template-columns:repeat(2,minmax(0,1fr))}#tp-cells .cshapes svg{max-height:72px}#tp-cells .clife svg{max-height:34svh}#tp-cells .cexplore #c-fig .cnote,#tp-cells .ccompare #c-fig .cnote{margin:0;font-size:var(--fs-3xs)}}
+.bjq{font-family:var(--read);font-size:clamp(var(--fs-xl),2.4vw,var(--fs-3xl));font-weight:700;line-height:1.25}
 /* Compare: the two cells side by side on every screen */
 #tp-cells .figs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3);align-items:end}
 #tp-cells .figs .cap{text-align:center;font-weight:700;margin-top:var(--s1)}
@@ -917,6 +931,9 @@ h3{margin:var(--s2) 0 calc(-1*var(--s2));font-size:var(--fs-xl);font-weight:700}
     <button data-v="find"><svg class="ic" aria-hidden="true"><use href="#i-microscope"/></svg><span id="cm-find"></span></button>
     <button data-v="sort"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span id="cm-sort"></span></button>
     <button data-v="who"><svg class="ic" aria-hidden="true"><use href="#i-smile"/></svg><span id="cm-who"></span></button>
+    <button data-v="made"><svg class="ic" aria-hidden="true"><use href="#i-brick-wall"/></svg><span id="cm-made"></span></button>
+    <button data-v="life"><svg class="ic" aria-hidden="true"><use href="#i-sprout"/></svg><span id="cm-life"></span></button>
+    <button data-v="shapes"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg><span id="cm-shapes"></span></button>
   </nav>
   <section class="cstage"><div class="cfig" id="c-fig"></div><div class="ccard" id="c-card"></div></section>
   <section class="cintro" id="c-intro"></section>
@@ -1621,6 +1638,43 @@ ears:{name:["Ears","Уши","Kulaklar"],job:["The microphones","Микрофон
 easy:["Your ears catch sounds. They also help you keep your balance.","Уши ловят звуки. А ещё они помогают держать равновесие.","Kulakların sesleri yakalar. Dengeni korumana da yardım ederler."],
 sci:["Sound makes your eardrum shake, and three tiny bones pass the shaking on. The stirrup in your ear is the smallest bone in your body.","Звук заставляет дрожать барабанную перепонку, а три крошечные косточки передают дрожь дальше. Стремечко в ухе — самая маленькая кость тела.","Ses kulak zarını titretir ve üç küçük kemik bu titreşimi iletir. Kulaktaki üzengi kemiği vücudun en küçük kemiğidir."]}
 };
+/* the tubes and wires between the organs, and the bladder on its own (drawn in tools/body-art.py) */
+Object.assign(BODY,{
+vessels:{name:["Blood vessels","Кровеносные сосуды","Kan damarları"],job:["The blood roads","Дороги для крови","Kan yolları"],
+easy:["Blood vessels are tubes that carry blood all over your body and back to your heart. Blood is always red: bright red going out, darker red coming back.","Кровеносные сосуды — трубочки, по которым кровь бежит по всему телу и возвращается к сердцу. Кровь всегда красная: ярко-красная по пути от сердца и тёмно-красная по пути назад.","Kan damarları, kanı bütün vücuduna taşıyan ve kalbine geri getiren tüplerdir. Kan her zaman kırmızıdır: kalpten çıkarken parlak kırmızı, geri dönerken koyu kırmızı."],
+sci:["Arteries carry blood away from the heart, veins bring it back, and tiny capillaries join them. Veins only look blue through skin because of the way light passes through it.","Артерии несут кровь от сердца, вены возвращают её назад, а крошечные капилляры соединяют их. Вены кажутся синими сквозь кожу только из-за того, как свет проходит через кожу.","Atardamarlar kanı kalpten uzağa taşır, toplardamarlar geri getirir, minicik kılcal damarlar da onları birbirine bağlar. Toplardamarlar deriden mavi görünür, çünkü ışık deriden öyle geçer."]},
+foodpipe:{name:["Food pipe","Пищевод","Yemek borusu"],job:["The food slide","Горка для еды","Yemek kaydırağı"],
+easy:["The food pipe is a tube from your mouth to your stomach. Its walls squeeze food down, so you could even swallow upside down.","Пищевод — трубка от рта до желудка. Его стенки сжимаются и проталкивают еду вниз, поэтому глотать можно даже вниз головой.","Yemek borusu ağzından midene giden bir tüptür. Duvarları sıkışarak yemeği aşağı iter, bu yüzden baş aşağı dururken bile yutabilirsin."],
+sci:["Its science name is the oesophagus. Waves of muscle called peristalsis push each bite to the stomach in a few seconds. Food and air share the throat, and a little flap called the epiglottis keeps food out of the windpipe.","Волны сокращения мышц, перистальтика, за несколько секунд проталкивают каждый кусочек в желудок. Еда и воздух проходят через одно горло, а маленькая заслонка, надгортанник, не пускает еду в трахею.","Bilimsel adı özofagustur. Peristaltizm denen kas dalgaları her lokmayı birkaç saniyede mideye iter. Yemek ve hava aynı boğazdan geçer; epiglot denen küçük bir kapak yemeğin soluk borusuna kaçmasını önler."]},
+windpipe:{name:["Windpipe","Трахея","Soluk borusu"],job:["The air tube","Трубка для воздуха","Hava tüpü"],
+easy:["The windpipe carries air from your nose and mouth down to your lungs. Hard rings keep it open. The air stays in your lungs; only the oxygen goes on into your blood.","По трахее воздух идёт из носа и рта в лёгкие. Твёрдые колечки не дают ей сжаться. Сам воздух остаётся в лёгких, а дальше, в кровь, идёт только кислород.","Soluk borusu havayı burnundan ve ağzından ciğerlerine taşır. Sert halkalar onun açık kalmasını sağlar. Hava ciğerlerde kalır; yalnızca oksijen kana geçer."],
+sci:["Its science name is the trachea. At the bottom it splits into two bronchi, one for each lung, which branch again and again like an upside-down tree.","Внизу трахея делится на два бронха, по одному на каждое лёгкое, а они ветвятся снова и снова, как перевёрнутое дерево.","Bilimsel adı trakeadır. Aşağıda iki bronşa ayrılır, her akciğere bir tane. Bronşlar da ters dönmüş bir ağaç gibi tekrar tekrar dallanır."]},
+nerves:{name:["Nerves","Нервы","Sinirler"],job:["The message wires","Провода для сообщений","Mesaj kabloları"],
+easy:["Nerves are like wires. The spinal cord runs down your back inside your spine. Nerves carry messages from your brain to your muscles, and from your skin, eyes and ears back to your brain.","Нервы похожи на провода. Спинной мозг идёт по спине внутри позвоночника. Нервы несут сообщения от мозга к мышцам, а от кожи, глаз и ушей — обратно в мозг.","Sinirler kablolara benzer. Omurilik sırtında, omurganın içinden geçer. Sinirler beyninden kaslarına, derinden, gözlerinden ve kulaklarından da beynine mesaj taşır."],
+sci:["Messages travel along nerve cells as tiny electric signals, up to about 120 metres a second. If you touch something hot, your spinal cord can pull your hand away before your brain even knows.","Сообщения бегут по нервным клеткам крошечными электрическими сигналами, до 120 метров в секунду. Если тронуть горячее, спинной мозг отдёрнет руку раньше, чем об этом узнает головной.","Mesajlar sinir hücrelerinde minik elektrik sinyalleri olarak saniyede 120 metreye kadar hızla gider. Sıcak bir şeye dokunursan omurilik, beynin fark etmeden elini çekebilir."]},
+bladder:{name:["Bladder","Мочевой пузырь","Mesane"],job:["The storage bag","Мешочек-хранилище","Depo kesesi"],
+easy:["The bladder is a stretchy bag low in your belly. Two thin tubes bring pee to it from your kidneys, and it holds the pee until you go to the toilet.","Мочевой пузырь — растягивающийся мешочек внизу живота. По двум тонким трубочкам в него стекает моча из почек, и он хранит её, пока ты не сходишь в туалет.","Mesane, karnının altında esneyebilen bir kesedir. İki ince tüp böbreklerinden ona çiş getirir; o da sen tuvalete gidene kadar çişi tutar."],
+sci:["The tubes from the kidneys are called ureters. A child's bladder holds about a cup of pee. As it fills, its stretchy wall sends a 'time to go' message to your brain.","Трубочки от почек называются мочеточниками. У ребёнка мочевой пузырь вмещает примерно чашку мочи. Когда он наполняется, его стенки посылают в мозг сигнал: «пора в туалет».","Böbreklerden gelen tüplerin adı üreterdir. Bir çocuğun mesanesi yaklaşık bir bardak çiş alır. Dolunca esnek duvarı beyne 'tuvalete gitme zamanı' mesajı gönderir."]}
+});
+/* "Find the part that…": each part by its job */
+const BJOB={
+brain:["Find the part that thinks and remembers.","Найди то, что думает и помнит.","Düşünen ve hatırlayan bölümü bul."],
+heart:["Find the part that sends blood round your body.","Найди то, что гонит кровь по всему телу.","Kanı bütün vücuduna gönderen bölümü bul."],
+lungs:["Find the part that takes oxygen from the air.","Найди то, что берёт кислород из воздуха.","Havadan oksijen alan bölümü bul."],
+stomach:["Find the part that squeezes and mixes food.","Найди то, что сжимает и перемешивает еду.","Yemeği sıkıp karıştıran bölümü bul."],
+intestines:["Find the part that passes food into your blood.","Найди то, что передаёт еду в кровь.","Yemeği kana geçiren bölümü bul."],
+liver:["Find the big part under your ribs that stores energy.","Найди большую часть под рёбрами, которая хранит энергию.","Kaburgalarının altında enerji depolayan büyük bölümü bul."],
+kidneys:["Find the part that makes pee from your blood.","Найди то, что делает мочу из крови.","Kandan çiş yapan bölümü bul."],
+bones:["Find the part that holds you up and protects you.","Найди то, что держит тело и защищает его.","Seni ayakta tutan ve koruyan bölümü bul."],
+muscles:["Find the part that pulls your bones to move you.","Найди то, что тянет кости, чтобы тело двигалось.","Seni hareket ettirmek için kemiklerini çeken bölümü bul."],
+skin:["Find the part that keeps germs and water out.","Найди то, что не пускает внутрь микробов и воду.","Mikropları ve suyu dışarıda tutan bölümü bul."],
+eyes:["Find the part that catches light.","Найди то, что ловит свет.","Işığı yakalayan bölümü bul."],
+ears:["Find the part that catches sounds.","Найди то, что ловит звуки.","Sesleri yakalayan bölümü bul."],
+vessels:["Find the tubes that carry blood.","Найди трубочки, по которым бежит кровь.","Kanı taşıyan tüpleri bul."],
+foodpipe:["Find the tube that takes food to your stomach.","Найди трубку, по которой еда идёт в желудок.","Yemeği midene götüren tüpü bul."],
+windpipe:["Find the tube that takes air to your lungs.","Найди трубку, по которой воздух идёт в лёгкие.","Havayı ciğerlerine götüren tüpü bul."],
+nerves:["Find the wires that carry messages.","Найди провода, которые несут сообщения.","Mesaj taşıyan kabloları bul."],
+bladder:["Find the part that holds pee.","Найди то, что хранит мочу.","Çişi tutan bölümü bul."]};
 const DNA={
 body:{name:["Body","Тело","Vücut"],
 easy:["Your body is made of trillions of tiny cells, too small to see.","Твоё тело состоит из триллионов крошечных клеток. Без микроскопа их не видно.","Vücudun trilyonlarca küçük hücreden yapılmıştır. Hücreler gözle görülemeyecek kadar küçüktür."]},
@@ -1764,8 +1818,48 @@ what:["Every living thing is made of cells. Cells are so tiny that you need a mi
 diffT:["Plant cell or animal cell?","Клетка растения или животного?","Bitki hücresi mi, hayvan hücresi mi?"],
 diff:["Both have a membrane, cytoplasm, a nucleus and mitochondria. Plant cells also have a strong cell wall, green chloroplasts that make food from sunlight, and one big vacuole full of water. Animal cells have no wall, so they come in many shapes. They have centrioles, and more lysosomes.","У обеих есть мембрана, цитоплазма, ядро и митохондрии. А у клетки растения есть ещё крепкая клеточная стенка, зелёные хлоропласты, которые делают пищу из солнечного света, и одна большая вакуоль с водой. У клеток животных нет стенки, поэтому они бывают самой разной формы. В них есть центриоли и больше лизосом.","İkisinde de hücre zarı, sitoplazma, çekirdek ve mitokondri bulunur. Bitki hücresinde ayrıca sağlam bir hücre duvarı, güneş ışığıyla besin yapan yeşil kloroplastlar ve suyla dolu büyük bir koful vardır. Hayvan hücrelerinin duvarı yoktur, bu yüzden çok farklı şekillerde olabilirler. Sentrozomları ve daha çok lizozomları vardır."],
 lookT:["How do we see cells?","Как увидеть клетки?","Hücreleri nasıl görürüz?"],
-look:["We look at cells with a microscope, which makes tiny things look much bigger. Try a thin piece of onion skin or a gentle scrape from inside your cheek!","Клетки рассматривают в микроскоп: он делает крошечное большим. Попробуй посмотреть на тонкую кожицу лука или на клетки с внутренней стороны щеки!","Hücreleri, küçük şeyleri çok büyük gösteren mikroskopla inceleriz. İnce bir soğan zarına ya da yanağının iç yüzeyinden alınan hücrelere bakmayı dene!"]
+look:["We look at cells with a microscope, which makes tiny things look much bigger. In a thin piece of onion skin you see rows of see-through boxes, each with a small dot: the nucleus. Real cells have almost no colour, so scientists often add a drop of dye.","Клетки рассматривают в микроскоп: он делает крошечное намного больше. В тонкой кожице лука видны ряды прозрачных коробочек, и в каждой маленькая точка — ядро. Настоящие клетки почти бесцветные, поэтому учёные часто добавляют каплю красителя.","Hücrelere mikroskopla bakarız; mikroskop minicik şeyleri çok daha büyük gösterir. İnce bir soğan zarında, her birinde küçük bir nokta (çekirdek) olan saydam kutu sıraları görürsün. Gerçek hücrelerin neredeyse hiç rengi yoktur, bu yüzden bilim insanları çoğu zaman bir damla boya ekler."]
 };
+/* living things are built of cells; cells are alive; cells come in many shapes */
+const CX={
+en:{made:'Made of cells?',life:'Cells are alive',shapes:'Cell shapes',madeQ:'Is it made of cells?',yes:'Yes',no:'No',ok:'Right!',bad:'Not quite.',ruleT:'Built of cells',
+  rule:'Living things, and parts of them, are built of cells. You are built of cells, like a wall is built of bricks. Unlike bricks, cells are alive and come in many shapes.',
+  shapesP:'Cells come in many shapes. Tap one.',notScale:'Not to scale.',figNote:'Parts not to scale. Cells are not flat: our pictures are slices, like an orange cut in half.'},
+ru:{made:'Из клеток?',life:'Клетка живая',shapes:'Формы клеток',madeQ:'Оно состоит из клеток?',yes:'Да',no:'Нет',ok:'Верно!',bad:'Не совсем.',ruleT:'Из клеток',
+  rule:'Всё живое и все его части построены из клеток. Твоё тело построено из клеток, как стена из кирпичей. Но, в отличие от кирпичей, клетки живые и бывают самой разной формы.',
+  shapesP:'Клетки бывают разной формы. Нажми на любую.',notScale:'Не в масштабе.',figNote:'Части не в масштабе. Клетки не плоские: наши рисунки — это срезы, как разрезанный пополам апельсин.'},
+tr:{made:'Hücreden mi?',life:'Hücre canlıdır',shapes:'Hücre şekilleri',madeQ:'Hücrelerden mi oluşur?',yes:'Evet',no:'Hayır',ok:'Doğru!',bad:'Tam değil.',ruleT:'Hücrelerden yapılmış',
+  rule:'Canlılar ve onların parçaları hücrelerden yapılmıştır. Bir duvar nasıl tuğlalardan yapılırsa, sen de hücrelerden yapılmışsın. Ama tuğlaların aksine hücreler canlıdır ve çok farklı şekillerde olur.',
+  shapesP:'Hücreler çok farklı şekillerde olur. Birine dokun.',notScale:'Ölçekli değildir.',figNote:'Parçalar ölçekli değildir. Hücreler yassı değildir: resimlerimiz, ikiye kesilmiş bir portakal gibi birer kesittir.'}};
+/* the "Is it made of cells?" sort: ic is an icon from the sprite, or one drawn in CMKIC */
+const CMADE=[
+ {id:'flower',ic:'flower',y:1,n:["Flower","Цветок","Çiçek"],why:["A flower is part of a living plant. It is built of plant cells.","Цветок — часть живого растения. Он построен из клеток растения.","Çiçek canlı bir bitkinin parçasıdır. Bitki hücrelerinden yapılmıştır."]},
+ {id:'skin',ic:'hand',y:1,n:["Skin","Кожа","Deri"],why:["Your skin is built of cells. New skin cells grow all the time.","Кожа построена из клеток. Новые клетки кожи растут всё время.","Derin hücrelerden yapılmıştır. Sürekli yeni deri hücreleri oluşur."]},
+ {id:'bone',ic:'bone',y:1,n:["Bone","Кость","Kemik"],why:["Bones are alive. Bone cells live inside the hard bone.","Кости живые. Внутри твёрдой кости живут костные клетки.","Kemikler canlıdır. Sert kemiğin içinde kemik hücreleri yaşar."]},
+ {id:'apple',ic:'apple',y:1,n:["Apple","Яблоко","Elma"],why:["An apple grew on a tree. It is built of plant cells.","Яблоко выросло на дереве. Оно построено из клеток растения.","Elma bir ağaçta büyüdü. Bitki hücrelerinden yapılmıştır."]},
+ {id:'worm',ic:'worm',y:1,n:["Worm","Червяк","Solucan"],why:["A worm is an animal, built of lots of cells.","Червяк — животное, он построен из множества клеток.","Solucan bir hayvandır, pek çok hücreden yapılmıştır."]},
+ {id:'mushroom',ic:'mushroom',y:1,n:["Mushroom","Гриб","Mantar"],why:["A mushroom is alive. It is a fungus, built of cells.","Гриб живой. Он построен из клеток.","Mantar canlıdır. Bir mantar türüdür ve hücrelerden yapılmıştır."]},
+ {id:'meat',ic:'meat',y:1,n:["Meat","Мясо","Et"],why:["Meat is an animal's muscle. It is built of muscle cells.","Мясо — это мышцы животного. Оно построено из мышечных клеток.","Et, bir hayvanın kasıdır. Kas hücrelerinden yapılmıştır."]},
+ {id:'leaf',ic:'leaf',y:1,n:["Leaf","Лист","Yaprak"],why:["A leaf is built of plant cells with green chloroplasts.","Лист построен из клеток с зелёными хлоропластами.","Yaprak, yeşil kloroplastları olan bitki hücrelerinden yapılmıştır."]},
+ {id:'sand',ic:'sand',y:0,n:["Sand","Песок","Kum"],why:["Sand is tiny bits of rock. It was never alive.","Песок — крошечные кусочки камня. Он никогда не был живым.","Kum, minicik taş parçalarıdır. Hiç canlı olmamıştır."]},
+ {id:'rock',ic:'rock',y:0,n:["Rock","Камень","Taş"],why:["A rock was never alive. It is made of minerals, not cells.","Камень никогда не был живым. Он состоит из минералов, а не из клеток.","Taş hiç canlı olmamıştır. Hücrelerden değil, minerallerden oluşur."]},
+ {id:'water',ic:'droplet',y:0,n:["Water","Вода","Su"],why:["Water is made of tiny molecules, not cells. But every cell is full of water!","Вода состоит из крошечных молекул, а не из клеток. Зато в каждой клетке много воды!","Su hücrelerden değil, minicik moleküllerden oluşur. Ama her hücrenin içi su doludur!"]},
+ {id:'milk',ic:'milk',y:0,n:["Milk","Молоко","Süt"],why:["Cells in a mother's body make milk. But milk itself is not built of cells.","Молоко делают клетки в теле мамы. Но само молоко не построено из клеток.","Sütü annenin vücudundaki hücreler yapar. Ama sütün kendisi hücrelerden yapılmamıştır."]},
+ {id:'sugar',ic:'sugar',y:0,n:["Sugar","Сахар","Şeker"],why:["Sugar is made of molecules. Plants make it, but sugar is not built of cells.","Сахар состоит из молекул. Его делают растения, но сам сахар не построен из клеток.","Şeker moleküllerden oluşur. Onu bitkiler yapar ama şeker hücrelerden yapılmamıştır."]}];
+/* a cell is alive: three cards */
+const CLIFE=[
+ {id:'jobs',t:["A cell is alive","Клетка живая","Hücre canlıdır"],x:["Each cell eats, drinks, throws away rubbish and builds new bits of itself. Even something this tiny is alive.","Каждая клетка ест, пьёт, выбрасывает мусор и строит новые части себя. Даже такая кроха — живая.","Her hücre beslenir, su içer, çöpünü atar ve kendine yeni parçalar yapar. Bu kadar küçük olsa da canlıdır."]},
+ {id:'one',t:["One cell, one living thing","Одна клетка — целое существо","Tek hücreli canlılar"],x:["A bacterium or a yeast is a whole living thing made of one cell. It has no stomach and no legs, but it still eats and grows.","Бактерия — целое живое существо из одной клетки. Дрожжи тоже. У них нет ни желудка, ни ног, но они всё равно питаются и растут.","Bir bakteri ya da bir maya, tek bir hücreden oluşan bir canlıdır. Midesi, bacağı yoktur ama yine de beslenir ve büyür."]},
+ {id:'split',t:["Grow, then split","Вырасти и разделиться","Büyü, sonra bölün"],x:["To grow, a cell gets bigger, then splits in two. The two new cells grow big again. You began as one cell.","Чтобы расти, клетка становится больше, а потом делится надвое. Две новые клетки снова подрастают. Жизнь каждого человека начинается с одной клетки. И твоя тоже.","Büyümek için hücre önce irileşir, sonra ikiye bölünür. İki yeni hücre yeniden büyür. Sen de tek bir hücreyle başladın."]}];
+/* the gallery of cell shapes */
+const CSHAPE=[
+ {id:'nerve',n:["Nerve cell","Нервная клетка","Sinir hücresi"],x:["Long and thin, with many branches, to carry messages. Some reach all the way from your back to your toes.","Длинная и тонкая, с множеством веточек: она передаёт сообщения. Некоторые тянутся от спины до самых пальцев ног.","Uzun ve incedir, çok dalı vardır; mesaj taşır. Bazıları sırtından ayak parmaklarına kadar uzanır."]},
+ {id:'muscle',n:["Muscle cell","Мышечная клетка","Kas hücresi"],x:["Long like a thread. Many lie side by side and pull together to move you.","Длинная, как ниточка. Много таких клеток лежат рядом и тянут все вместе, чтобы двигать твоё тело.","İplik gibi uzundur. Birçoğu yan yana durur ve seni hareket ettirmek için birlikte çeker."]},
+ {id:'blood',n:["Red blood cell","Красная клетка крови","Alyuvar"],x:["A soft, round disc, thinner in the middle. It has no nucleus, which leaves room to carry oxygen. It squeezes through the thinnest blood vessels.","Мягкий круглый диск, тоньше в середине. У неё нет ядра, поэтому остаётся место, чтобы нести кислород. Она протискивается даже в самые тонкие сосуды.","Ortası daha ince, yumuşak, yuvarlak bir disktir. Çekirdeği yoktur, bu yüzden oksijen taşımaya yer kalır. En ince kan damarlarından bile sıkışarak geçer."]},
+ {id:'skin',n:["Skin cells","Клетки кожи","Deri hücreleri"],x:["Flat tiles that fit tightly together, like a pavement, to cover and protect you.","Плоские плитки, плотно прижатые друг к другу, как тротуар. Они укрывают и защищают тебя.","Kaldırım taşları gibi sıkıca birleşen yassı karolardır. Seni örter ve korur."]},
+ {id:'root',n:["Root hair cell","Клетка корневого волоска","Kök tüyü hücresi"],x:["A plant cell with a long finger that pushes into the soil to take in water.","Клетка растения с длинным выростом-пальчиком. Он уходит в почву и всасывает воду.","Uzun bir parmağı olan bir bitki hücresidir. Bu parmak toprağa uzanır ve su emer."]},
+ {id:'bact',n:["Bacterium","Бактерия","Bakteri"],x:["A whole living thing that is just one cell. It is much smaller than your cells and has no nucleus.","Целое живое существо из одной клетки. Она гораздо меньше твоих клеток, и у неё нет ядра.","Tek bir hücreden oluşan bütün bir canlıdır. Senin hücrelerinden çok daha küçüktür ve çekirdeği yoktur."]},
+ {id:'onion',n:["Onion skin in a microscope","Кожица лука в микроскоп","Mikroskopta soğan zarı"],x:["Rows of see-through boxes, the cell walls, each with a small dot, the nucleus. Real cells have almost no colour: the bright colours in our pictures are a code. Scientists often add a drop of dye to see cells better.","Ряды прозрачных коробочек — это клеточные стенки, а в каждой маленькая точка — ядро. Настоящие клетки почти бесцветные: яркие цвета на наших рисунках — это код. Учёные часто капают краситель, чтобы лучше разглядеть клетки.","Yan yana dizilmiş saydam kutular hücre duvarlarıdır; her birinde küçük bir nokta, yani çekirdek vardır. Gerçek hücrelerin neredeyse hiç rengi yoktur: resimlerimizdeki parlak renkler bir koddur. Bilim insanları hücreleri daha iyi görmek için çoğu zaman bir damla boya ekler."]}];
 /*CELLS-END*/
 /*USES*/
 const USE={
@@ -2903,16 +2997,16 @@ function cLabels(svg,show){const lb=svg.querySelector('#lbls');if(!lb)return;lb.
   Object.entries(m).forEach(([id,[x,y]])=>lb.insertAdjacentHTML('beforeend',`<text class="lbl" x="${x}" y="${y}" text-anchor="middle">${esc(ctx(id,'name'))}</text>`))}
 function cMark(){document.querySelectorAll('#c-fig svg').forEach(svg=>{svg.classList.toggle('focus',!!CV.sel&&CV.view!=='find');svg.querySelectorAll('.org').forEach(o=>o.classList.toggle('sel',o.dataset.o===CV.sel&&CV.view!=='find'))})}
 function cFig(){
-  const f=$('#c-fig'),t=LC();
+  const f=$('#c-fig'),t=LC();if(cxView()){cxFig(f);return}
   if(CV.view==='who'){const {v,w}=whoNow(WHO_CELLS,'cells');f.innerHTML=whoFig(w,v.p,'c-who');return}
   if(CV.view==='compare'){f.innerHTML=`<div class="figs"><div>${animalSVG()}<div class="cap">${esc(t.animal)}</div></div><div>${plantSVG()}<div class="cap">${esc(t.plant)}</div></div></div>`}
   else{const cell=CV.view==='plant'||(CV.view!=='animal'&&CV.cell==='plant')?'plant':'animal';CV.cell=cell;f.innerHTML=cell==='plant'?plantSVG():animalSVG()}
-  f.insertAdjacentHTML('beforeend','<p class="credit">Pictures based on <a href="https://commons.wikimedia.org/wiki/File:Simple_diagram_of_animal_cell_(blank).svg" target="_blank" rel="noopener">domdomegg’s cell diagrams</a>, CC BY 4.0</p>')
+  f.insertAdjacentHTML('beforeend','<p class="credit">Pictures based on <a href="https://commons.wikimedia.org/wiki/File:Simple_diagram_of_animal_cell_(blank).svg" target="_blank" rel="noopener">domdomegg’s cell diagrams</a>, CC BY 4.0</p><p class="cnote">'+esc(CXL().figNote)+'</p>')
   cMark();
 }
 function cWhere(w){const t=LC();return w==='both'?t.both:w==='plant'?t.onlyPlant:t.onlyAnimal}
 function cCard(){
-  const t=LC(),c=$('#c-card');
+  const t=LC(),c=$('#c-card');if(cxView()){cxCard(c);return}
   if(CV.view==='who'){const {v,w}=whoNow(WHO_CELLS,'cells');c.innerHTML=whoCrd(w,v.p,'c-who');return}
   if(CV.view==='find'){const q=CV.find;c.innerHTML=`<div class="prompt"><span class="qp">${esc(t.findP)}</span><div class="word${useSyl()?' sy':''}">${wordHTML(ctx(q,'name'))}</div></div><div class="msg" id="c-fmsg"></div><div class="row"><button class="pill alt ib" id="c-fnext"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="bl">${esc(t.next)}</span></button><button class="fexit" id="c-fexit" aria-label="${esc(L().back)}">✕</button></div>`;return}
   if(CV.view==='sort'){const q=CV.sortQ;c.innerHTML=`<div class="prompt"><span class="qp">${esc(t.sortP)}</span><div class="word${useSyl()?' sy':''}">${wordHTML(ctx(q,'name'))}</div></div><div class="choices" id="c-sch"><button data-s="plant">${esc(t.sPlant)}</button><button data-s="animal">${esc(t.sAnimal)}</button><button data-s="both">${esc(t.sBoth)}</button></div><div class="msg" id="c-smsg"></div><div class="row"><button class="pill alt ib" id="c-snext"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="bl">${esc(t.next)}</span></button></div>`;return}
@@ -2925,11 +3019,11 @@ function cCard(){
     ${factBox('c-feasy','',ctx(o.id,'easy'))}${ORGT[o.id].note?factBox('c-fnote','',ctx(o.id,'note')):''}${S.sci?factBox('c-fsci',t.sci,ctx(o.id,'sci')):''}
     <div class="list">${CIN[CV.cell].map(id=>`<button data-sel="${id}" aria-pressed="${id===CV.sel}">${esc(ctx(id,'name'))}</button>`).join('')}</div>`;
 }
-function cIntro(){const i=cli();$('#c-intro').innerHTML=CELLT.what?factBox('c-iwhat',CELLT.whatT[i],CELLT.what[i])+factBox('c-ilook',CELLT.lookT[i],CELLT.look[i]):''}
+function cIntro(){const i=cli();$('#c-intro').innerHTML=CELLT.what?factBox('c-iwhat',CELLT.whatT[i],CELLT.what[i])+factBox('c-ilook',CELLT.lookT[i],CELLT.look[i])+factBox('c-irule',CXL().ruleT,CXL().rule):''}
 function renderCells(){const t=LC();
   const st=$('#tp-cells .cstage');st.classList.toggle('cprompt',CV.view==='find'||CV.view==='sort');st.classList.toggle('cfind',CV.view==='find');
   st.classList.toggle('cexplore',CV.view==='animal'||CV.view==='plant');st.classList.toggle('ccompare',CV.view==='compare');
-  ['animal','plant','compare','find','sort'].forEach(k=>$('#cm-'+k).textContent=t[k]);$('#cm-who').textContent=TL().who;
+  ['animal','plant','compare','find','sort'].forEach(k=>$('#cm-'+k).textContent=t[k]);$('#cm-who').textContent=TL().who;['made','life','shapes'].forEach(k=>$('#cm-'+k).textContent=CXL()[k]);
   document.querySelectorAll('#c-modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===CV.view));
   cFig();cCard();cIntro();cPhoneFit();
   const svg=$('#c-fig svg');if(svg&&CV.view!=='find'&&CV.view!=='compare')requestAnimationFrame(()=>cLabels(svg,!CV.sel))}
@@ -2945,7 +3039,7 @@ function cNewSort(){let q;do q=CORGS[Math.floor(Math.random()*CORGS.length)].id;
 $('#c-modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;CV.view=b.dataset.v;
   if((CV.view==='find'||CV.view==='sort')&&innerWidth<900)requestAnimationFrame(()=>$('#tp-cells .cstage').scrollIntoView({block:'start',behavior:'smooth'}));
   if(CV.view==='animal'||CV.view==='plant'){CV.cell=CV.view;CV.sel=''}
-  if(CV.view==='find'){cNewFind()}if(CV.view==='sort'){cNewSort()}renderCells()});
+  if(CV.view==='find'){cNewFind()}if(CV.view==='sort'){cNewSort()}if(CV.view==='made'&&!CV.mk)cMadeNew();renderCells()});
 $('#c-fig').addEventListener('click',e=>{const o=e.target.closest('.org');if(!o)return;const id=o.dataset.o;
   if(CV.view==='find'){const m=$('#c-fmsg'),t=LC();if(id===CV.find){if(!S.cells.found.includes(id))S.cells.found.push(id);cStar(1);m.textContent=t.yes[Math.floor(Math.random()*t.yes.length)];m.className='msg ok';o.classList.add('flash');say('',ctx(id,'name'));setTimeout(()=>{cNewFind();renderCells()},1600)}
     else{CV.tries++;m.textContent=fill(t.no,{x:ctx(id,'name')});m.className='msg bad';o.classList.add('flash');setTimeout(()=>o.classList.remove('flash'),1300)}return}
@@ -2971,6 +3065,67 @@ const WHO_CELLS=[
  why:["Most animal cells are about the same tiny size. A big animal is big because it has far more cells, not bigger ones.","Большинство клеток у животных примерно одного крошечного размера. Большое животное большое, потому что у него гораздо больше клеток, а не потому, что они крупнее.","Hayvan hücrelerinin çoğu aşağı yukarı aynı minicik boydadır. Büyük bir hayvan, hücreleri daha büyük olduğu için değil, çok daha fazla hücresi olduğu için büyüktür."]}];
 $('#c-fig').addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(b)whoTap(WHO_CELLS,'cells',+b.dataset.who,renderCells,'#c-card')});
 $('#c-card').addEventListener('click',e=>{if(e.target.closest('#c-whon'))whoNext(WHO_CELLS,'cells',renderCells)});
+/* ---------- cells: made of cells?, cells are alive, cell shapes ---------- */
+const CXL=()=>CX[S.lang];
+const cxView=()=>['made','life','shapes'].includes(CV.view);
+/* icons the sprite has no picture for, drawn in the same line style */
+const CMKIC={
+ mushroom:'<path d="M3 12a9 8 0 0 1 18 0Z"/><path d="M9 12v6a3 3 0 0 0 6 0v-6"/><circle cx="9" cy="8" r="1"/><circle cx="14" cy="6.5" r="1"/>',
+ meat:'<path d="M15.4 15.63a7.88 6 135 1 1 6.23-6.23 4.5 3.43 135 0 0-6.23 6.23"/><path d="m8.29 12.71-2.6 2.6a2.5 2.5 0 1 0-1.65 4.65A2.5 2.5 0 1 0 8.7 18.3l2.59-2.59"/>',
+ sand:'<path d="M2 19h20"/><path d="M4 19c2-5 5-8 8-8s6 3 8 8"/><circle cx="9" cy="15" r=".6"/><circle cx="13" cy="14" r=".6"/><circle cx="15" cy="17" r=".6"/><circle cx="11" cy="17.5" r=".6"/>',
+ rock:'<path d="M3 18l2-6 5-5 6 1 4 5-1 5Z"/><path d="M10 7l1 5-3 3"/>',
+ sugar:'<path d="M5 8l7-4 7 4v8l-7 4-7-4Z"/><path d="M5 8l7 4 7-4"/><path d="M12 12v8"/>'};
+const cmkIcon=ic=>CMKIC[ic]?`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${CMKIC[ic]}</svg>`:`<svg class="ic" aria-hidden="true"><use href="#i-${ic}"/></svg>`;
+/* simple flat cell drawings; the colours follow the cell pictures (orange membrane, purple nucleus, green plant wall) */
+const CC_MEM='#e8590c',CC_CYT='#ffe3d6',CC_NUC='#d0bfff',CC_NUCL='#7048e8';
+function cLifeArt(id){switch(id){
+ case 'jobs':return `<svg viewBox="0 0 300 300" role="img"><defs><marker id="cxa" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#868e96"/></marker></defs>
+  <circle cx="150" cy="160" r="92" fill="${CC_CYT}" stroke="${CC_MEM}" stroke-width="7"/><circle cx="160" cy="165" r="30" fill="${CC_NUC}" stroke="${CC_NUCL}" stroke-width="4"/>
+  ${[[40,80],[24,110],[54,104]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#69db7c" stroke="#2b8a3e" stroke-width="2"/>`).join('')}<path d="M68 112L92 130" stroke="#868e96" stroke-width="4" marker-end="url(#cxa)"/>
+  <path d="M150 22c-10 14-14 22-14 28a14 14 0 0 0 28 0c0-6-4-14-14-28z" fill="#74c0fc" stroke="#1971c2" stroke-width="2"/><path d="M150 72v14" stroke="#868e96" stroke-width="4" marker-end="url(#cxa)"/>
+  <path d="M232 196L256 214" stroke="#868e96" stroke-width="4" marker-end="url(#cxa)"/>${[[262,228,0],[278,214,20],[272,244,-15]].map(([x,y,a])=>`<rect x="${x-7}" y="${y-7}" width="14" height="14" rx="2" fill="#adb5bd" stroke="#868e96" stroke-width="2" transform="rotate(${a} ${x} ${y})"/>`).join('')}
+  <path d="M96 196h12l6-8 6 8h12l6-8" fill="none" stroke="#f08c00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M110 222l4-10 4 10 10 4-10 4-4 10-4-10-10-4z" fill="#ffd43b" stroke="#f08c00" stroke-width="2"/></svg>`;
+ case 'one':return `<svg viewBox="0 0 300 300" role="img">
+  <path d="M190 112q14-14 28 0t28 0t28 0" fill="none" stroke="#2b8a3e" stroke-width="3"/><rect x="40" y="86" width="150" height="56" rx="28" fill="#b2f2bb" stroke="#2b8a3e" stroke-width="5"/><path d="M80 114q10-12 20 0t20 0t20 0" fill="none" stroke="#2b8a3e" stroke-width="3"/>
+  <ellipse cx="130" cy="216" rx="62" ry="48" fill="#fff4e6" stroke="#d9480f" stroke-width="5"/><circle cx="200" cy="190" r="20" fill="#fff4e6" stroke="#d9480f" stroke-width="4"/><circle cx="120" cy="214" r="16" fill="${CC_NUC}" stroke="${CC_NUCL}" stroke-width="3"/></svg>`;
+ case 'split':{const cell=(x,r)=>`<circle cx="${x}" cy="150" r="${r}" fill="${CC_CYT}" stroke="${CC_MEM}" stroke-width="5"/><circle cx="${x}" cy="150" r="${r*.32}" fill="${CC_NUC}" stroke="${CC_NUCL}" stroke-width="3"/>`,
+   arr=x=>`<path d="M${x} 150h18" stroke="#868e96" stroke-width="4" marker-end="url(#cxb)"/>`;
+  return `<svg viewBox="0 0 420 300" role="img"><defs><marker id="cxb" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#868e96"/></marker></defs>
+  ${cell(34,22)}${arr(62)}${cell(126,36)}${arr(168)}
+  <path d="M232 118a32 32 0 1 0 0 64q14-8 28 0a32 32 0 1 0 0-64q-14 8-28 0z" fill="${CC_CYT}" stroke="${CC_MEM}" stroke-width="5"/><circle cx="226" cy="150" r="10" fill="${CC_NUC}" stroke="${CC_NUCL}" stroke-width="3"/><circle cx="266" cy="150" r="10" fill="${CC_NUC}" stroke="${CC_NUCL}" stroke-width="3"/>${arr(306)}
+  <circle cx="364" cy="124" r="22" fill="${CC_CYT}" stroke="${CC_MEM}" stroke-width="5"/><circle cx="364" cy="124" r="7" fill="${CC_NUC}" stroke="${CC_NUCL}" stroke-width="3"/><circle cx="364" cy="178" r="22" fill="${CC_CYT}" stroke="${CC_MEM}" stroke-width="5"/><circle cx="364" cy="178" r="7" fill="${CC_NUC}" stroke="${CC_NUCL}" stroke-width="3"/></svg>`}}return ''}
+function cShapeArt(id){switch(id){
+ case 'nerve':return `<path d="M54 60L148 60M148 60l8-10M148 60l8 10M148 60l10 0" stroke="${CC_MEM}" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M34 60l-18-22m10 12l-12 2M36 52l-4-28m2 12l10-10M40 70l-12 26m6-12l-12-2M44 68l10 24" stroke="${CC_MEM}" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <circle cx="40" cy="60" r="16" fill="${CC_CYT}" stroke="${CC_MEM}" stroke-width="4"/><circle cx="40" cy="60" r="6" fill="${CC_NUC}" stroke="${CC_NUCL}" stroke-width="2"/>`;
+ case 'muscle':return `<rect x="8" y="44" width="144" height="32" rx="16" fill="#ffc9c9" stroke="#c92a2a" stroke-width="4"/>${[24,36,48,60,72,84,96,108,120,132].map(x=>`<path d="M${x} 48v24" stroke="#e03131" stroke-width="2" opacity=".55"/>`).join('')}
+  ${[34,80,126].map(x=>`<ellipse cx="${x}" cy="52" rx="7" ry="4" fill="${CC_NUC}" stroke="${CC_NUCL}" stroke-width="1.5"/>`).join('')}`;
+ case 'blood':return `<circle cx="54" cy="60" r="34" fill="#e03131" stroke="#a51111" stroke-width="3"/><circle cx="54" cy="60" r="14" fill="#ff8787"/>
+  <path d="M112 30c14 0 14 14 8 30c6 16 6 30-8 30c-14 0-14-14-8-30c-6-16-6-30 8-30z" fill="#e03131" stroke="#a51111" stroke-width="3"/>`;
+ case 'skin':{const hex=(x,y)=>`<path d="M${x-18} ${y}l9-14h18l9 14-9 14h-18z" fill="${CC_CYT}" stroke="${CC_MEM}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="3.5" fill="${CC_NUCL}"/>`;
+  return [[30,32],[66,32],[102,32],[138,32],[48,60],[84,60],[120,60],[30,88],[66,88],[102,88],[138,88]].map(([x,y])=>hex(x,y)).join('')}
+ case 'root':return `${[[110,104,8],[136,92,10],[150,110,7],[90,112,6]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#d8b48a"/>`).join('')}
+  <path d="M10 20H70V58H64C76 64 110 70 150 74V86C108 84 74 78 60 70H10Z" fill="#d3f9d8" stroke="#2f9e44" stroke-width="5" stroke-linejoin="round"/><circle cx="36" cy="40" r="7" fill="${CC_NUC}" stroke="${CC_NUCL}" stroke-width="2"/>`;
+ case 'bact':return `<path d="M104 60q8-12 16 0t16 0t16 0" fill="none" stroke="#2b8a3e" stroke-width="3"/><rect x="40" y="44" width="64" height="32" rx="16" fill="#b2f2bb" stroke="#2b8a3e" stroke-width="4"/><path d="M56 60q6-8 12 0t12 0t12 0" fill="none" stroke="#2b8a3e" stroke-width="2.5"/>`;
+ case 'onion':return [0,1,2].map(r=>[0,1,2,3,4,5].map(c=>{const x=8+c*52-(r%2?26:0),y=10+r*34;return `<rect x="${x}" y="${y}" width="52" height="34" fill="#f8f9fa" stroke="#868e96" stroke-width="2.5"/><circle cx="${x+18+((c+r)%3)*8}" cy="${y+17}" r="4" fill="#495057" opacity=".6"/>`}).join('')).join('')}return ''}
+function cMadeNew(){let q;do q=pick(CMADE);while(CV.mk&&q.id===CV.mk.id);CV.mk=q;CV.mkPick=null}
+function cxFig(f){const x=CXL(),li=cli();
+  if(CV.view==='made'){const q=CV.mk;f.innerHTML=`<div class="cmk">${cmkIcon(q.ic)}<div class="word${useSyl()?' sy':''}">${wordHTML(q.n[li])}</div></div>`;return}
+  if(CV.view==='life'){const k=CV.life||0;f.innerHTML=`<div class="clife">${cLifeArt(CLIFE[k].id)}</div><div class="zctrl"><button class="pill alt" id="cx-prev" ${k?'':'disabled'} >‹</button><span class="zexp">${k+1} / ${CLIFE.length}</span><button class="pill" id="cx-next" ${k<CLIFE.length-1?'':'disabled'} >›</button></div>`;return}
+  f.innerHTML=`<div class="cshapes">${CSHAPE.map(s=>`<button data-shp="${s.id}" aria-pressed="${s.id===CV.shp}" class="${s.id==='onion'?'wide':''}"><svg viewBox="0 0 ${s.id==='onion'?'300 112':'160 120'}" aria-hidden="true">${cShapeArt(s.id)}</svg><span>${esc(s.n[li])}</span></button>`).join('')}</div><p class="credit">${esc(x.notScale)}</p>`}
+function cxCard(c){const x=CXL(),li=cli();
+  if(CV.view==='made'){const q=CV.mk,p=CV.mkPick,ok=p!=null&&p===q.y;
+    c.innerHTML=`<div class="prompt"><div class="word" style="font-size:clamp(var(--fs-2xl),3vw,var(--fs-4xl))">${esc(x.madeQ)}</div></div><div class="choices two">${[[1,x.yes],[0,x.no]].map(([v,l])=>`<button data-mk="${v}" ${p!=null?'disabled':''} class="${p!=null&&v===q.y?'right':p===v?'no':''}">${esc(l)}</button>`).join('')}</div>`+
+      (p==null?'':`<div class="msg ${ok?'ok':'bad'}">${esc(ok?x.ok:x.bad)}</div>`+factBox('c-mkw','',q.why[li])+factBox('c-mkr',x.ruleT,x.rule)+`<div class="row"><button class="pill ib" id="c-mknext"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="bl">${esc(LC().next)}</span></button></div>`);return}
+  if(CV.view==='life'){const l=CLIFE[CV.life||0];c.innerHTML=factBox('c-life',l.t[li],l.x[li]);return}
+  const s=CSHAPE.find(s=>s.id===CV.shp);
+  c.innerHTML=s?`<div class="prompt"><div class="word${useSyl()?' sy':''}">${wordHTML(s.n[li])}</div></div>`+factBox('c-shp','',s.x[li]):`<div class="prompt"><div class="word" style="font-size:clamp(var(--fs-2xl),3vw,var(--fs-4xl))">${esc(x.shapesP)}</div></div>`}
+$('#c-fig').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='cx-next'||b.id==='cx-prev'){CV.life=Math.max(0,Math.min(CLIFE.length-1,(CV.life||0)+(b.id==='cx-next'?1:-1)));renderCells();return}
+  if(b.dataset.shp){CV.shp=b.dataset.shp;renderCells();const s=CSHAPE.find(s=>s.id===CV.shp);say('',s.n[cli()]);if(innerWidth<900)$('#c-card').scrollIntoView({behavior:'smooth',block:'nearest'})}});
+$('#c-card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.mk){CV.mkPick=+b.dataset.mk;if(CV.mkPick===CV.mk.y)cStar(1);renderCells();if(innerWidth<900)$('#c-card .msg').scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(b.id==='c-mknext'){cMadeNew();renderCells()}});
 
 /* ---------- texts shared by the new topics ---------- */
 const TT={
@@ -3765,6 +3920,7 @@ function dnaArt(k){switch(k){
 function bodyFigure(){if(BV.mode==='dna'){const k=DNAK[BV.dz];return `<svg viewBox="0 0 300 300" class="zart" role="img">${dnaArt(k)}</svg><div class="zctrl"><button class="pill alt" id="d-prev" ${BV.dz?'':'disabled'}>‹</button><span class="zexp">${BV.dz+1} / ${DNAK.length}</span><button class="pill" id="d-next" ${BV.dz<DNAK.length-1?'':'disabled'}>›</button></div>`}return bodySVG()}
 function bodyCard(){const t=TL(),li=LX();
   if(BV.mode==='dna'){const d=DNA[DNAK[BV.dz]];return `<div class="prompt">${bigWord(d.name[li])}</div>`+factBox('b-dz','',d.easy[li])+(BV.dz===DNAK.length-1?factBox('b-dna',BODYT.dnaT[li],BODYT.dna[li])+factBox('b-size',BODYT.sizeT[li],BODYT.size[li]):'')}
+  if(BV.mode==='job')return bJobCard();
   if(BV.mode==='find')return `<div class="bfbar"><div class="prompt"><span class="qp">${esc(t.findP)}</span>${bigWord(BODY[BV.find].name[li])}</div><button class="pill alt ib" id="b-next"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="bl">${esc(t.next)}</span></button><button class="fexit" id="b-fexit" aria-label="${esc(L().back)}">✕</button></div><div class="msg" id="b-msg"></div>`;
   if(!BV.sel)return `<div class="prompt"><div class="word" style="font-size:clamp(var(--fs-2xl),3vw,var(--fs-3xl))">${esc(t.tapOrgan)}</div></div>`+factBox('b-what',BODYT.whatT[li],BODYT.what[li])+`<div class="list">${ORGS_B.map(k=>`<button data-bs="${k}">${esc(BODY[k].name[li])}</button>`).join('')}</div>`;
   const o=BODY[BV.sel];
@@ -3782,13 +3938,18 @@ const WHO_BODY=[
  says:[["No. Drinks go down one tube and food goes down another.","Нет. Питьё идёт по одной трубке, а еда по другой.","Hayır. İçecekler bir borudan, yiyecekler başka bir borudan iner."],["Yes. Both go down the food pipe to your stomach.","Да. И то и другое идёт по пищеводу в желудок.","Evet. İkisi de yemek borusundan midene iner."],["Drinks go to your lungs.","Питьё идёт в лёгкие.","İçecekler akciğerlerine gider."]],ans:1,
  why:["Food and drink both go down the food pipe to your stomach. Next to it is the windpipe, for air. When you swallow, a little flap closes the windpipe, so everything goes the right way.","Еда и питьё идут по пищеводу в желудок. Рядом проходит дыхательное горло, для воздуха. Когда ты глотаешь, маленькая заслонка закрывает дыхательное горло, и всё идёт куда надо.","Yiyecek ve içecek yemek borusundan midene iner. Yanında hava için soluk borusu vardır. Yutkunduğunda küçük bir kapak soluk borusunu kapatır, böylece her şey doğru yere gider."]}];
 function renderBody(){const t=TL(),who=BV.mode==='who'&&whoNow(WHO_BODY,'body');
-  $('#tp-body').innerHTML=modeBar('b-modes',[['organs','heart-pulse',t.organs],['dna','dna',t.dnaZ],['find','microscope',t.bfind],['who','smile',t.who]],BV.mode)+
+  $('#tp-body').innerHTML=modeBar('b-modes',[['organs','heart-pulse',t.organs],['dna','dna',t.dnaZ],['find','microscope',t.bfind],['job','scan-eye',BX[S.lang].bjob],['who','smile',t.who]],BV.mode)+
    (who?`<section class="tstage"><div class="tfig">${whoFig(who.w,who.v.p,'b-who')}</div><div class="tcard">${whoCrd(who.w,who.v.p,'b-who')}</div></section>`:
-   `<section class="tstage${BV.mode==='find'?' bfind':''}"><div class="tfig bfig">${bodyFigure()}</div><div class="tcard">${bodyCard()}</div></section>`);markBody()}
+   `<section class="tstage${BV.mode==='find'||BV.mode==='job'?' bfind':''}"><div class="tfig bfig">${bodyFigure()}</div><div class="tcard">${bodyCard()}</div></section>`);markBody()}
+
+/* "Find the part that…": the same picture, found by what each part does */
+const BX={en:{bjob:'Find by job',jobYes:'Yes! That is: {x}.'},ru:{bjob:'Найди по работе',jobYes:'Да! Это: {x}.'},tr:{bjob:'Görevinden bul',jobYes:'Evet! Bu: {x}.'}};
+function bJobCard(){const t=TL(),q=BJOB[BV.find][LX()];
+  return `<div class="bfbar"><div class="prompt"><div class="bjq">${esc(q)}</div></div><button class="pill alt ib" id="b-next"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="bl">${esc(t.next)}</span></button><button class="fexit" id="b-fexit" aria-label="${esc(L().back)}">✕</button></div><div class="msg" id="b-msg"></div>`}
 function bNewFind(){let q;do q=pick(ORGS_B);while(q===BV.find);BV.find=q}
 $('#tp-body').addEventListener('click',e=>{const t=TL();
-  const mb=e.target.closest('#b-modes button');if(mb){BV.mode=mb.dataset.v;BV.sel='';if(BV.mode==='find')bNewFind();renderBody();
-    if(BV.mode==='find'&&narrow())$('#tp-body .bfind').scrollIntoView({block:'start',behavior:'smooth'});return}
+  const mb=e.target.closest('#b-modes button');if(mb){BV.mode=mb.dataset.v;BV.sel='';if(BV.mode==='find'||BV.mode==='job')bNewFind();renderBody();
+    if((BV.mode==='find'||BV.mode==='job')&&narrow())$('#tp-body .bfind').scrollIntoView({block:'start',behavior:'smooth'});return}
   const b=e.target.closest('button');
   if(b&&b.id==='d-next'){BV.dz=Math.min(DNAK.length-1,BV.dz+1);renderBody();say('',DNA[DNAK[BV.dz]].name[LX()]);return}
   if(b&&b.id==='d-prev'){BV.dz=Math.max(0,BV.dz-1);renderBody();return}
@@ -3798,7 +3959,7 @@ $('#tp-body').addEventListener('click',e=>{const t=TL();
   if(b&&b.id==='b-fexit'){BV.mode='organs';renderBody();scrollTo(0,0);return}
   if(b&&b.dataset.bs){BV.sel=b.dataset.bs;renderBody();say('',BODY[BV.sel].name[LX()]);return}
   const g=e.target.closest('[data-b]');if(!g)return;const id=g.dataset.b;
-  if(BV.mode==='find'){const m=$('#b-msg');if(id===BV.find){tStar(1);m.textContent=t.yes;m.className='msg ok';say('',BODY[id].name[LX()]);setTimeout(()=>{bNewFind();renderBody()},1500)}else{m.textContent=fill(t.no,{x:BODY[id].name[LX()]});m.className='msg bad'}return}
+  if(BV.mode==='find'||BV.mode==='job'){const m=$('#b-msg');if(id===BV.find){tStar(1);m.textContent=BV.mode==='job'?fill(BX[S.lang].jobYes,{x:BODY[id].name[LX()]}):t.yes;m.className='msg ok';say('',BODY[id].name[LX()]);setTimeout(()=>{bNewFind();renderBody()},1500)}else{m.textContent=fill(t.no,{x:BODY[id].name[LX()]});m.className='msg bad'}return}
   BV.mode='organs';BV.sel=id;renderBody();say('',BODY[id].name[LX()])});
 
 Object.assign(TOPIC_RENDER,{zoom:renderZoom,space:renderSpace,matter:renderMatter,body:renderBody});
