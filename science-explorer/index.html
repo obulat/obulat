@@ -356,6 +356,16 @@ h3{margin:var(--s2) 0 calc(-1*var(--s2));font-size:var(--fs-xl);font-weight:700}
 .duc.right{opacity:1;box-shadow:inset 0 0 0 4px var(--ok-line)}
 .duc.no{opacity:1;box-shadow:inset 0 0 0 4px var(--bad-line)}
 .dumsg{font-weight:700;min-height:24px}
+/* grown-up element tiles show no family colour (it would give away "metal" or "gas"); long jobs sit two to a row; the why card after each round */
+.duch.adult:has(.del),.duch.adult:has(.dujb){grid-template-columns:repeat(2,minmax(0,1fr))}
+.duc.del{display:grid;place-content:center;gap:2px;min-height:64px}.duc.del b{font-family:var(--ui);font-size:var(--fs-2xl);font-weight:800}.duc.del i{font-style:normal;font-size:var(--fs-sm)}
+.duwhy{display:grid;gap:var(--s3);align-content:center;justify-items:start;text-align:left;width:100%;min-height:200px;background:var(--ok-bg);border-radius:var(--r2);padding:var(--s4) var(--s5);font-family:var(--read);font-size:var(--fs-xl);line-height:1.35;color:var(--ink)}
+.duwhy:disabled{opacity:1;cursor:default}
+.duwhy .duwh{font-size:var(--fs-3xl);font-weight:800}.duwhy .duwh b{font-family:var(--ui)}.duwhy .duwh small{font-size:var(--fs-md);font-weight:600;opacity:.7}
+.duwhy i{font-style:normal;font-family:var(--ui);font-size:var(--fs-sm);opacity:.7}
+@media(max-width:899px){.duarena.two .duwhy{min-height:0;font-size:var(--fs-md);padding:var(--s2) var(--s3);gap:var(--s1)}.duarena.two .duwhy .duwh{font-size:var(--fs-xl)}
+  .duarena.two .duc.del{min-height:clamp(44px,6svh,72px)}.duarena.two .duc.del b{font-size:var(--fs-xl)}.duarena.two .duc.del i{font-size:var(--fs-xs)}
+  .duarena.two .duc.dujb,.duarena.two.face .duc.dujb{font-size:var(--fs-sm);line-height:1.25;min-height:0}}
 .duwbar{position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--line)}
 .duwbar i{display:block;height:100%;width:0;background:var(--brand);animation:fillup linear forwards}
 @media(max-width:899px){.duarena.two{grid-template-columns:minmax(0,1fr)}}
@@ -2683,16 +2693,16 @@ $('#ew-box').addEventListener('click',e=>{const b=e.target.closest('[data-who]')
 /* "Who is right?" for atoms: inherence, "atoms are alive", "cells are not made of atoms", atoms destroyed by fire (Talanquer 2006; AAAS 2011) */
 const WHO_ATOMS=[
 {ic:'gem',sit:["If you could see one single gold atom, would it be golden?","Если бы ты увидел один атом золота, был бы он золотым?","Tek bir altın atomunu görebilseydin, altın renginde mi olurdu?"],
- says:[["Yes, of course. Gold is golden.","Конечно. Золото же золотое.","Elbette. Altın, altın renklidir."],["No. One atom is not golden or shiny. Gold looks golden when very many atoms are together.","Нет. Один атом не золотой и не блестит. Золото выглядит золотым, когда вместе очень много атомов.","Hayır. Tek atom altın renkli ya da parlak değildir. Çok sayıda atom bir araya gelince altın, altın rengi görünür."],["It would be silver.","Он был бы серебряным.","Gümüş renginde olurdu."]],ans:1,
+ says:[["Yes, of course. Gold is golden all the way through, down to every single tiny atom.","Да. Золото золотое насквозь, до каждого самого крошечного атома.","Evet. Altın baştan sona altın renklidir, en minik atomuna kadar."],["No. One atom has no colour. Gold looks golden only when many atoms are together.","Нет. У одного атома нет цвета. Золото золотое, только когда вместе много атомов.","Hayır. Tek atomun rengi yoktur. Altın ancak çok atom bir aradayken altın rengidir."],["No, it would be shiny silver. The atoms of all metals look silver.","Нет, он был бы блестящим серебристым. Все атомы металлов на вид серебряные.","Hayır, parlak gümüş renginde olurdu, çünkü bütün metal atomları gümüş renklidir."]],ans:1,
  why:["Colour, shine and softness are not inside one atom. They come from very, very many atoms together. An atom is also far too small to see, even in a microscope.","Цвет, блеск и мягкость не прячутся внутри одного атома. Они появляются, когда вместе очень-очень много атомов. И атом слишком мал, его не увидеть даже в микроскоп.","Renk, parlaklık ve yumuşaklık tek bir atomun içinde değildir. Bunlar çok çok sayıda atom bir arada olunca ortaya çıkar. Ayrıca atom, mikroskopla bile görülemeyecek kadar küçüktür."]},
 {ic:'atom',sit:["Are atoms alive?","Атомы живые?","Atomlar canlı mı?"],
- says:[["Yes. I am alive, so my atoms are alive too.","Да. Я живой, значит, и мои атомы живые.","Evet. Ben canlıyım, o yüzden atomlarım da canlı."],["Only the atoms in animals and plants are alive.","Живые только атомы в животных и растениях.","Sadece hayvanlardaki ve bitkilerdeki atomlar canlıdır."],["No. Atoms are not alive. Living things are made of atoms that are not alive.","Нет. Атомы не живые. Живое состоит из неживых атомов.","Hayır. Atomlar canlı değildir. Canlılar, canlı olmayan atomlardan oluşur."]],ans:2,
+ says:[["Yes. I am alive and I am made of atoms, so my atoms are alive too.","Да. Я живой и состою из атомов, значит, мои атомы тоже живые.","Evet. Ben canlıyım ve atomlardan oluşuyorum, o yüzden atomlarım da canlı."],["Only the atoms inside animals and plants are alive. The atoms in rocks are not.","Живые только атомы в животных и растениях, а в камнях нет.","Sadece hayvanlardaki ve bitkilerdeki atomlar canlıdır, taşlardakiler değil."],["No. Atoms are not alive. Living things are made of atoms that are not alive.","Нет. Атомы не живые. Всё живое состоит из неживых атомов.","Hayır. Atomlar canlı değildir. Canlılar, canlı olmayan atomlardan oluşur."]],ans:2,
  why:["Atoms do not eat, grow or have babies. The same kinds of atoms are in you, in rocks and in the air. Life comes from how very many atoms work together in cells.","Атомы не едят, не растут и не размножаются. Такие же атомы есть в тебе, в камнях и в воздухе. Жизнь получается, когда очень много атомов работают вместе в клетках.","Atomlar yemek yemez, büyümez, yavru yapmaz. Aynı tür atomlar sende, taşlarda ve havada vardır. Yaşam, çok sayıda atomun hücrelerde birlikte çalışmasından doğar."]},
 {ic:'microscope',sit:["Are your cells made of atoms?","Твои клетки состоят из атомов?","Hücrelerin atomlardan mı oluşur?"],
- says:[["No. Cells are made of cell stuff, not atoms.","Нет. Клетки из клеточного вещества, а не из атомов.","Hayır. Hücreler atomdan değil, hücre maddesinden yapılır."],["Yes. Cells are made of molecules, and molecules are made of atoms.","Да. Клетки состоят из молекул, а молекулы из атомов.","Evet. Hücreler moleküllerden, moleküller de atomlardan oluşur."],["Only the nucleus is made of atoms.","Из атомов сделано только ядро клетки.","Sadece çekirdek atomlardan yapılır."]],ans:1,
+ says:[["No. Cells are made of living stuff. Atoms are only in rocks and metals.","Нет. Клетки из живого вещества, а атомы есть только в камнях.","Hayır. Hücreler canlı maddeden yapılır, atomlar sadece taşlarda olur."],["Yes. Cells are made of molecules, and molecules are made of atoms.","Да. Клетки состоят из молекул, а молекулы из атомов.","Evet. Hücreler moleküllerden, moleküller de atomlardan oluşur."],["Only the nucleus is made of atoms. The rest of the cell is jelly.","Из атомов только ядро. Всё остальное в клетке — желе.","Sadece çekirdek atomlardan yapılır. Hücrenin geri kalanı jöledir."]],ans:1,
  why:["Everything is made of atoms: you, your cells, water, air and rocks. One cell is built from a huge number of molecules, and every molecule is built from atoms.","Всё на свете состоит из атомов: ты, твои клетки, вода, воздух и камни. Одна клетка построена из огромного числа молекул, а каждая молекула из атомов.","Her şey atomlardan oluşur: sen, hücrelerin, su, hava ve taşlar. Bir hücre çok büyük sayıda molekülden, her molekül de atomlardan yapılır."]},
 {ic:'flame',sit:["When wood burns, what happens to its atoms?","Что происходит с атомами дерева, когда оно горит?","Odun yanınca atomlarına ne olur?"],
- says:[["They burn up and are gone.","Они сгорают и исчезают.","Yanıp yok olurlar."],["They turn into fire.","Они превращаются в огонь.","Ateşe dönüşürler."],["They join oxygen from the air and fly away as gases. A few stay in the ash.","Они соединяются с кислородом из воздуха и улетают газами. Немного остаётся в золе.","Havadaki oksijenle birleşip gaz olarak uçarlar. Birazı külde kalır."]],ans:2,
+ says:[["They burn up and are gone. That is why the ash is so much lighter.","Они сгорают и исчезают навсегда. Поэтому зола гораздо легче дерева.","Yanıp sonsuza dek yok olurlar. Kül bu yüzden odundan çok daha hafiftir."],["They turn into heat and light. The flames you see are the atoms burning away.","Атомы превращаются в тепло и свет. Пламя, которое ты видишь, — это и есть горящие атомы.","Atomlar ısıya ve ışığa dönüşür. Alevler işte o yanan atomlardır."],["They join oxygen from the air and fly away as gases. A few stay in the ash.","Они соединяются с кислородом из воздуха и улетают газами. Немного остаётся в золе.","Havadaki oksijenle birleşip gaz olarak uçarlar. Birazı külde kalır."]],ans:2,
  why:["A fire never destroys atoms. They get new partners and make carbon dioxide and water vapour, gases you cannot see. Try it in the Lab!","Огонь никогда не уничтожает атомы. Они находят новых партнёров и становятся углекислым газом и водяным паром, а их не видно. Попробуй в Лаборатории!","Ateş atomları asla yok etmez. Atomlar yeni eşler bulup karbondioksit ve su buharı olur. Bu gazları göremeyiz. Laboratuvarda dene!"]}];
 
 /* ---------- duel for two: one device split in halves, or two devices through the room ---------- */
@@ -2746,6 +2756,103 @@ lyso:['Little bubbles full of juice that breaks down old bits.','Маленьк�
 vacuole:['A big bag of water. In a plant cell it is huge!','Большой мешок с водой. В клетке растения он огромный!','Büyük bir su kesesi. Bitki hücresinde kocamandır!'],
 chloro:['Green parts that catch sunlight.','Зелёные частички, которые ловят солнечный свет.','Güneş ışığını yakalayan yeşil parçalar.'],
 centri:['Two little bundles of tubes. They help a cell split in two.','Два маленьких пучка трубочек. Они помогают клетке разделиться надвое.','İki küçük boru demeti. Hücrenin ikiye bölünmesine yardım ederler.']};
+/* the grown-up's side of the Duel: questions that need a reason, with near-miss options.
+   Body and Cells show the grown-up the same name-free clue and ask for the job, so nothing on their half names the kid's answer.
+   The jobs never contain a part's name, and each part's wrong options are the jobs of the parts most often mixed up with it */
+const DUJOB={
+body:{
+brain:['Thinks, remembers and sends orders to the whole body','Думает, помнит и отдаёт приказы всему телу','Düşünür, hatırlar ve bütün vücuda emir verir'],
+heart:['Squeezes hard to push blood out, about once a second','Сильно сжимается и выталкивает кровь, примерно раз в секунду','Güçlü sıkışır ve kanı dışarı iter, aşağı yukarı saniyede bir'],
+lungs:['Take oxygen from the air and get rid of carbon dioxide','Берут кислород из воздуха и избавляются от углекислого газа','Havadan oksijen alır ve karbondioksitten kurtulur'],
+stomach:['Churns food with strong acid until it is a thick soup','Перемешивает еду с сильной кислотой, пока не выйдет густой суп','Besini güçlü bir asitle çalkalar, koyu bir çorba olana dek'],
+intestines:['Pass the goodness from food into the blood','Передают полезное из еды в кровь','Besindeki yararlı maddeleri kana geçirir'],
+liver:['Cleans poisons out of the blood and stores sugar for later','Очищает кровь от ядов и запасает сахар на потом','Kandaki zehirleri temizler ve şekeri sonrası için depolar'],
+kidneys:['Filter waste out of the blood and turn it into urine','Отфильтровывают отходы из крови и делают из них мочу','Kandaki atıkları süzer ve onlardan idrar yapar'],
+bones:['Hold you up, guard soft parts and make new blood cells','Держат тебя, защищают мягкие части и делают новые клетки крови','Seni dik tutar, yumuşak parçaları korur ve yeni kan hücreleri yapar'],
+muscles:['Tighten and pull, so you can move, jump and smile','Сжимаются и тянут, чтобы ты мог двигаться, прыгать и улыбаться','Gerilir ve çeker, böylece hareket eder, zıplar ve gülümsersin'],
+skin:['Keeps germs out and sweats to cool you down','Не пускает микробов и потеет, чтобы тебя охладить','Mikropları dışarıda tutar ve seni serinletmek için terler'],
+eyes:['Catch light so you can see colours and shapes','Ловят свет, чтобы ты видел цвета и формы','Işığı yakalar, böylece renkleri ve şekilleri görürsün'],
+ears:['Catch sounds and help you keep your balance','Ловят звуки и помогают держать равновесие','Sesleri yakalar ve dengeni korumana yardım eder'],
+vessels:['Carry blood to every part of the body and back','Несут кровь в каждую часть тела и обратно','Kanı vücudun her yerine taşır ve geri getirir'],
+nerves:['Carry quick messages between your head and your body','Быстро передают сообщения между головой и телом','Başınla vücudun arasında hızlı mesajlar taşır'],
+foodpipe:['Squeezes swallowed food down into your tummy','Проталкивает проглоченную еду вниз, в живот','Yutulan besini sıkıştırarak karnına doğru iter'],
+windpipe:['Carries air from your nose and mouth down into your chest','Ведёт воздух от носа и рта вниз, в грудь','Havayı burnundan ve ağzından göğsüne indirir'],
+bladder:['Holds urine until you go to the toilet','Хранит мочу, пока ты не сходишь в туалет','Sen tuvalete gidene kadar idrarı tutar']},
+cell:{
+membrane:['Chooses what may come in and what goes out','Решает, что можно впустить, а что выпустить','Neyin girip neyin çıkacağına karar verir'],
+wall:['Keeps a plant cell stiff, so the plant can stand tall','Делает клетку растения жёсткой, чтобы растение стояло прямо','Bitki hücresini sert tutar, böylece bitki dik durur'],
+cytoplasm:['Fills the cell, and the other parts float and work in it','Заполняет клетку, в ней плавают и работают другие части','Hücreyi doldurur, diğer parçalar onun içinde yüzer ve çalışır'],
+nucleus:['Holds the instructions that tell the cell what to build','Хранит инструкции, которые говорят клетке, что строить','Hücreye ne yapacağını söyleyen talimatları saklar'],
+mito:['Burn sugar with oxygen to give the cell energy','Сжигают сахар с кислородом и дают клетке энергию','Şekeri oksijenle yakar ve hücreye enerji verir'],
+ribo:['Join small building blocks into proteins','Собирают белки из маленьких кирпичиков','Küçük yapı taşlarını birleştirip protein yapar'],
+er:['Folded tubes that make proteins and fats and move them on','Трубочки, которые делают белки и жиры и передают их дальше','Protein ve yağ yapan, onları ileri taşıyan katlı borular'],
+golgi:['Packs proteins into little bubbles and sends them off','Упаковывает белки в пузырьки и отправляет по адресу','Proteinleri küçük keselere paketler ve yerine gönderir'],
+lyso:['Break down worn-out parts and germs','Разбирают старые части и микробов','Yıpranmış parçaları ve mikropları parçalar'],
+vacuole:['Stores water and keeps a plant cell firm','Хранит воду и делает клетку растения упругой','Su depolar ve bitki hücresini dolgun tutar'],
+chloro:['Use sunlight to make sugar from water and carbon dioxide','С помощью солнца делают сахар из воды и углекислого газа','Güneş ışığıyla sudan ve karbondioksitten şeker yapar'],
+centri:['Pull the copied DNA apart when a cell splits in two','Растаскивают копии ДНК, когда клетка делится надвое','Hücre ikiye bölünürken DNA kopyalarını ayırır']}};
+const DUNEAR={
+body:{brain:['nerves','eyes','heart'],heart:['vessels','lungs','kidneys'],lungs:['windpipe','heart','vessels'],stomach:['intestines','foodpipe','liver'],
+  intestines:['stomach','liver','kidneys'],liver:['kidneys','intestines','stomach'],kidneys:['liver','bladder','intestines'],bones:['muscles','skin','brain'],
+  muscles:['bones','nerves','heart'],skin:['bones','kidneys','nerves'],eyes:['ears','brain','nerves'],ears:['eyes','brain','nerves']},
+cell:{membrane:['wall','golgi','cytoplasm'],wall:['membrane','vacuole','cytoplasm'],cytoplasm:['vacuole','membrane','er'],nucleus:['ribo','centri','er'],
+  mito:['chloro','ribo','lyso'],ribo:['er','nucleus','golgi'],er:['golgi','ribo','nucleus'],golgi:['er','lyso','ribo'],lyso:['vacuole','golgi','mito'],
+  vacuole:['wall','lyso','cytoplasm'],chloro:['mito','vacuole','ribo'],centri:['nucleus','er','mito']}};
+const DUX={
+en:{heavy:'Which atom is the heaviest?',light:'Which atom is the lightest?',outer:'Which one has as many outer electrons as:',gas:'Which one is a gas at room temperature?',liq:'Which one is a liquid at room temperature?',metal:'Which one is a metal?',job:'Which job does this part do?',
+  fHeavy:'{x} is the heaviest here: about {m} times as heavy as a hydrogen atom. {y}: {n}.',fLight:'{x} is the lightest here: about {m} times as heavy as a hydrogen atom.',fH:'Hydrogen is the lightest atom there is.',
+  fOuter:'{x} and {y} are in the same column: both have {n} outer electrons.',fOuter1:'{x} and {y} are in the same column: both have 1 outer electron.',fGas:'{x} is a gas at room temperature.',fLiq:'{x} is a liquid at room temperature.',fMetal:'{x} is a metal: it is shiny and carries electricity.',
+  was:'Answer: {x}',tap:'Tap to go on'},
+ru:{heavy:'Какой атом самый тяжёлый?',light:'Какой атом самый лёгкий?',outer:'У кого столько же внешних электронов, сколько у этого:',gas:'Что из этого — газ при комнатной температуре?',liq:'Что из этого — жидкость при комнатной температуре?',metal:'Что из этого — металл?',job:'Какую работу делает эта часть?',
+  fHeavy:'{x} тут самый тяжёлый: примерно в {m} раз тяжелее атома водорода. {y}: {n}.',fLight:'{x} тут самый лёгкий: примерно в {m} раз тяжелее атома водорода.',fH:'Водород — самый лёгкий атом на свете.',
+  fOuter:'{x} и {y} стоят в одном столбце: внешних электронов у них поровну, {n}.',fOuter1:'{x} и {y} стоят в одном столбце: у каждого по одному внешнему электрону.',fGas:'{x} при комнатной температуре — газ.',fLiq:'{x} при комнатной температуре — жидкость.',fMetal:'{x} — металл: он блестит и проводит электричество.',
+  was:'Ответ: {x}',tap:'Нажми, чтобы продолжить'},
+tr:{heavy:'Hangi atom en ağır?',light:'Hangi atom en hafif?',outer:'Hangisinin dış elektron sayısı bununla aynı:',gas:'Hangisi oda sıcaklığında gazdır?',liq:'Hangisi oda sıcaklığında sıvıdır?',metal:'Hangisi metaldir?',job:'Bu parça hangi işi yapar?',
+  fHeavy:'Burada en ağır olan {x}: bir hidrojen atomundan yaklaşık {m} kat ağır. {y}: {n}.',fLight:'Burada en hafif olan {x}: bir hidrojen atomundan yaklaşık {m} kat ağır.',fH:'Hidrojen var olan en hafif atomdur.',
+  fOuter:'{x} ve {y} aynı sütunda: ikisinin de {n} dış elektronu var.',fOuter1:'{x} ve {y} aynı sütunda: ikisinin de 1 dış elektronu var.',fGas:'{x} oda sıcaklığında gazdır.',fLiq:'{x} oda sıcaklığında sıvıdır.',fMetal:'{x} bir metaldir: parlar ve elektriği iletir.',
+  was:'Cevap: {x}',tap:'Devam etmek için dokun'}};
+const dux=()=>DUX[S.lang]||DUX.en;
+/* Elements: one of the questions this atom allows, always about the kid's element, with options picked from its neighbours on the table
+   (the heaviest of a close group catches Ar and K, Co and Ni; the outer-electron and state questions need the table's shape) */
+function duElQ(k,r){
+  const mass=z=>+MASS[z-1],outer=z=>shellsOf(z).slice(-1)[0],col=z=>pos(z)[1],main=z=>z>2&&(col(z)<=2||col(z)>=13),metal=z=>['alk','ae','tm','ptm'].includes(catOf(z));
+  const near=(ok,d)=>{const c=[];for(let z=1;z<=54;z++)if(z!==k&&Math.abs(z-k)<=d&&ok(z))c.push([z,Math.abs(z-k)+r()*.5]);return c.sort((a,b)=>a[1]-b[1]).map(a=>a[0])};
+  const kinds=[],lighter=near(z=>mass(z)<mass(k),6);
+  if(lighter.length>=3)kinds.push({kind:'heavy',o:lighter});else if(k>1)kinds.push({kind:'light',o:near(z=>mass(z)>mass(k),6)});
+  const st=stateOf(k);if(st==='g'||st==='l')kinds.push({kind:st==='g'?'gas':'liq',o:near(z=>stateOf(z)!==st,8)});
+  if(metal(k)){const o=near(z=>!metal(z),4);if(o.length>=3)kinds.push({kind:'metal',o})}
+  if(main(k)){const refs=[];for(let z=3;z<=54;z++)if(z!==k&&col(z)===col(k))refs.push(z);const o=near(z=>main(z)&&outer(z)!==outer(k),3);
+    if(refs.length&&o.length>=3)kinds.push({kind:'outer',o,ref:refs[Math.floor(r()*refs.length)]})}
+  const q=kinds[Math.floor(r()*kinds.length)];return{kind:q.kind,ref:q.ref,opts:[k,...q.o.slice(0,3)]}}
+/* Molecules: the wrong formulas share the most atoms with the right one (CO₂ against CO and CH₃COOH), so the grown-up has to know what it is made of */
+const duAtoms=f=>new Set(f.match(/[A-Z][a-z]?/g));
+function duMolOpts(a,pool,r){const A=duAtoms(a);
+  return pool.filter(f=>f!==a).map(f=>{const B=duAtoms(f);let sh=0;B.forEach(x=>{if(A.has(x))sh++});return[f,sh*3-(A.size+B.size-2*sh)+r()*.9]}).sort((x,y)=>y[1]-x[1]).slice(0,5).map(x=>x[0])}
+const duSub=f=>f.replace(/(\d+)/g,'<sub>$1</sub>');
+/* the atoms in a formula, for the why card: CO₂ = C + O + O (counts when there are many) */
+function duAtomSum(f){const n={};(f.match(/[A-Z][a-z]?\d*/g)||[]).forEach(t=>{const e=t.match(/[A-Z][a-z]?/)[0];n[e]=(n[e]||0)+(+t.slice(e.length)||1)});
+  const tot=Object.values(n).reduce((a,b)=>a+b,0);return Object.entries(n).map(([e,c])=>tot<=6?Array(c).fill(e).join(' + '):c+'×'+e).join(tot<=6?' + ':' · ')}
+/* the "why" card after each round: the answer, the clue and the job, formula or element fact; it is read aloud */
+function duElFact(q){const d=dux(),k=q.ans,x=nm(k),m=z=>(+MASS[z-1]).toFixed(1);
+  if(q.kind==='heavy'){const y=q.opts.filter(z=>z!==k).sort((a,b)=>Math.abs(a-k)-Math.abs(b-k))[0];return fill(d.fHeavy,{x,m:m(k),y:nm(y),n:m(y)})+(y>k?' '+L().surprise:'')}
+  if(q.kind==='light')return k===1?d.fH:fill(d.fLight,{x,m:m(k)});
+  if(q.kind==='outer'){const n=shellsOf(k).slice(-1)[0];return fill(n===1?d.fOuter1:d.fOuter,{x,y:nm(q.ref),n})}
+  return fill(d[{gas:'fGas',liq:'fLiq',metal:'fMetal'}[q.kind]],{x})}
+function duWhyParts(){const Q=DU.qs[DU.qi],g=DU.game,id=Q.kid.ans,li=duLX();
+  if(g==='el')return{head:`<b>${SYM[id-1]}</b> ${esc(nm(id))} <small>${id}</small>`,lines:[duElFact(Q.adult)],say:nm(id)+'. '+duElFact(Q.adult)};
+  const name=duWord(g,id),clue=duDesc(g,id);
+  if(g==='mol')return{head:`<b>${duSub(id)}</b> ${esc(name)}`,lines:[clue,duAtomSum(id)],say:name+'. '+clue};
+  const job=DUJOB[g][id][li];return{head:esc(name),lines:[clue,job],say:name+'. '+clue+' '+job+'.'}}
+function duWhyCard(){const w=duWhyParts(),tap=!DU.net||DU.host;
+  return `<button class="duwhy"${tap?'':' disabled'}><span class="duwh">${w.head}</span>${w.lines.map(x=>`<span>${esc(x)}</span>`).join('')}${tap?`<i>${esc(dux().tap)}</i>`:''}</button>`}
+/* the card shows a second after the round ends, stays at least 3.4 s and until it has been read, then the next round starts (tap to go on sooner) */
+function duShowWhy(){if(DU.st!=='play')return;DU.why=true;DU.whyAt=Date.now();DU.spoke=false;const qi=DU.qi;if(panel==='duel')renderDuel();
+  const ok=()=>{if(DU.qi===qi){DU.spoke=true;duWhyDone(false)}};
+  say('',duWhyParts().say,{end:ok});clearTimeout(DU.wt2);DU.wt2=setTimeout(()=>duWhyDone(false),3400);clearTimeout(DU.wt3);DU.wt3=setTimeout(ok,9000)}
+function duWhyDone(now){if(DU.st!=='play'||!DU.why||DU.net&&!DU.host)return;if(!now&&(!DU.spoke||Date.now()-DU.whyAt<3350))return;
+  DU.why=false;clearTimeout(DU.wt2);clearTimeout(DU.wt3);const end=DU.qi>=DU.qs.length-1;
+  if(DU.net)DU.net.emit('duel.n',{qi:DU.qi+1,end}).catch(()=>{});else duNext(DU.qi+1,end)}
+const duWhyStop=()=>{DU.why=false;clearTimeout(DU.wt);clearTimeout(DU.wt2);clearTimeout(DU.wt3)};
 const DUG=['el','mol','body','cell'];
 const duItems={
   el:()=>({kid:[...Array(36)].map((_,i)=>i+1),adult:[...Array(92)].map((_,i)=>i+1)}),
@@ -2757,16 +2864,19 @@ function makeQs(seed,game){const r=rng(seed),qs=[],sh=a=>{for(let k=a.length-1;k
   for(let i=0;i<10;i++){
     const k=pickFrom(it.kid,uk),kd=sh(it.kid.filter(x=>x!==k)).slice(0,3);
     const a=k;let ao;
-    if(game==='el'){const lo=Math.max(1,Math.min(92-5,a-Math.floor(r()*6)));ao=[0,1,2,3,4,5].map(d=>lo+d)}
-    else ao=[a,...sh(it.adult.filter(x=>x!==a)).slice(0,game==='mol'?5:3)];
-    qs.push({kid:{ans:k,opts:sh([k,...kd])},adult:{ans:a,opts:sh(ao)}})}
+    let ex={};
+    if(game==='el'){const e=duElQ(a,r);ao=e.opts;ex={kind:e.kind,ref:e.ref}}
+    else if(game==='mol')ao=[a,...duMolOpts(a,it.adult,r)];
+    else ao=[a,...DUNEAR[game][a]];
+    qs.push({kid:{ans:k,opts:sh([k,...kd])},adult:{ans:a,opts:sh(ao),...ex}})}
   return qs}
 const duLX=()=>LX();
 function duWord(game,id){const li=duLX();return game==='el'?nm(id):game==='mol'?MOLS.concat(METALS).find(m=>m.f===id).n[S.lang]:game==='body'?BODY[id].name[li]:ORGT[id].name[li]}
 const duDesc=(g,id)=>({mol:DUCLUE,body:DUBODY,cell:DUCELL})[g][id][duLX()];
-function duAdultPrompt(game,id){const t=L();
-  return game==='el'?[t.duNumOf,nm(id)]:game==='mol'?[t.duFormOf,duDesc('mol',id)]:[t.duJobQ,duWord(game,id)]}
-function duAdultTile(game,id){const li=duLX();return game==='el'?String(id):game==='mol'?id.replace(/(\d+)/g,'<sub>$1</sub>'):esc(game==='body'?BODY[id].job[li]:ORGT[id].job[li])}
+/* [question, the big line under it]: Body and Cells give the grown-up the kid's clue, never the part's name */
+function duAdultPrompt(game,q){const t=L(),d=dux();
+  return game==='el'?(q.kind==='outer'?[d.outer,nm(q.ref)]:['',d[q.kind]]):game==='mol'?[t.duFormOf,duDesc('mol',q.ans)]:[d.job,duDesc(game,q.ans)]}
+function duAdultTile(game,id){return game==='el'?`<b>${SYM[id-1]}</b><i>${esc(nm(id))}</i>`:game==='mol'?duSub(id):esc(DUJOB[game][id][duLX()])}
 function openDuel(){showPanel('duel',false);if(DU.st!=='play')renderDuel();else renderDuel()}
 function duName(p){const t=L();return DU.net?(p===DU.me?t.duYou:t.duThem):t['du_'+DU.roles[p]]}
 /* setup asks one thing per screen: where you play, what you play, then who sits where (or the code) */
@@ -2818,16 +2928,18 @@ function duHalf(p){
   let prompt;
   if(role==='kid'&&g!=='el')prompt=`<span class="qp">${esc(g==='mol'?t.duWhatMol:t.duWhatPart)}</span><div class="qword dudesc">${esc(duDesc(g,q.ans))}</div>`;
   else if(role==='kid'){const w=duWord(g,q.ans);prompt=`<span class="qp">${esc(t.duFind)}</span><div class="qword${useSyl()?' sy':''}">${useSyl()?sylText(w):esc(w)}</div>`}
-  else{const[qp,w]=duAdultPrompt(g,q.ans);prompt=`<span class="qp">${esc(qp)}</span><div class="qword${g==='mol'?' dudesc':''}">${esc(w)}</div>`}
+  else{const[qp,w]=duAdultPrompt(g,q);prompt=`${qp?`<span class="qp">${esc(qp)}</span>`:''}<div class="qword${g==='el'&&q.kind==='outer'?'':' dudesc'}">${esc(w)}</div>`}
   const cls=x=>(done&&x===q.ans?' right':'')+(DU.pick[p]===x&&x!==q.ans?' no':'');
   const dis=lk||done||wait?'disabled':'';
   const ch=role==='kid'?q.opts.map(x=>g==='el'?`<button class="duc el c-${catOf(x)}${cls(x)}" data-p="${p}" data-v="${esc(String(x))}" ${dis}><b>${SYM[x-1]}</b><i>${esc(nm(x))}</i></button>`
       :`<button class="duc duw${cls(x)}" data-p="${p}" data-v="${esc(String(x))}" ${dis}>${useSyl()?sylText(duWord(g,x)):esc(duWord(g,x))}</button>`)
-    :q.opts.map(x=>`<button class="duc dua${g==='el'||g==='mol'?' dun':' dujb'}${cls(x)}" data-p="${p}" data-v="${esc(String(x))}" ${dis}>${duAdultTile(g,x)}</button>`);
-  const msg=done?(DU.won===p?t.duWin:DU.won===-1?t.duNone:t.duLose):lk?t.duWrong:'';
-  return `<div class="duhalf ${role}${DU.won===p?' won':''}"><div class="dutop"><span class="dutok sm">${DUTOK[role]}</span><b>${esc(duName(p))}</b></div>${prompt}<div class="duch ${role}${wait?' waiting':''}">${ch.join('')}${wait?`<div class="ducount">${Math.ceil(left/1000)}</div>`:''}</div><div class="dumsg">${esc(msg)}</div>${wait?`<div class="duwbar"><i style="animation-duration:${left/1000}s"></i></div>`:''}</div>`}
+    :q.opts.map(x=>`<button class="duc dua${g==='el'?' del':g==='mol'?' dun':' dujb'}${cls(x)}" data-p="${p}" data-v="${esc(String(x))}" ${dis}>${duAdultTile(g,x)}</button>`);
+  const msg=done?(DU.won===p?t.duWin:DU.won===-1?t.duNone:fill(dux().was,{x:duWord(g,q.ans)})):lk?t.duWrong:'';
+  const top=`<div class="dutop"><span class="dutok sm">${DUTOK[role]}</span><b>${esc(duName(p))}</b></div>`;
+  if(DU.why)return `<div class="duhalf ${role}${DU.won===p?' won':''}">${top}${duWhyCard()}<div class="dumsg">${esc(DU.won===p?t.duWin:'')}</div></div>`;
+  return `<div class="duhalf ${role}${DU.won===p?' won':''}">${top}${prompt}<div class="duch ${role}${wait?' waiting':''}">${ch.join('')}${wait?`<div class="ducount">${Math.ceil(left/1000)}</div>`:''}</div><div class="dumsg">${esc(msg)}</div>${wait?`<div class="duwbar"><i style="animation-duration:${left/1000}s"></i></div>`:''}</div>`}
 function duStart(seed){clearTimeout(DU.nt);DU.qs=makeQs(seed,DU.game);DU.qi=0;DU.sc=[0,0];DU.err='';duRound()}
-function duRound(){DU.lock=[false,false];DU.won=-1;DU.pick=[null,null];DU.t0=Date.now();DU.st='play';if(panel==='duel')renderDuel()}
+function duRound(){duWhyStop();DU.lock=[false,false];DU.won=-1;DU.pick=[null,null];DU.t0=Date.now();DU.st='play';if(panel==='duel')renderDuel()}
 function duApplyAnswer(p,z){const q=DU.qs[DU.qi][DU.roles[p]];if(DU.won!==-1||DU.lock[p])return false;DU.pick[p]=z;if(z===q.ans){DU.won=p;DU.sc[p]++}else DU.lock[p]=true;return true}
 /* answers travel as strings; turn one back into the option it names, or null */
 function duOpt(p,v){const o=DU.qs[DU.qi][DU.roles[p]].opts.find(x=>String(x)===String(v));return o===undefined?null:o}
@@ -2835,9 +2947,7 @@ function duOver(){return DU.won!==-1||DU.lock.every(Boolean)}
 function duAfter(){
   if(!duOver())return;
   if(DU.won!==-1&&!DU.net&&DU.roles[DU.won]==='kid'||DU.net&&DU.won===DU.me){S.stars+=1;save();progress()}
-  if(DU.net&&!DU.host)return;
-  clearTimeout(DU.nt);DU.nt=setTimeout(()=>{const end=DU.qi>=DU.qs.length-1;
-    if(DU.net)DU.net.emit('duel.n',{qi:DU.qi+1,end}).catch(()=>{});else duNext(DU.qi+1,end)},1800)}
+  clearTimeout(DU.wt);DU.wt=setTimeout(duShowWhy,1000)}
 function duNext(qi,end){if(end){DU.st='end';renderDuel();return}DU.qi=qi;duRound()}
 $('#du-box').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -2858,11 +2968,12 @@ $('#du-box').addEventListener('click',async e=>{
   if(b.id==='du-cancel'){duLeave();DU.st='setup';renderDuel();return}
   if(b.id==='du-again'){if(DU.net)DU.net.emit('duel.start',{seed:1+Math.floor(Math.random()*1e9),roles:DU.roles,head:DU.head,game:DU.game}).catch(()=>{});else duStart(Date.now());return}
   if(b.id==='du-create'){DU.code=String(1000+Math.floor(Math.random()*9000));await duJoin(true);return}
+  if(b.classList.contains('duwhy')){duWhyDone(true);return}
   if(b.classList.contains('duc')){const p=+b.dataset.p,z=duOpt(p,b.dataset.v);if(z===null)return;if(DU.roles[p]==='adult'&&Date.now()-DU.t0<DU.head*1000)return;
     if(DU.net){if(p!==DU.me||DU.won!==-1||DU.lock[p])return;DU.net.emit('duel.a',{i:DU.qi,z}).catch(()=>{});return}
     if(duApplyAnswer(p,z)){renderDuel();duAfter()}}
 });
-function duLeave(){clearTimeout(DU.nt);if(DU.net){try{DU.net.leave()}catch(_){}}DU.net=null;DU.host=false}
+function duLeave(){clearTimeout(DU.nt);duWhyStop();if(DU.net){try{DU.net.leave()}catch(_){}}DU.net=null;DU.host=false}
 async function duJoin(host){
   const t=L();DU.err='';let r;
   try{if(ROOM)r=await ROOM.join('duel-'+DU.code);else{for(let k=0;;k++){try{r=await peerTransport(DU.code,host);break}catch(e){if(host&&k<3&&e&&e.type==='unavailable-id'){DU.code=String(1000+Math.floor(Math.random()*9000));continue}throw e}}}}
@@ -3126,10 +3237,10 @@ $('#c-card').addEventListener('click',e=>{const b=e.target.closest('button');if(
 /* "Who is right?" for cells: one cell can be a whole living thing, and big animals have more cells, not bigger ones */
 const WHO_CELLS=[
 {ic:'bug',sit:["A bacterium is just one tiny cell. Is it alive?","Бактерия — это всего одна крошечная клетка. Она живая?","Bir bakteri sadece tek bir minicik hücredir. Canlı mıdır?"],
- says:[["No. It is only a little piece of something.","Нет. Это просто кусочек чего-то.","Hayır. Sadece bir şeyin küçük bir parçasıdır."],["Yes. One cell can be a whole living thing. It eats, grows and makes new bacteria.","Да. Одна клетка может быть целым живым существом. Она питается, растёт и делает новые бактерии.","Evet. Tek bir hücre bütün bir canlı olabilir. Beslenir, büyür ve yeni bakteriler yapar."],["Only when it is inside a person.","Только когда она внутри человека.","Sadece bir insanın içindeyken."]],ans:1,
+ says:[["No. One cell is only a tiny piece of something bigger, like a brick.","Нет. Одна клетка — это только кусочек чего-то большего, как кирпичик в доме.","Hayır. Tek hücre, daha büyük bir şeyin minik bir parçasıdır, tuğla gibi."],["Yes. One cell can be a whole living thing: it eats, grows and splits.","Да. Одна клетка может быть целым живым существом: она ест, растёт и делится.","Evet. Tek bir hücre bütün bir canlı olabilir: beslenir, büyür ve bölünür."],["Only when it is inside a person. Outside a body it is just a dead speck.","Только когда она внутри человека. Снаружи это просто мёртвая пылинка.","Sadece bir insanın içindeyken. Dışarıda cansız bir toz zerresidir."]],ans:1,
  why:["Many living things are just one cell: bacteria and lots of tiny creatures in pond water. That one cell does everything it needs to live.","Многие живые существа — это всего одна клетка: бактерии и много крошечных жителей прудов. Эта одна клетка делает всё, что нужно для жизни.","Birçok canlı sadece tek bir hücredir: bakteriler ve gölet suyundaki pek çok minik canlı. O tek hücre, yaşamak için gereken her şeyi yapar."]},
 {ic:'paw-print',sit:["An elephant is much bigger than a mouse. What about its cells?","Слон гораздо больше мыши. А его клетки?","Fil, fareden çok daha büyüktür. Peki hücreleri?"],
- says:[["An elephant's cells are giant.","У слона клетки огромные.","Filin hücreleri dev gibidir."],["An elephant is one huge cell.","Слон — это одна огромная клетка.","Fil, kocaman tek bir hücredir."],["Its cells are about the same size. It just has many, many more of them.","Клетки примерно такого же размера. Просто у слона их намного-намного больше.","Hücreleri aşağı yukarı aynı boydadır. Sadece filde çok çok daha fazla hücre vardır."]],ans:2,
+ says:[["Its cells are giant. A big animal needs big cells to be so big.","Клетки у слона огромные. Большому животному нужны большие клетки, иначе никак.","Hücreleri dev gibidir. Büyük bir hayvanın büyük hücrelere ihtiyacı vardır, başka yolu yok."],["An elephant is one huge cell. That is why it is so much bigger than a mouse.","Слон — это одна огромная клетка. Поэтому он намного больше мыши.","Fil kocaman tek bir hücredir. Bu yüzden fareden çok daha büyüktür."],["Its cells are about the same size. It just has many, many more of them.","Клетки примерно такого же размера. Просто у слона их намного-намного больше.","Hücreleri aşağı yukarı aynı boydadır. Sadece filde çok çok daha fazla hücre vardır."]],ans:2,
  why:["Most animal cells are about the same tiny size. A big animal is big because it has far more cells, not bigger ones.","Большинство клеток у животных примерно одного крошечного размера. Большое животное большое, потому что у него гораздо больше клеток, а не потому, что они крупнее.","Hayvan hücrelerinin çoğu aşağı yukarı aynı minicik boydadır. Büyük bir hayvan, hücreleri daha büyük olduğu için değil, çok daha fazla hücresi olduğu için büyüktür."]}];
 $('#c-fig').addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(b)whoTap(WHO_CELLS,'cells',+b.dataset.who,renderCells,'#c-card')});
 $('#c-card').addEventListener('click',e=>{if(e.target.closest('#c-whon'))whoNext(WHO_CELLS,'cells',renderCells)});
@@ -3578,19 +3689,19 @@ function spaceCard(){
 /* "Who is right?" for space: the rival ideas children hold most often (Baxter 1989; Sharp 1996; Trumper 2001) */
 const WHO_SPACE=[
 {ic:'sun',sit:["Why does it get dark at night?","Почему ночью темно?","Gece neden karanlık olur?"],
- says:[["The Sun goes down behind the hills.","Солнце прячется за холмы.","Güneş tepelerin arkasına saklanır."],["The Earth goes round the Sun once every day.","Земля каждый день облетает вокруг Солнца.","Dünya her gün Güneş'in etrafında bir tur atar."],["The Earth spins. Our side turns away from the Sun.","Земля вертится. Наша сторона поворачивается от Солнца.","Dünya kendi etrafında döner. Bizim taraf Güneş'ten uzağa döner."]],ans:2,
+ says:[["The Sun moves down behind the hills, far away from us.","Солнце опускается за холмы и уходит далеко от нас.","Güneş akşam tepelerin arkasına iner ve bizden çok uzaklaşır."],["The Earth goes once round the Sun every day and night.","Земля каждые сутки облетает один круг вокруг Солнца.","Dünya her gün ve gece Güneş'in etrafında bir tur atar."],["The Earth spins. Our side turns away from the Sun.","Земля вертится. Наша сторона поворачивается от Солнца.","Dünya kendi etrafında döner. Bizim taraf Güneş'ten uzağa döner."]],ans:2,
  why:["The Earth spins once every day. When your side faces the Sun, it is day. When it turns away, it is night. Going once round the Sun takes a whole year.","Земля делает один оборот вокруг себя за сутки. Когда твоя сторона смотрит на Солнце, у тебя день. Когда она отворачивается, наступает ночь. А один круг вокруг Солнца занимает целый год.","Dünya her gün kendi etrafında bir kez döner. Senin tarafın Güneş'e bakınca gündüz olur. Güneş'ten uzağa dönünce gece olur. Güneş'in etrafında bir tur ise tam bir yıl sürer."]},
 {ic:'moon',sit:["Why does the Moon change its shape?","Почему Луна меняет форму?","Ay neden şekil değiştirir?"],
- says:[["The Earth's shadow covers part of it.","Тень Земли закрывает её часть.","Dünya'nın gölgesi bir kısmını örter."],["Clouds hide part of it.","Облака закрывают её часть.","Bulutlar bir kısmını saklar."],["The Sun always lights half of the Moon. We see more or less of that bright half.","Солнце всегда освещает половину Луны. Мы видим то больше, то меньше этой светлой половины.","Güneş her zaman Ay'ın yarısını aydınlatır. Biz o aydınlık yarının bazen çoğunu, bazen azını görürüz."]],ans:2,
+ says:[["The Earth's shadow falls on the Moon and covers a little more of it each night.","Тень Земли падает на Луну и с каждой ночью закрывает её всё больше и больше.","Dünya'nın gölgesi Ay'ın üstüne düşer ve her gece onun biraz daha fazlasını örter."],["Clouds in space drift in front of the Moon and hide different parts of it.","Облака в космосе проплывают перед Луной и по очереди закрывают разные её части.","Uzaydaki bulutlar Ay'ın önünden yavaşça geçer ve her gece onun farklı yerlerini saklar."],["The Sun always lights half of the Moon. We see more or less of that bright half.","Солнце всегда освещает половину Луны. Мы видим то больше, то меньше светлой половины.","Güneş her zaman Ay'ın yarısını aydınlatır. O aydınlık yarının bazen çoğunu, bazen azını görürüz."]],ans:2,
  why:["As the Moon goes round the Earth, we look at its lit half from different sides. The Earth's shadow falls on the Moon only in an eclipse, and that is rare.","Луна летает вокруг Земли, и мы смотрим на её светлую половину с разных сторон. Тень Земли падает на Луну только во время затмения, а это бывает редко.","Ay Dünya'nın etrafında dolanırken aydınlık yarısına farklı yönlerden bakarız. Dünya'nın gölgesi Ay'a sadece tutulmada düşer ve bu nadiren olur."]},
 {ic:'leaf',sit:["Why is summer warmer than winter?","Почему летом теплее, чем зимой?","Yaz neden kıştan daha sıcaktır?"],
- says:[["In summer the Earth is closer to the Sun.","Летом Земля ближе к Солнцу.","Yazın Dünya Güneş'e daha yakındır."],["The Earth is tilted. In summer our half leans toward the Sun.","Земля наклонена. Летом наша половина наклонена к Солнцу.","Dünya eğiktir. Yazın bizim yarımız Güneş'e doğru eğilir."],["In summer the Sun burns hotter.","Летом Солнце горит сильнее.","Yazın Güneş daha çok yanar."]],ans:1,
+ says:[["In summer the Earth comes closer to the Sun, so we get more heat.","Летом Земля подлетает ближе к Солнцу, и тепла больше.","Yazın Dünya Güneş'e daha çok yaklaşır, o yüzden daha sıcak olur."],["The Earth is tilted. In summer our half leans toward the Sun.","Земля наклонена. Летом наша половина наклонена к Солнцу.","Dünya eğiktir. Yazın bizim yarımız Güneş'e doğru eğilir."],["In summer the Sun burns brighter and sends out more heat.","Летом Солнце разгорается ярче и посылает к нам больше тепла.","Yazın Güneş daha parlak yanar ve bize daha çok ısı gönderir."]],ans:1,
  why:["The Earth's distance from the Sun hardly changes. When our half leans toward the Sun, sunlight hits it more straight on and the days are longer. When it is summer in Turkey or Russia, it is winter in Australia!","Расстояние от Земли до Солнца почти не меняется. Когда наша половина наклонена к Солнцу, лучи падают прямее, а дни длиннее. Когда в России или Турции лето, в Австралии зима!","Dünya ile Güneş arasındaki uzaklık neredeyse hiç değişmez. Bizim yarımız Güneş'e eğilince ışınlar daha dik gelir ve günler uzar. Türkiye'de ya da Rusya'da yaz olunca Avustralya'da kış olur!"]},
 {ic:'globe',sit:["The Earth is a ball. What about people on the other side, at the bottom?","Земля — это шар. А как же люди на другой стороне, внизу?","Dünya bir top gibi yuvarlaktır. Peki öbür taraftaki, alttaki insanlar ne olacak?"],
- says:[["They would fall off into space.","Они бы упали в космос.","Uzaya düşerler."],["They live inside the ball.","Они живут внутри шара.","Topun içinde yaşarlar."],["Everyone's feet point to the middle of the Earth. There is no bottom.","У всех ноги смотрят к середине Земли. Никакого низа нет.","Herkesin ayakları Dünya'nın ortasına bakar. Alt taraf diye bir yer yok."]],ans:2,
+ says:[["They must hold on tight to the ground, or they would fall off into space.","Им приходится крепко держаться, иначе они упадут в космос.","Oradakiler yere sıkıca tutunmak zorunda, yoksa uzaya düşüp giderler."],["They live inside the ball, where the ground is flat and safe.","Они живут внутри шара, где земля плоская и безопасная.","Onlar topun içinde yaşar, orada yer dümdüz ve güvenlidir."],["Everyone's feet point to the middle of the Earth. There is no bottom.","У всех ноги смотрят к середине Земли. Никакого низа нет.","Herkesin ayakları Dünya'nın ortasına bakar. Alt taraf diye bir yer yok."]],ans:2,
  why:["Gravity pulls everything toward the middle of the Earth. So for everyone, everywhere, \"down\" means toward the middle. People in Australia stand on the ground just like you.","Притяжение тянет всё к середине Земли. Поэтому для всех и везде «вниз» значит «к середине». Люди в Австралии стоят на земле так же, как ты.","Yer çekimi her şeyi Dünya'nın ortasına doğru çeker. Bu yüzden herkes için, her yerde \"aşağı\" ortaya doğru demektir. Avustralya'daki insanlar da tıpkı senin gibi yerde durur."]},
 {ic:'rocket',sit:["Astronauts float inside the space station. Why?","Космонавты парят внутри космической станции. Почему?","Astronotlar uzay istasyonunun içinde süzülür. Neden?"],
- says:[["There is no gravity in space.","В космосе нет притяжения.","Uzayda yer çekimi yoktur."],["They and the station are falling around the Earth all the time.","Они вместе со станцией всё время падают вокруг Земли.","Onlar ve istasyon, Dünya'nın etrafında sürekli düşüyor."],["The air in the station holds them up.","Их держит воздух на станции.","İstasyondaki hava onları tutar."]],ans:1,
+ says:[["There is no gravity up in space, so nothing pulls them down.","В космосе нет притяжения, и их ничего не тянет вниз.","Uzayda yer çekimi yoktur, onları aşağı çeken bir şey yok."],["They and the station are falling around the Earth all the time.","Они вместе со станцией всё время падают вокруг Земли.","Onlar ve istasyon, Dünya'nın etrafında sürekli düşüyor."],["The air inside the station is pumped in hard and holds them up.","Воздух на станции сильно накачан и держит их на весу.","İstasyona hava çok güçlü pompalanır ve onları havada tutar."]],ans:1,
  why:["Up there the Earth still pulls almost as hard as on the ground. The station and the astronauts fall together, but they fly sideways so fast that they keep missing the Earth. That is an orbit.","Там, наверху, Земля притягивает почти так же сильно, как у земли. Станция и космонавты падают вместе, но летят вбок так быстро, что всё время пролетают мимо Земли. Это и есть орбита.","Orada Dünya neredeyse yerdeki kadar güçlü çeker. İstasyon ve astronotlar birlikte düşer, ama yana doğru o kadar hızlı giderler ki Dünya'yı hep ıskalarlar. Buna yörünge denir."]}];
 function renderSpace(){const t=TL(),who=SPV.mode==='who'&&whoNow(WHO_SPACE,'space');
   $('#tp-space').innerHTML=modeBar('sp-modes',[['planets','orbit',t.planets],['ball','globe',SPT().ballM],['daynight','sun',t.daynight],['seasons','leaf',t.seasons],['moon','moon',t.moon],['stars','sparkles',SPT().stars],['scale','ruler',SPT().scale],['order','rocket',t.order],['who','smile',t.who]],SPV.mode)+
@@ -3743,25 +3854,25 @@ const EXP=[
  zl:[["At the spout: vapour","У носика: пар","Ağızda: buhar"],["In the cloud: drops","В облачке: капельки","Bulutta: damlacıklar"]]}];
 const WHO=[
 {ic:'cloud-rain',sit:["A puddle on the pavement has dried up. Where did the water go?","Лужа на асфальте высохла. Куда делась вода?","Kaldırımdaki su birikintisi kurudu. Su nereye gitti?"],
- says:[["It soaked into the pavement.","Она впиталась в асфальт.","Kaldırımın içine çekildi."],["It turned into invisible vapour and went into the air.","Она превратилась в невидимый пар и ушла в воздух.","Görünmez buhara dönüştü ve havaya karıştı."],["It just disappeared.","Она просто исчезла.","Öylece yok oldu."]],ans:1,
+ says:[["It soaked into the pavement, like water into a sponge.","Она впиталась в асфальт, как вода в губку.","Kaldırımın içine çekildi, süngere çekilen su gibi."],["It turned into invisible vapour and went into the air.","Она превратилась в невидимый пар и ушла в воздух.","Görünmez su buharına dönüştü ve havaya karıştı."],["The sun used up the water molecules, so they are gone.","Солнце сожгло молекулы воды, и их больше нет.","Güneş su moleküllerini yaktı, hepsi yok oldu."]],ans:1,
  why:["Water does not just disappear. Its molecules fly off into the air one by one. The air is full of invisible water vapour.","Вода не может просто исчезнуть. Её молекулы по одной улетают в воздух. В воздухе полно невидимого водяного пара.","Su öylece yok olmaz. Molekülleri tek tek havaya uçar. Hava görünmez su buharıyla doludur."]},
 {ic:'wind',sit:["Does air weigh anything?","Весит ли воздух что-нибудь?","Havanın ağırlığı var mı?"],
- says:[["No, air weighs nothing.","Нет, воздух ничего не весит.","Hayır, havanın ağırlığı yoktur."],["Air pulls things up, so it weighs less than nothing.","Воздух тянет вверх, поэтому весит меньше, чем ничего.","Hava her şeyi yukarı çeker, bu yüzden ağırlığı sıfırdan azdır."],["Yes. A little air weighs very little, and a lot of air weighs a lot.","Да. Немного воздуха весит совсем чуть-чуть, а много воздуха весит много.","Evet. Az havanın ağırlığı çok azdır, çok havanın ağırlığı ise çoktur."]],ans:2,
+ says:[["No. Air weighs nothing: a full balloon weighs the same as an empty one.","Нет. Воздух ничего не весит: надутый шарик весит столько же, сколько пустой.","Hayır. Havanın ağırlığı yoktur: şişik balon boş balonla aynı ağırlıktadır."],["No. Air pulls things up, so it weighs less than nothing at all.","Нет. Воздух тянет всё вверх, поэтому весит меньше, чем ничего.","Hayır. Hava her şeyi yukarı çeker, bu yüzden ağırlığı sıfırdan azdır."],["Yes. A little air weighs very little, and a lot of air weighs a lot.","Да. Немного воздуха весит совсем чуть-чуть, а много воздуха весит много.","Evet. Az havanın ağırlığı çok azdır, çok havanın ağırlığı ise çoktur."]],ans:2,
  why:["Air is made of molecules, and every molecule has a tiny weight. The air in a small bedroom weighs about as much as a ten-year-old child!","Воздух состоит из молекул, а у каждой молекулы есть крошечный вес. Воздух в маленькой комнате весит примерно как десятилетний ребёнок!","Hava moleküllerden oluşur ve her molekülün minicik bir ağırlığı vardır. Küçük bir yatak odasındaki hava, yaklaşık on yaşında bir çocuk kadar ağırdır!"]},
 {ic:'cup-soda',sit:["A cold can of juice from the fridge gets covered in drops.","Холодная банка сока из холодильника покрылась каплями.","Buzdolabından çıkan soğuk meyve suyu kutusu damlalarla kaplandı."],
- says:[["Juice leaked through the can.","Сок просочился через банку.","Meyve suyu kutudan sızdı."],["The can is sweating, like a person.","Банка вспотела, как человек.","Kutu insan gibi terledi."],["Vapour from the air cooled on the cold can and turned into drops.","Пар из воздуха остыл на холодной банке и стал каплями.","Havadaki buhar soğuk kutuda soğudu ve damlalara dönüştü."]],ans:2,
+ says:[["Tiny drops of juice leaked out through the cold metal of the can.","Крошечные капли сока просочились через холодный металл.","Minicik meyve suyu damlaları soğuk metalden dışarı sızdı."],["The cold metal of the can sweats, just like your skin on a hot day.","Холодный металл банки потеет, как твоя кожа в жару.","Kutunun soğuk metali, sıcak günde senin derin gibi terler."],["Vapour from the air cooled on the cold can and turned into drops.","Пар из воздуха остыл на холодной банке и стал каплями.","Havadaki buhar soğuk kutuda soğudu ve damlalara dönüştü."]],ans:2,
  why:["A can has no holes, and cans do not sweat. The water came from the air around the can.","В банке нет дырочек, и банки не потеют. Вода пришла из воздуха вокруг банки.","Kutuda delik yoktur ve kutular terlemez. Su, kutunun etrafındaki havadan geldi."]},
 {ic:'atom',sit:["What is between the molecules of air?","Что находится между молекулами воздуха?","Havanın molekülleri arasında ne var?"],
- says:[["More air.","Ещё воздух.","Daha fazla hava."],["Nothing. It is empty.","Ничего. Там пусто.","Hiçbir şey. Orası boş."],["Water.","Вода.","Su."]],ans:1,
+ says:[["Even smaller bits of air fill all the gaps.","Ещё более мелкие кусочки воздуха.","Daha da küçük hava parçacıkları."],["Nothing at all. It is just empty space.","Ничего. Там просто пустое место.","Hiçbir şey. Orası sadece boşluk."],["Tiny drops of water vapour fill the gaps.","Крошечные капельки водяного пара.","Minicik su buharı damlacıkları."]],ans:1,
  why:["Air is the molecules themselves. Between them there is just empty space, and there is much more space than molecules.","Воздух — это и есть молекулы. Между ними просто пустое место, и пустоты там гораздо больше, чем молекул.","Hava, moleküllerin kendisidir. Aralarında sadece boşluk vardır ve boşluk, moleküllerden çok daha fazladır."]},
 {ic:'soup',sit:["We put salt in hot soup and stirred. Now we cannot see it.","Мы положили соль в горячий суп и размешали. Теперь её не видно.","Sıcak çorbaya tuz koyup karıştırdık. Artık görünmüyor."],
- says:[["The salt disappeared.","Соль исчезла.","Tuz yok oldu."],["The salt melted, like ice.","Соль растаяла, как лёд.","Tuz buz gibi eridi."],["The salt is still there. It spread out in the soup, so the soup tastes salty.","Соль осталась. Она разошлась по супу, поэтому суп солёный.","Tuz hâlâ orada. Çorbanın içine dağıldı, bu yüzden çorba tuzlu."]],ans:2,
+ says:[["The hot soup broke the salt molecules down until nothing was left.","Горячий суп разрушил молекулы соли, и от них ничего не осталось.","Sıcak çorba tuz moleküllerini parçaladı, geriye hiçbir şey kalmadı."],["The salt melted in the hot soup, just like ice melts in a warm hand.","Соль растаяла от горячего супа, как лёд тает в тёплой руке.","Tuz sıcak çorbada eridi, tıpkı sıcak bir elde eriyen buz gibi."],["It is still there, spread out in the soup. That is why it tastes salty.","Соль осталась, просто разошлась по супу. Поэтому суп солёный.","Tuz hâlâ orada, çorbanın içine dağıldı. Bu yüzden çorba tuzlu."]],ans:2,
  why:["This is called dissolving, not melting. Melting is when heat turns a solid into a liquid. In dissolving, tiny bits of salt spread out between the water molecules.","Это называется растворением, а не таянием. Таяние — это когда от тепла твёрдое становится жидким. При растворении крошечные частички соли расходятся между молекулами воды.","Buna erime değil, çözünme denir. Erimede ısı katıyı sıvıya çevirir. Çözünmede minicik tuz parçacıkları su moleküllerinin arasına dağılır."]},
 {ic:'balloon',sit:["A balloon left in the sun got bigger. Why?","Шарик на солнце стал больше. Почему?","Güneşte kalan balon büyüdü. Neden?"],
- says:[["Each air molecule got bigger.","Каждая молекула воздуха раздулась.","Her hava molekülü büyüdü."],["The molecules moved faster and pushed harder on the walls.","Молекулы стали двигаться быстрее и сильнее толкать стенки.","Moleküller daha hızlı hareket etti ve duvarlara daha güçlü itti."],["New air got into the balloon.","В шарик зашёл новый воздух.","Balona yeni hava girdi."]],ans:1,
+ says:[["The heat made each air molecule bigger, so they need more room.","От тепла каждая молекула воздуха раздулась, и им стало тесно.","Isı her hava molekülünü büyüttü, artık daha çok yere ihtiyaçları var."],["The molecules moved faster and pushed harder on the walls.","Молекулы стали двигаться быстрее и сильнее толкать стенки.","Moleküller daha hızlı hareket etti ve duvarlara daha güçlü itti."],["Warm air from outside squeezed in through the thin rubber.","Тёплый воздух снаружи пролез внутрь через тонкую резину.","Dışarıdaki sıcak hava ince lastiğin içinden sızıp girdi."]],ans:1,
  why:["Molecules never grow. Warmth makes them move faster, they hit the balloon harder, and it stretches.","Молекулы никогда не растут. От тепла они двигаются быстрее, сильнее бьют в стенки шарика, и он растягивается.","Moleküller asla büyümez. Isı onları hızlandırır, balonun duvarlarına daha sert çarparlar ve balon gerilir."]},
 {ic:'cloud',sit:["What is a cloud made of?","Из чего состоит облако?","Bulut neyden oluşur?"],
- says:[["Water vapour.","Из водяного пара.","Su buharından."],["Smoke.","Из дыма.","Dumandan."],["Tiny drops of water or bits of ice.","Из крошечных капелек воды или льдинок.","Minicik su damlacıklarından ya da buz parçacıklarından."]],ans:2,
+ says:[["Water vapour that rose up from the sea.","Из водяного пара, который поднялся с моря.","Denizden yukarı yükselen görünmez su buharından."],["Smoke and dust from fires and cars.","Из дыма и пыли от костров и машин.","Ateşlerden ve arabalardan çıkan duman ve tozdan."],["Tiny drops of water or bits of ice.","Из крошечных капелек воды или льдинок.","Minik su damlacıklarından ya da buz parçalarından."]],ans:2,
  why:["Water vapour is invisible. We see clouds because the vapour has cooled and turned into tiny drops or ice crystals.","Водяной пар невидим. Мы видим облака, потому что пар остыл и превратился в крошечные капельки или льдинки.","Su buharı görünmezdir. Bulutları görürüz çünkü buhar soğuyup minicik damlacıklara ya da buz kristallerine dönüşmüştür."]}];
 /* more experiments and "Who is right?" cards: air takes up space, salt stays when water dries,
    heat against temperature, and changes that go back against changes that don't */
@@ -3780,13 +3891,13 @@ EXP.push(
  zl:[["Salty water","Солёная вода","Tuzlu su"],["After it dries","После высыхания","Kuruduktan sonra"]]});
 WHO.push(
 {ic:'utensils',sit:["A metal spoon and a wooden spoon have been on the same table all day. The metal one feels colder. Why?","Металлическая и деревянная ложки весь день лежат на одном столе. Металлическая кажется холоднее. Почему?","Metal bir kaşık ve tahta bir kaşık bütün gün aynı masada duruyor. Metal olan daha soğuk geliyor. Neden?"],
- says:[["The metal spoon really is colder.","Металлическая ложка правда холоднее.","Metal kaşık gerçekten daha soğuk."],["They are just as warm. Metal takes warmth from your fingers faster.","Они одинаково тёплые. Просто металл быстрее забирает тепло у пальцев.","İkisi de aynı sıcaklıkta. Metal, parmaklarının sıcaklığını daha hızlı alır."],["Wood makes its own heat.","Дерево само делает тепло.","Tahta kendi ısısını üretir."]],ans:1,
+ says:[["The metal one really is colder. Metal keeps the cold inside it.","Металлическая правда холоднее. Металл держит холод глубоко внутри себя.","Metal kaşık gerçekten daha soğuk. Metal, soğuğu içinde saklar."],["They are just as warm. Metal takes warmth from your fingers faster.","Они одинаково тёплые. Просто металл быстрее забирает тепло у пальцев.","İkisi de aynı sıcaklıkta. Metal, parmaklarının sıcaklığını daha hızlı alır."],["Wood makes a little heat of its own, so the wooden one is warmer.","Дерево само делает немного тепла, поэтому деревянная теплее.","Tahta biraz kendi ısısını üretir, bu yüzden tahta kaşık daha sıcaktır."]],ans:1,
  why:["Both spoons are as warm as the room. Metal carries warmth away from your fingers quickly, so it feels cold. Wood carries it away slowly, so it feels warmer.","Обе ложки такой же температуры, как комната. Металл быстро уносит тепло от пальцев, поэтому кажется холодным. Дерево уносит тепло медленно, поэтому кажется теплее.","İki kaşık da oda sıcaklığındadır. Metal, parmaklarındaki sıcaklığı hızla alıp götürür, bu yüzden soğuk gelir. Tahta onu yavaş alır, bu yüzden daha sıcak gelir."]},
 {ic:'thermometer',sit:["We put a thermometer inside a woolly mitten and leave it there for an hour. What will the thermometer show?","Кладём градусник в шерстяную варежку и оставляем на час. Что покажет градусник?","Yünlü bir eldivenin içine bir termometre koyup bir saat bekliyoruz. Termometre ne gösterecek?"],
- says:[["It will go up. Mittens make heat.","Температура поднимется. Варежки делают тепло.","Yükselecek. Eldivenler ısı üretir."],["It will go down. Mittens are cold inside.","Температура опустится. В варежках холодно.","Düşecek. Eldivenlerin içi soğuktur."],["It will stay the same. A mitten keeps heat in, but makes none.","Останется такой же. Варежка сохраняет тепло, но сама его не делает.","Aynı kalacak. Eldiven ısıyı içeride tutar ama ısı üretmez."]],ans:2,
+ says:[["It will go up. Wool makes heat, that is why mittens warm us.","Поднимется. Шерсть сама делает тепло, поэтому варежки нас и греют.","Yükselecek. Yün ısı üretir, eldivenler bu yüzden ısıtır."],["It will go down. Wool keeps the cold air trapped inside.","Опустится. Шерсть надолго запирает внутри холодный воздух.","Düşecek. Yün, soğuk havayı uzun süre içeride hapseder."],["It will stay the same. A mitten keeps heat in, but makes none.","Останется такой же. Варежка сохраняет тепло, но сама его не делает.","Aynı kalacak. Eldiven ısıyı içeride tutar ama ısı üretmez."]],ans:2,
  why:["Your hand makes the heat, and the mitten stops it from getting away. With no hand inside, there is no heat to keep in, so the thermometer stays the same.","Тепло делает твоя рука, а варежка не даёт ему уйти. Если руки нет, то и сохранять нечего, поэтому градусник показывает то же самое.","Isıyı elin üretir, eldiven de onun kaçmasını önler. İçeride el yoksa tutulacak ısı da yoktur, bu yüzden termometre aynı kalır."]},
 {ic:'egg',sit:["We melt some chocolate and fry an egg. Then we let both of them cool down. What happens?","Растапливаем шоколад и жарим яйцо. Потом даём им остыть. Что будет?","Biraz çikolata eritiyoruz ve bir yumurta pişiriyoruz. Sonra ikisini de soğumaya bırakıyoruz. Ne olur?"],
- says:[["The chocolate gets hard again, but the egg can never be raw again.","Шоколад снова застынет, а яйцо уже никогда не станет сырым.","Çikolata yeniden sertleşir, ama yumurta asla yeniden çiğ olmaz."],["Both go back to how they were.","Оба станут такими, как были.","İkisi de eski hâline döner."],["Neither can go back.","Ни один не станет прежним.","Hiçbiri eski hâline dönemez."]],ans:0,
+ says:[["The chocolate gets hard again, but the egg can never be raw again.","Шоколад снова застынет, а яйцо уже никогда не станет сырым.","Çikolata yeniden sertleşir, ama yumurta asla yeniden çiğ olmaz."],["Both go back. Cool them down and they turn back into what they were.","Оба вернутся. Остынут и снова станут такими, как были.","İkisi de geri döner. Soğuyunca eski hâllerine dönerler."],["Neither goes back. Once something is heated, it is changed for good.","Ни один не вернётся. Что нагрели, то изменилось навсегда.","Hiçbiri geri dönmez. Isıtılan bir şey sonsuza dek değişir."]],ans:0,
  why:["Melting is a change that can go back: cool the chocolate and it is solid chocolate again. Cooking turns the egg into new stuff, so it can never turn back.","Таяние можно повернуть назад: остуди шоколад, и он снова твёрдый. А при жарке яйцо превращается в новое вещество, и назад уже не вернуть.","Erime geri dönebilen bir değişimdir: çikolatayı soğutursan yeniden katı çikolata olur. Pişirmek ise yumurtayı yeni bir maddeye çevirir, bu yüzden asla geri dönemez."]});
 function exScene2(e,li){
   switch(e.id){
@@ -3931,20 +4042,25 @@ function exCard(){const t=TL(),li=LX(),e=EXP[MV.ex],p=MV.exPick;
   const ch=exOrder().map(i=>[e.opts[i],i]).map(([o,i])=>`<button data-exo="${i}" ${p!=null?'disabled':''} class="${p!=null&&i===e.ans?'right':p===i?'no':''}">${esc(o[li])}</button>`).join('');
   return factBox('m-exq','',e.q[li])+`<div class="choices exch">${ch}</div>`+
    (p==null?`<p class="note">${esc(t.exThink)}</p>`:`<div class="msg ${p===e.ans?'ok':'bad'}">${esc(p===e.ans?t.exRight:t.exWrong)}</div>`+factBox('m-exr','',e.res[li]+' '+e.why[li])+`<div class="row"><button class="pill ib" id="m-exn"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="bl">${esc(t.exNext)}</span></button></div>`)}
-/* "Who is right?" in any topic: w is one item, p the pal the child tapped (null before the guess), x the id prefix */
+/* who says what is shuffled each time a card is shown, so the right answer has no fixed pal or place;
+   the order stays put while the card is on screen (a re-render or a language switch keeps it) */
+const WHOORD=new WeakMap();
+const whoOrd=w=>{let o=WHOORD.get(w);if(!o){o=w.says.map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}WHOORD.set(w,o)}return o};
+const whoFresh=w=>WHOORD.delete(w);
+/* "Who is right?" in any topic: w is one item, p the statement the child tapped (null before the guess), x the id prefix */
 function whoFig(w,p,x){const li=LX(),t=TL();
   return `<div class="whofig"><div class="whosit"><svg class="ic" aria-hidden="true"><use href="#i-${w.ic}"/></svg><div class="words" id="${x}s" data-text="${esc(w.sit[li])}">${wordsHTML(w.sit[li])}</div></div>
-   <div class="pals">${w.says.map((s,i)=>`<button class="pal${p!=null&&i===w.ans?' right':p===i?' no':''}" data-who="${i}" ${p!=null?'disabled':''} style="--pc:${PALS[i][1]}"><span class="bub">${esc(s[li])}</span><span class="who"><svg class="ic" aria-hidden="true"><use href="#i-${PALS[i][0]}"/></svg>${esc(t.pals[i])}</span></button>`).join('')}</div></div>`}
+   <div class="pals">${whoOrd(w).map((i,k)=>`<button class="pal${p!=null&&i===w.ans?' right':p===i?' no':''}" data-who="${i}" ${p!=null?'disabled':''} style="--pc:${PALS[k][1]}"><span class="bub">${esc(w.says[i][li])}</span><span class="who"><svg class="ic" aria-hidden="true"><use href="#i-${PALS[k][0]}"/></svg>${esc(t.pals[k])}</span></button>`).join('')}</div></div>`}
 function whoCrd(w,p,x){const t=TL(),li=LX();
   return `<div class="prompt"><span class="qp">${esc(t.whoP)}</span></div><button class="along" data-along="${x}s"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>${esc(L().along)}</span></button>`+
-   (p==null?'':`<div class="msg ${p===w.ans?'ok':'bad'}">${esc(p===w.ans?t.whoRight:t.whoWrong+' '+t.pals[w.ans])}</div>`+factBox(x+'w','',w.why[li])+`<div class="row"><button class="pill ib" id="${x}n"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="bl">${esc(t.exNext)}</span></button></div>`)}
+   (p==null?'':`<div class="msg ${p===w.ans?'ok':'bad'}">${esc(p===w.ans?t.whoRight:t.whoWrong+' '+t.pals[whoOrd(w).indexOf(w.ans)])}</div>`+factBox(x+'w','',w.why[li])+`<div class="row"><button class="pill ib" id="${x}n"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="bl">${esc(t.exNext)}</span></button></div>`)}
 const whoFigure=()=>whoFig(WHO[MV.who],MV.whoPick,'m-who'),whoCard=()=>whoCrd(WHO[MV.who],MV.whoPick,'m-who');
 /* the other topics keep their place in their own set; a guess earns stars as in Matter, and the answer is read aloud */
 const WHOV={};
 const whoNow=(set,k)=>{const v=WHOV[k]||(WHOV[k]={i:0,p:null});return {v,w:set[v.i%set.length]}};
 function whoTap(set,k,i,render,box){const {v,w}=whoNow(set,k);if(v.p!=null)return;v.p=i;tStar(i===w.ans?2:1);render();
   const m=document.querySelector(box+' .msg');if(m&&innerWidth<900)m.scrollIntoView({behavior:'smooth',block:'center'});say('',w.says[w.ans][LX()])}
-function whoNext(set,k,render){const {v}=whoNow(set,k);v.i=(v.i+1)%set.length;v.p=null;render()}
+function whoNext(set,k,render){const {v}=whoNow(set,k);v.i=(v.i+1)%set.length;v.p=null;whoFresh(set[v.i]);render()}
 function exPick(i){const e=EXP[MV.ex];MV.exPick=i;MV.exGo=true;MV.exZoom=false;S.mexp=S.mexp||[];if(!S.mexp.includes(e.id)){S.mexp.push(e.id);tStar(i===e.ans?2:1)}renderMatter();if(innerWidth<900)$('#tp-matter .exs').scrollIntoView({behavior:'smooth',block:'center'});
   clearTimeout(MV.exT);MV.exT=setTimeout(()=>{MV.exGo=false},3200)}
 
@@ -3964,7 +4080,7 @@ $('#tp-matter').addEventListener('click',e=>{const t=TL();
   if(b&&b.id==='m-exz'){MV.exZoom=!MV.exZoom;MV.exGo=false;renderMatter();return}
   if(b&&b.id==='m-exn'){const seen=S.mexp||[],nx=EXP.findIndex((x,i)=>i>MV.ex&&!seen.includes(x.id));MV.ex=nx>=0?nx:(MV.ex+1)%EXP.length;MV.exPick=null;MV.exZoom=false;renderMatter();return}
   if(b&&b.dataset.who){const i=+b.dataset.who,w=WHO[MV.who];MV.whoPick=i;tStar(i===w.ans?2:1);renderMatter();if(innerWidth<900)$('#tp-matter .tcard .msg').scrollIntoView({behavior:'smooth',block:'center'});say('',w.says[w.ans][LX()]);return}
-  if(b&&b.id==='m-whon'){MV.who=(MV.who+1)%WHO.length;MV.whoPick=null;renderMatter();return}
+  if(b&&b.id==='m-whon'){MV.who=(MV.who+1)%WHO.length;MV.whoPick=null;whoFresh(WHO[MV.who]);renderMatter();return}
   if(b&&b.id==='m-heat'){mSetTemp(MV.goal+10);return}if(b&&b.id==='m-cool'){mSetTemp(MV.goal-10);return}
   if(b&&b.id==='m-sn'){mNewSort();renderMatter();return}
   if(b&&b.dataset.ms){const q=MV.sortQ,ks=[].concat(q.k),ok=ks.includes(b.dataset.ms),m=$('#m-smsg');document.querySelectorAll('#m-sch button').forEach(x=>{x.disabled=true;x.classList.toggle('right',ks.includes(x.dataset.ms))});
@@ -4009,13 +4125,13 @@ function bodyCard(){const t=TL(),li=LX();
 /* "Who is right?" for the body: blue blood, where breath goes, separate drink routes (Garcia-Barros et al. 2011; Keogh & Naylor 1999) */
 const WHO_BODY=[
 {ic:'droplet',sit:["What colour is the blood in your veins?","Какого цвета кровь в твоих венах?","Toplardamarlarındaki kan ne renktir?"],
- says:[["Blue. Look at my wrist!","Синяя. Посмотри на моё запястье!","Mavi. Bileğime bak!"],["Dark red. Veins only look blue through the skin.","Тёмно-красная. Вены только кажутся синими через кожу.","Koyu kırmızı. Toplardamarlar sadece deriden bakınca mavi görünür."],["Green.","Зелёная.","Yeşil."]],ans:1,
+ says:[["Blue. It only turns red when it meets the air.","Синяя. Красной она становится только на воздухе.","Mavi. Kan ancak dışarıda havayla karşılaşınca kırmızıya döner."],["Dark red. Veins only look blue through the skin.","Тёмно-красная. Вены только кажутся синими через кожу.","Koyu kırmızı. Toplardamarlar sadece deriden bakınca mavi görünür."],["Purple, because it has no oxygen left in it.","Фиолетовая, ведь в ней не осталось кислорода.","Mor renktedir, çünkü içinde artık hiç oksijen kalmamıştır."]],ans:1,
  why:["Blood is always red. Blood full of oxygen is bright red, and blood in the veins is darker red. Skin changes the light that comes back to your eyes, so veins look blue.","Кровь всегда красная. Кровь с большим количеством кислорода ярко-красная, а в венах она темнее. Кожа меняет свет, который попадает тебе в глаза, поэтому вены кажутся синими.","Kan her zaman kırmızıdır. Oksijeni bol olan kan parlak kırmızı, toplardamarlardaki kan daha koyu kırmızıdır. Deri gözüne gelen ışığı değiştirir, bu yüzden toplardamarlar mavi görünür."]},
 {ic:'wind',sit:["You breathe in. Where does the air go after your lungs?","Ты вдыхаешь. Куда идёт воздух после лёгких?","Nefes alıyorsun. Hava akciğerlerinden sonra nereye gider?"],
- says:[["Into your tummy. That is why it gets big.","В живот. Поэтому он надувается.","Karnına. Bu yüzden karnın şişer."],["Down tubes into your arms and legs.","По трубочкам в руки и ноги.","Borulardan kollarına ve bacaklarına."],["Oxygen from it goes into your blood, and the blood carries it everywhere. The rest of the air goes back out.","Кислород из него переходит в кровь, и кровь разносит его повсюду. Остальной воздух выходит обратно.","İçindeki oksijen kanına geçer, kan da onu her yere taşır. Havanın geri kalanı dışarı çıkar."]],ans:2,
+ says:[["It goes down into your tummy. That is why your tummy gets bigger when you breathe in.","Он идёт вниз в живот. Поэтому живот и надувается, когда ты делаешь глубокий вдох.","Aşağı, karnına iner. Nefes alınca karnının şişmesi bu yüzdendir, hava oraya dolar."],["It goes down little air tubes into your arms and legs, so they get oxygen.","Он бежит по маленьким трубочкам в руки и ноги, чтобы им тоже досталось кислорода.","Küçük hava borularından kollarına ve bacaklarına gider, onlar da oksijen alsın diye."],["Its oxygen goes into your blood, which carries it everywhere. The rest goes back out.","Его кислород переходит в кровь, и она разносит его повсюду. Остальное выходит обратно.","İçindeki oksijen kanına geçer, kan da onu her yere taşır. Havanın geri kalanı dışarı çıkar."]],ans:2,
  why:["Air only goes into your lungs and back out. In the lungs, oxygen passes into the blood, and the heart pumps that blood all over your body. Your tummy moves because a muscle under your lungs pulls down.","Воздух попадает только в лёгкие и выходит обратно. В лёгких кислород переходит в кровь, а сердце гонит эту кровь по всему телу. А живот двигается, потому что мышца под лёгкими тянет вниз.","Hava sadece akciğerlerine girer ve geri çıkar. Akciğerlerde oksijen kana geçer, kalp de bu kanı bütün vücuduna pompalar. Karnın ise akciğerlerin altındaki bir kas aşağı çektiği için hareket eder."]},
 {ic:'utensils',sit:["Do food and drink go down the same tube?","Еда и питьё идут по одной трубке?","Yiyecek ve içecek aynı borudan mı iner?"],
- says:[["No. Drinks go down one tube and food goes down another.","Нет. Питьё идёт по одной трубке, а еда по другой.","Hayır. İçecekler bir borudan, yiyecekler başka bir borudan iner."],["Yes. Both go down the food pipe to your stomach.","Да. И то и другое идёт по пищеводу в желудок.","Evet. İkisi de yemek borusundan midene iner."],["Drinks go to your lungs.","Питьё идёт в лёгкие.","İçecekler akciğerlerine gider."]],ans:1,
+ says:[["No. Drinks go down one tube and food goes down another.","Нет. Питьё идёт по одной трубке, а еда по другой.","Hayır. İçecekler bir borudan, yiyecekler başka bir borudan iner."],["Yes. Food and drink both go down the food pipe to your stomach.","Да. И еда, и питьё идут по пищеводу в желудок.","Evet. Yiyecek de içecek de yemek borusundan midene iner."],["No. Drinks go down to your lungs, and food goes to your stomach.","Нет. Питьё стекает в лёгкие, а еда идёт в желудок.","Hayır. İçecekler akciğerlerine, yiyecekler midene gider."]],ans:1,
  why:["Food and drink both go down the food pipe to your stomach. Next to it is the windpipe, for air. When you swallow, a little flap closes the windpipe, so everything goes the right way.","Еда и питьё идут по пищеводу в желудок. Рядом проходит дыхательное горло, для воздуха. Когда ты глотаешь, маленькая заслонка закрывает дыхательное горло, и всё идёт куда надо.","Yiyecek ve içecek yemek borusundan midene iner. Yanında hava için soluk borusu vardır. Yutkunduğunda küçük bir kapak soluk borusunu kapatır, böylece her şey doğru yere gider."]}];
 function renderBody(){const t=TL(),who=BV.mode==='who'&&whoNow(WHO_BODY,'body');
   $('#tp-body').innerHTML=modeBar('b-modes',[['organs','heart-pulse',t.organs],['dna','dna',t.dnaZ],['find','microscope',t.bfind],['job','scan-eye',BX[S.lang].bjob],['who','smile',t.who]],BV.mode)+
