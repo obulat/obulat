@@ -1,0 +1,629 @@
+<title>Science Explorer games review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{
+  --bg:#f5f7f9;--surface:#ffffff;--ink:#1c2630;--muted:#53616e;--line:#d9e0e6;--soft:#eaf0f3;
+  --accent:#0b6b6f;--accent-ink:#ffffff;--link:#0a5d8c;
+  --fix:#a3261c;--fix-bg:#fbe9e6;--next:#1f5aa6;--next-bg:#e6eefa;--later:#5c5a8a;--later-bg:#ecebf5;
+  --kid:#0b6b6f;--kid-bg:#e3f2f1;--adult:#7a4a12;--adult-bg:#f8eedf;
+  --yes:#a3261c;--yes-bg:#fbe9e6;--part:#8a5a00;--part-bg:#fbf1d9;--no:#2b6a2f;--no-bg:#e5f3e5;
+  --chip-bg:#eef2f4;--chip-ink:#34414c;--code-bg:#eef2f4;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12181d;--surface:#192127;--ink:#e3e9ee;--muted:#9eabb6;--line:#2c3740;--soft:#1f2a31;
+  --accent:#5cc2c0;--accent-ink:#0d1a1c;--link:#7cc4ee;
+  --fix:#f2948a;--fix-bg:#3a1f1c;--next:#93b8f0;--next-bg:#1b2a40;--later:#b9b6e6;--later-bg:#272640;
+  --kid:#6fd0cc;--kid-bg:#16302f;--adult:#e8b977;--adult-bg:#3a2a14;
+  --yes:#f2948a;--yes-bg:#3a1f1c;--part:#e8c36f;--part-bg:#382c12;--no:#8fd08f;--no-bg:#1b301c;
+  --chip-bg:#24303a;--chip-ink:#c9d3db;--code-bg:#24303a;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12181d;--surface:#192127;--ink:#e3e9ee;--muted:#9eabb6;--line:#2c3740;--soft:#1f2a31;
+  --accent:#5cc2c0;--accent-ink:#0d1a1c;--link:#7cc4ee;
+  --fix:#f2948a;--fix-bg:#3a1f1c;--next:#93b8f0;--next-bg:#1b2a40;--later:#b9b6e6;--later-bg:#272640;
+  --kid:#6fd0cc;--kid-bg:#16302f;--adult:#e8b977;--adult-bg:#3a2a14;
+  --yes:#f2948a;--yes-bg:#3a1f1c;--part:#e8c36f;--part-bg:#382c12;--no:#8fd08f;--no-bg:#1b301c;
+  --chip-bg:#24303a;--chip-ink:#c9d3db;--code-bg:#24303a;
+  color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:4rem}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Source Serif 4","Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:1.0625rem;line-height:1.6}
+.wrap{max-width:60rem;margin:0 auto;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:2.5rem 4rem}
+.ui,h1,h2,h3,h4,.chip,.filters,table,.glance,.meta,nav,.sum dt,.imp h4,.verdict{font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.15;margin:0 0 .6rem;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:3rem 0 .4rem;line-height:1.25}
+h3{font-size:1.15rem;margin:0;line-height:1.35}
+h4{font-size:.95rem;margin:0 0 .35rem}
+p,li{max-width:65ch}
+a{color:var(--link);text-underline-offset:2px}
+code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:var(--code-bg);padding:.05em .3em;border-radius:4px;overflow-wrap:anywhere}
+.lede{color:var(--muted);font-size:1.08rem;margin:0 0 1.6rem}
+.note{font-size:.95rem;color:var(--muted)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
+nav.toc{position:sticky;top:env(safe-area-inset-top, 0px);z-index:3;background:var(--bg);padding:.55rem 0;margin:1.5rem 0 0;border-bottom:1px solid var(--line);
+  display:flex;gap:.4rem;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:none;font-size:.9rem;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.3rem .8rem}
+nav.toc a:hover{border-color:var(--accent)}
+.top3{background:var(--soft);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0}
+.top3 h3{margin-bottom:.4rem}
+.top3 ol{margin:0;padding-left:1.3rem}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.75rem;margin:1.2rem 0 1rem}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;border-top:4px solid var(--c)}
+.stat b{display:block;font-size:1.9rem;line-height:1;color:var(--c)}
+.stat span{display:block;font-weight:700;margin:.3rem 0 .2rem}
+.stat small{color:var(--muted);font-size:.9rem;line-height:1.4;display:block}
+.stat.s1{--c:var(--yes)}.stat.s2{--c:var(--part)}.stat.s3{--c:var(--no)}
+ol.lessons{padding-left:0;list-style:none;counter-reset:l;margin:1rem 0}
+ol.lessons li{counter-increment:l;position:relative;padding:0 0 1.1rem 2.6rem}
+ol.lessons li::before{content:counter(l);position:absolute;left:0;top:.1rem;width:1.8rem;height:1.8rem;border-radius:50%;
+  background:var(--accent);color:var(--accent-ink);font:700 .95rem/1.8rem "Atkinson Hyperlegible",system-ui,sans-serif;text-align:center}
+ol.lessons strong{display:block;font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+.group{margin:2.2rem 0 .6rem;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+.game{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem 1.2rem;margin:0 0 1rem}
+.game .head{display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap;margin-bottom:.35rem}
+.game .where{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:.85rem;color:var(--muted)}
+.game .how{margin:.2rem 0 .8rem;font-size:.98rem}
+.q{font-style:italic}
+.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:0 0 .9rem}
+.sum div{background:var(--soft);border-radius:8px;padding:.6rem .75rem}
+.sum dt{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.15rem;display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.sum dd{margin:0;font-size:.95rem;line-height:1.5}
+.verdict{font-size:.72rem;font-weight:700;border-radius:999px;padding:.02rem .5rem;text-transform:none;letter-spacing:0}
+.verdict.yes{background:var(--yes-bg);color:var(--yes)}
+.verdict.part{background:var(--part-bg);color:var(--part)}
+.verdict.no{background:var(--no-bg);color:var(--no)}
+.imp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.imp > div{border-left:3px solid var(--c);padding:.1rem 0 .1rem .8rem}
+.imp .kid{--c:var(--kid)}.imp .adult{--c:var(--adult)}
+.imp h4{color:var(--c)}
+.imp ul{margin:0;padding-left:1.1rem}
+.imp li{margin:.2rem 0;font-size:.95rem}
+.sz{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:.72rem;font-weight:700;border:1px solid var(--line);border-radius:4px;padding:0 .3rem;margin-left:.2rem;color:var(--muted);white-space:nowrap}
+@media (max-width:640px){.sum,.imp{grid-template-columns:1fr}.game{padding:1rem .9rem}}
+.tablebox{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:1rem 0}
+table{border-collapse:collapse;width:100%;min-width:40rem;font-size:.92rem;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:.6rem .75rem;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-size:.85rem}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700}
+.duel td:first-child{white-space:nowrap}
+.chip{display:inline-block;font-size:.76rem;line-height:1.5;padding:.03rem .5rem;border-radius:999px;background:var(--chip-bg);color:var(--chip-ink);white-space:nowrap}
+.chip.kid{background:var(--kid-bg);color:var(--kid);font-weight:700}
+.chip.adult{background:var(--adult-bg);color:var(--adult);font-weight:700}
+.chip.both{background:var(--soft);color:var(--ink);font-weight:700}
+.filters{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.6rem 0 0}
+.filters .lab{font-size:.9rem;color:var(--muted);margin-right:.2rem}
+.filters button{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:999px;padding:.3rem .8rem;cursor:pointer;min-height:2rem}
+.filters button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.filters button:focus-visible,nav.toc a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pri{border-left:3px solid var(--c);background:var(--surface);border-radius:0 10px 10px 0;margin:1rem 0;padding:.2rem 0}
+.pri.fix{--c:var(--fix)}.pri.next{--c:var(--next)}.pri.later{--c:var(--later)}
+.pri h3{color:var(--c);padding:.6rem .9rem .2rem}
+.pri ul{list-style:none;margin:0;padding:0}
+.pri li{display:grid;grid-template-columns:3.2rem 1fr auto;gap:.6rem;align-items:baseline;padding:.55rem .9rem;border-top:1px solid var(--line);max-width:none;font-size:.96rem}
+.pri li[hidden]{display:none}
+.pri li b{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;color:var(--c)}
+.pri li .tags{display:flex;gap:.3rem;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:560px){.pri li{grid-template-columns:2.8rem 1fr}.pri li .tags{grid-column:2;justify-content:flex-start}}
+.research dt{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-weight:700;margin-top:.9rem}
+.research dd{margin:.2rem 0 0;max-width:65ch}
+ul.src{padding-left:1.2rem}
+ul.src li{margin:.45rem 0;font-size:.95rem}
+ul.src .how{color:var(--muted);display:block;font-size:.9rem}
+footer{margin-top:3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:1rem}
+</style>
+<div class="wrap">
+<header>
+<p class="meta note">Science Explorer · games review · November 2026</p>
+<h1>What the Science Explorer games really test, and how to make them teach</h1>
+<p class="lede">A review of every game, quiz and practice mode in the app, read from <code>origin/main</code> after <a href="https://github.com/obulat/obulat/pull/37">Cells and Body: fix wording and scoring that taught misconceptions - obulat#37</a>. For each game: what a child must know to win, whether it can be won without the science, what a wrong answer teaches, who it suits, and what the grown-up gets to do. It pairs with <a href="https://github.com/obulat/obulat/blob/main/research/app-changes.md">the change plan in app-changes.md</a>; IDs like A8 or L7 refer to it.</p>
+</header>
+
+<nav class="toc" aria-label="Sections">
+<a href="#glance">At a glance</a><a href="#games">Games</a><a href="#duel">Duel</a><a href="#findings">Findings</a><a href="#plan">What to do</a><a href="#ages">Ages</a><a href="#research">Research</a><a href="#sources">Sources</a>
+</nav>
+
+<section aria-labelledby="glance"><h2 id="glance">At a glance</h2>
+<p>The app has 16 game-like modes, and the Duel has four kinds. Three are among the best formats for this age: Experiments (predict, then watch), Who is right? (concept cartoons whose wrong answers are real misconceptions) and Which is heavier? (its explorer pairs break the "more protons means heavier" rule on purpose). Most of the rest are recognition games, and several can be won without the science.</p>
+<div class="glance">
+<div class="stat s1"><b>9 of 16</b><span>Can be won without the science</span><small>In order!, Who is right?, Crossword, Build a molecule, Build an atom, both find games by tapping through, Plant or animal? by always "Both", the Duel by reading across.</small></div>
+<div class="stat s2"><b>2 of 16</b><span>Explain why after a wrong answer</span><small>Only Experiments and Who is right? give a reason every time. The rest mark, name the wrong spot, or show the right bin.</small></div>
+<div class="stat s3"><b>0</b><span>Bring back what was missed</span><small>No game spaces, reviews or mixes topics. Element errors are logged but only shown to grown-ups.</small></div>
+</div>
+<div class="top3"><h3>Start here</h3><ol>
+<li>Close the shortcuts: hide the planet labels in In order!, shuffle the speakers in Who is right?, count crossword misses.</li>
+<li>Pay for first tries, and turn every wrong answer into one sentence of why.</li>
+<li>Fix the Duel's grown-up side: no answer leak, questions that need reasoning, a "why" card after each round, and a team mode.</li>
+<li>Add a confidence tap and a "why" step to Experiments and Who is right?, then build more of them for other topics.</li>
+<li>Build one Review round that brings back missed items from all games over days.</li>
+</ol></div>
+<p class="note">Size: S is under a day of work, M is a few days, L is a new mode. Quoted questions are the app's real English strings. "Explorer" means the "More science (for older kids)" switch.</p>
+
+<div class="tablebox"><table>
+<thead><tr><th>Game</th><th>Mainly tests</th><th>Win without the science?</th><th>A wrong answer gives</th><th>Stars</th></tr></thead>
+<tbody>
+<tr><td>Elements Find it!</td><td>name to symbol</td><td>partly (first letter)</td><td>"Read the name again!"</td><td>2 first try, 1 after</td></tr>
+<tr><td>Which is heavier?</td><td>order in the table, isotopes</td><td>50% guess</td><td>masses and a "surprise" note</td><td>1 if right</td></tr>
+<tr><td>Build an atom</td><td>protons decide the element</td><td>yes, click + until the name matches</td><td>step hints</td><td>2</td></tr>
+<tr><td>Build a molecule</td><td>composition</td><td>yes, "Show formula"</td><td>"Oops, too much oxygen!"</td><td>2</td></tr>
+<tr><td>Lab</td><td>which atoms join</td><td>no goal</td><td>hints</td><td>1 per new molecule</td></tr>
+<tr><td>Find it at home</td><td>link to daily life</td><td>honour system</td><td>none</td><td>1</td></tr>
+<tr><td>Crossword</td><td>recall from a clue</td><td>yes, letter elimination</td><td>wrong letters removed</td><td>3 minus hints</td></tr>
+<tr><td>Rebus</td><td>spelling</td><td>science barely used</td><td>letters cleared</td><td>3 minus hints</td></tr>
+<tr><td>Cells Find it!</td><td>location, look</td><td>tap until right</td><td>"That is: X. Try again!"</td><td>1 always</td></tr>
+<tr><td>Plant or animal?</td><td>where a part is found</td><td>"Both" is right 9 of 12</td><td>right bin, no reason</td><td>1 if right</td></tr>
+<tr><td>Body Find it!</td><td>location</td><td>tap until right</td><td>"That is: X. Try again!"</td><td>1 always</td></tr>
+<tr><td>Sort it!</td><td>solid, liquid, gas</td><td>only easy items</td><td>right bin's name</td><td>1 if right</td></tr>
+<tr><td>Experiments</td><td>conservation, change of state</td><td>partly (middle option)</td><td>result and why</td><td>2 right, 1 wrong</td></tr>
+<tr><td>Who is right?</td><td>misconceptions</td><td>yes, longest answer, never the cat</td><td>why</td><td>2 right, 1 wrong</td></tr>
+<tr><td>In order!</td><td>planet order</td><td>yes, the answer is drawn</td><td>"Which planet comes next?"</td><td>3 always</td></tr>
+<tr><td>Duel</td><td>kid: reading; grown-up: recall</td><td>yes on one screen (Body, Cells)</td><td>right option lit for 1.8 s</td><td>1 for a kid win</td></tr>
+</tbody></table></div>
+</section>
+
+<section aria-labelledby="games"><h2 id="games">Game by game</h2>
+<p class="note">Each card: how it works, a four-part summary, then changes for the child and for the grown-up.</p>
+
+<p class="group">Elements</p>
+
+<article class="game" id="g-quiz">
+<div class="head"><h3>Elements: Find it!</h3><span class="where">Elements table</span></div>
+<p class="how"><span class="q">"Find this element in the table: Iron"</span>. In Find mode the cells show only colours and symbols; numbers and names are hidden. Hints light the family, then give the protons, then read the name. Explorer mode adds <span class="q">"Find the element with this symbol:"</span> and <span class="q">"…with this many protons:"</span>.</p>
+<dl class="sum">
+<div><dt>Tests</dt><dd>Name to symbol recall (remember, labels). It is not reading, though the feedback says "Great reading!". Explorer symbol items are visual matching. Explorer protons items are the only reasoning: the child counts along the rows.</dd></div>
+<div><dt>Can be gamed? <span class="verdict part">partly</span></dt><dd>In English "tap the symbol that starts like the word" works often (C, O, N, Ca). In Russian and Turkish it doesn't (Железо is Fe), so the game is harder there for non-science reasons. After hint 1, tapping through the bright family still earns a star.</dd></div>
+<div><dt>Feedback</dt><dd>"Not this one. Read the name again!" doesn't say what was tapped. Hint 2 says "find that number", but numbers are hidden in Find mode.</dd></div>
+<div><dt>Age fit</dt><dd>For 6 to 8 the colours and families matter more than symbols. For 9 to 11 the protons prompt is the best item.</dd></div>
+</dl>
+<div class="imp">
+<div class="kid"><h4>Kid</h4><ul>
+<li>Fix hint 2: show numbers on the bright cells, or say "count along the rows to 26". <span class="sz">S</span></li>
+<li>Name the wrong tap: "That's Co, cobalt. Iron is its neighbour." <span class="sz">S</span></li>
+<li>Task feedback instead of "Great reading!": "Fe is iron, from its old name ferrum." <span class="sz">S</span></li>
+<li>For 6 to 8, family rounds: "Find a noble gas." <span class="sz">S</span></li>
+<li>Bring back missed elements over days (Review round). <span class="sz">M</span></li>
+</ul></div>
+<div class="adult"><h4>Grown-up</h4><ul>
+<li>Next to each "tricky name" in the report, one line to say at dinner. <span class="sz">S</span></li>
+</ul></div>
+</div>
+</article>
+
+<article class="game" id="g-heavy">
+<div class="head"><h3>Which is heavier?</h3><span class="where">Elements shelf</span></div>
+<p class="how">Two tiles on a balance, symbol and name only. The child picks, the scale tips, the masses appear. If the lower-numbered one wins: <span class="q">"Surprise! It has fewer protons, but more neutrons."</span> Explorer rounds include Ar and K, Co and Ni, Te and I, Th and Pa.</p>
+<dl class="sum">
+<div><dt>Tests</dt><dd>Later in the table means heavier (understand, relationships). The explorer reversals are misconception-busting done right: set up the rule, then break it with a reason.</dd></div>
+<div><dt>Can be gamed? <span class="verdict part">guess</span></dt><dd>A 50% guess wins a star. A child with the rule "later is heavier" wins without knowing why.</dd></div>
+<div><dt>Feedback</dt><dd>Good. The scale, the numbers and the surprise line explain. "Look at the scale!" points to the evidence.</dd></div>
+<div><dt>Age fit</dt><dd>6 to 8 play by intuition; the picture carries it. Reversals suit 9 to 11.</dd></div>
+</dl>
+<div class="imp">
+<div class="kid"><h4>Kid</h4><ul>
+<li>On explorer rounds, pick a reason before the reveal: more protons, later in the table, or a guess. <span class="sz">S</span></li>
+<li>Confidence tap; a bigger explanation when sure and wrong. <span class="sz">S</span></li>
+</ul></div>
+<div class="adult"><h4>Grown-up</h4><ul>
+<li>A good Duel kind: same pair for both, the adult says the reason aloud before the scale tips. <span class="sz">S</span></li>
+</ul></div>
+</div>
+</article>
+
+<article class="game" id="g-build">
+<div class="head"><h3>Build an atom</h3><span class="where">Elements shelf</span></div>
+<p class="how"><span class="q">"Build this atom: Carbon"</span>. The name changes with the proton count. Messages walk the steps: <span class="q">"Too many protons."</span>, <span class="q">"Now make the electrons equal the protons."</span>, <span class="q">"the most common atom of this element has 6"</span> neutrons.</p>
+<dl class="sum">
+<div><dt>Tests</dt><dd>A guided worked procedure more than a test. Watching the name change as protons are added teaches the key idea: protons decide the element.</dd></div>
+<div><dt>Can be gamed? <span class="verdict yes">yes</span></dt><dd>Click + until the name matches, then follow the text. The neutron count is given. Fine as a first build, not as the only form.</dd></div>
+<div><dt>Feedback</dt><dd>Specific and step by step. Never asks for a prediction.</dd></div>
+<div><dt>Age fit</dt><dd>Good for 8 to 11. For 6 to 7 the protons step alone is enough.</dd></div>
+</dl>
+<div class="imp">
+<div class="kid"><h4>Kid</h4><ul>
+<li>Fade the steps: hide the neutron number later, and ask "One more proton. What will it become?" before the tap. <span class="sz">S–M</span></li>
+<li>Reverse round: an atom picture, "Which element is it?". <span class="sz">S</span></li>
+</ul></div>
+<div class="adult"><h4>Grown-up</h4><ul>
+<li>Ask-me card: "What changes if we add a neutron? A proton?" <span class="sz">S</span></li>
+</ul></div>
+</div>
+</article>
+
+<article class="game" id="g-mol">
+<div class="head"><h3>Build a molecule</h3><span class="where">Elements shelf</span></div>
+<p class="how"><span class="q">"Make: Water"</span>, a short text, and a palette of the needed atoms plus distractors. <span class="q">"Oops, too much oxygen!"</span> when over. "Show formula" reveals <span class="q">"H₂O = 2 H + 1 O"</span>.</p>
+<dl class="sum">
+<div><dt>Tests</dt><dd>Recall of composition (remember, facts) when the formula is hidden; copying when shown.</dd></div>
+<div><dt>Can be gamed? <span class="verdict yes">yes</span></dt><dd>Show the formula and copy it, for the same 2 stars. "Too much" also tells you when to stop.</dd></div>
+<div><dt>Feedback</dt><dd>"Too much" only. Nothing for too few.</dd></div>
+<div><dt>Age fit</dt><dd>8 to 11. For 6 to 7, water, carbon dioxide and oxygen are enough.</dd></div>
+</dl>
+<div class="imp">
+<div class="kid"><h4>Kid</h4><ul>
+<li>2 stars without the formula, 1 with it. <span class="sz">S</span></li>
+<li>Count the atoms on the finished molecule, linked to A9. <span class="sz">S</span></li>
+</ul></div>
+<div class="adult"><h4>Grown-up</h4><ul>
+<li>The formula goes to the adult as a hint to give in words. <span class="sz">S</span></li>
+</ul></div>
+</div>
+</article>
+
+<article class="game" id="g-lab">
+<div class="head"><h3>Lab and Find it at home</h3><span class="where">Elements shelf</span></div>
+<p class="how">The Lab is free mixing with a discovery collection and hints. Find it at home lists six household things with their elements and a "Found it!" button.</p>
+<dl class="sum">
+<div><dt>Tests</dt><dd>Exploration and transfer to daily life. Neither is a test, and neither should become one. The Lab's science issues are F12, F13 and A9 in the change plan.</dd></div>
+<div><dt>Can be gamed? <span class="verdict no">n/a</span></dt><dd>Honour system and free play. Right for this age.</dd></div>
+<div><dt>Feedback</dt><dd>A description of each new molecule. No prediction step.</dd></div>
+<div><dt>Age fit</dt><dd>All ages.</dd></div>
+</dl>
+<div class="imp">
+<div class="kid"><h4>Kid</h4><ul>
+<li>When the tray is one atom away: "What do you think it will make?" with three names. <span class="sz">S</span></li>
+</ul></div>
+<div class="adult"><h4>Grown-up</h4><ul>
+<li>Home hunt as a co-play card: the adult points at an object, the child names an element in it. <span class="sz">S</span></li>
+<li>After a Lab discovery, one question to ask: "Is water made of hydrogen gas and oxygen gas?" <span class="sz">S</span></li>
+</ul></div>
+</div>
+</article>
+
+<p class="group">Puzzles</p>
+
+<article class="game" id="g-cross">
+<div class="head"><h3>Crossword</h3><span class="where">Puzzles</span></div>
+<p class="how">A small grid from the app's words. Each clue starts hardest (<span class="q">"Used for: …"</span> or a fact with the name masked) and has three hints, ending with the first and last letters. Letters come from a bank. Wrong letters turn red and are removed; right ones stay.</p>
+<dl class="sum">
+<div><dt>Tests</dt><dd>Recall from a clue (remember, facts and functions). The cue ladder is well designed: meaning first, spelling last.</dd></div>
+<div><dt>Can be gamed? <span class="verdict yes">yes</span></dt><dd>The bank is the word's own letters plus two. Right letters stay and wrong ones go, so any word falls to trial. Misses cost nothing.</dd></div>
+<div><dt>Feedback</dt><dd>Per letter: clear, but it rewards elimination.</dd></div>
+<div><dt>Age fit</dt><dd>8 to 11. Clues are long for 6 to 7 even with read-along.</dd></div>
+</dl>
+<div class="imp">
+<div class="kid"><h4>Kid</h4><ul>
+<li>Wrong full-word checks cost a star. <span class="sz">S</span></li>
+<li>A bank of 8 to 10 letters for explorers. <span class="sz">S</span></li>
+<li>After solving, show the clue again with the word filled in. <span class="sz">S</span></li>
+</ul></div>
+<div class="adult"><h4>Grown-up</h4><ul>
+<li>"Read me the clue": the adult reads, the child answers aloud before typing. <span class="sz">S</span></li>
+</ul></div>
+</div>
+</article>
+
+<article class="game" id="g-rebus">
+<div class="head"><h3>Rebus</h3><span class="where">Puzzles</span></div>
+<p class="how">First or last letters of pictures spell a word from the app. Hints: <span class="q">"It is a planet."</span>, the picture names, then the marked letter.</p>
+<dl class="sum">
+<div><dt>Tests</dt><dd>Phonics and spelling. The science is only the final word and the category.</dd></div>
+<div><dt>Can be gamed? <span class="verdict no">n/a</span></dt><dd>It is a word game, and a fine one for 6 to 8 readers.</dd></div>
+<div><dt>Feedback</dt><dd>Letters cleared on a wrong word.</dd></div>
+<div><dt>Age fit</dt><dd>6 to 9.</dd></div>
+</dl>
+<div class="imp">
+<div class="kid"><h4>Kid</h4><ul>
+<li>After solving, one science question about the word: "Mars is the … planet from the Sun?" <span class="sz">S</span></li>
+</ul></div>
+<div class="adult"><h4>Grown-up</h4><ul>
+<li>None needed beyond reading the pictures together.</li>
+</ul></div>
+</div>
+</article>
+
+<p class="group">Cells and body</p>
+
+<article class="game" id="g-cfind">
+<div class="head"><h3>Cells: Find it!</h3><span class="where">Cells</span></div>
+<p class="how"><span class="q">"Find this part:"</span> on the unlabelled cell. A wrong tap: <span class="q">"That is: Golgi body. Try again!"</span>. A right tap: <span class="q">"Yes! Great reading!"</span> and 1 star, however many misses came first.</p>
+<dl class="sum">
+<div><dt>Tests</dt><dd>Location and look (remember, labels). Real visual recall; naming the wrong part is a small lesson.</dd></div>
+<div><dt>Can be gamed? <span class="verdict yes">yes</span></dt><dd>Tap through the 10 parts. Misses are counted but never used.</dd></div>
+<div><dt>Feedback</dt><dd>Names the wrong part, says nothing about the right one, though the Duel has look clues for each part.</dd></div>
+<div><dt>Age fit</dt><dd>Twelve organelles is too many for 6 to 11 (cells research, L4). Six are enough for 6 to 8.</dd></div>
+</dl>
+<div class="imp">
+<div class="kid"><h4>Kid</h4><ul>
+<li>Find by job: "Find the part that makes food from sunlight." <span class="sz">S</span></li>
+<li>On a miss, the look clue ("A big round ball that keeps the DNA"); after two, light the answer and re-ask later. <span class="sz">S</span></li>
+<li>1 star for first try only, or a streak. <span class="sz">S</span></li>
+<li>Hide explorer parts for younger children (L7). <span class="sz">M</span></li>
+</ul></div>
+<div class="adult"><h4>Grown-up</h4><ul>
+<li>"Point and tell": the adult taps a part, the child says its job, the app reads the job to check. <span class="sz">S</span></li>
+</ul></div>
+</div>
+</article>
+
+<article class="game" id="g-csort">
+<div class="head"><h3>Cells: Plant or animal?</h3><span class="where">Cells</span></div>
+<p class="how"><span class="q">"Where is it found?"</span> Plant, Animal or Both. One try; a miss shows the right bin and <span class="q">"Not quite: Only in plant cells."</span> Answers now come from the comparison table, so the lysosome bug (F1) is fixed.</p>
+<dl class="sum">
+<div><dt>Tests</dt><dd>One fact per part (remember).</dd></div>
+<div><dt>Can be gamed? <span class="verdict yes">yes</span></dt><dd>"Both" is right for 9 of the 12 parts: always tapping it scores 75%.</dd></div>
+<div><dt>Feedback</dt><dd>The bin without the reason, and the reason is the interesting part.</dd></div>
+<div><dt>Age fit</dt><dd>9 to 11.</dd></div>
+</dl>
+<div class="imp">
+<div class="kid"><h4>Kid</h4><ul>
+<li>A reason on every answer: "Only plants: a stiff wall helps a plant stand up." <span class="sz">S</span></li>
+<li>Balance the pool so "Both" is right about a third of the time; add "Is it made of cells?" (A10). <span class="sz">S–M</span></li>
+</ul></div>
+<div class="adult"><h4>Grown-up</h4><ul>
+<li>Talk question after a round: "Which part would a plant miss most?" <span class="sz">S</span></li>
+</ul></div>
+</div>
+</article>
+
+<article class="game" id="g-bfind">
+<div class="head"><h3>Body: Find it!</h3><span class="where">Body</span></div>
+<p class="how"><span class="q">"Find: Liver"</span> on the unlabelled body. A miss: <span class="q">"That is: Stomach. Try again!"</span>. Right gives 1 star, with no count of misses.</p>
+<dl class="sum">
+<div><dt>Tests</dt><dd>Organ location (remember, labels). The body research names this exact problem: location is what children know by 7 to 8, and it doesn't predict understanding.</dd></div>
+<div><dt>Can be gamed? <span class="verdict yes">yes</span></dt><dd>Tap until right.</dd></div>
+<div><dt>Feedback</dt><dd>Names the wrong organ, nothing about the right one.</dd></div>
+<div><dt>Age fit</dt><dd>6 to 8 as is; 9 to 11 need jobs and chains.</dd></div>
+</dl>
+<div class="imp">
+<div class="kid"><h4>Kid</h4><ul>
+<li>Find by clue and by job, using the Duel clues ("It growls when you are hungry.") and A13. <span class="sz">S</span></li>
+<li>Chain round: tap the parts food passes through, in order. <span class="sz">M</span></li>
+<li>Pay first tries. <span class="sz">S</span></li>
+</ul></div>
+<div class="adult"><h4>Grown-up</h4><ul>
+<li>"Trace it on me": the adult traces the path of food or air on the child's body while the app names each part. <span class="sz">S</span></li>
+</ul></div>
+</div>
+</article>
+
+<p class="group">Matter and space</p>
+
+<article class="game" id="g-sort">
+<div class="head"><h3>Matter: Sort it!</h3><span class="where">Matter</span></div>
+<p class="how"><span class="q">"Solid, liquid or gas?"</span> for one of nine words: ice, stone, spoon, water, milk, juice, air, water vapour, air in a balloon. A miss shows only the right bin's name.</p>
+<dl class="sum">
+<div><dt>Tests</dt><dd>The prototypes children already hold. The useful items are the awkward ones (sand, sponge, honey, toothpaste) with a reason (A14).</dd></div>
+<div><dt>Can be gamed? <span class="verdict part">not needed</span></dt><dd>The items are easy and repeat fast from a pool of nine.</dd></div>
+<div><dt>Feedback</dt><dd>No reason.</dd></div>
+<div><dt>Age fit</dt><dd>6 to 7 as is; too easy after that.</dd></div>
+</dl>
+<div class="imp">
+<div class="kid"><h4>Kid</h4><ul>
+<li>Awkward items, each with a reason: "Sand is a solid: each grain keeps its shape." <span class="sz">S</span></li>
+<li>"How do you know?" with picture choices: keeps its shape, takes the cup's shape, spreads everywhere. <span class="sz">S</span></li>
+</ul></div>
+<div class="adult"><h4>Grown-up</h4><ul>
+<li>Kitchen card: "Find something that pours but is a solid." <span class="sz">S</span></li>
+</ul></div>
+</div>
+</article>
+
+<article class="game" id="g-exp">
+<div class="head"><h3>Matter: Experiments</h3><span class="where">Matter · 8 items</span></div>
+<p class="how"><span class="q">"Ice in a closed bag sits on a scale. The ice melts. What will the scale show?"</span> More, The same, Less. The scene plays, then the result, the why, and a view of the molecules before and after. Right 2 stars, wrong 1.</p>
+<dl class="sum">
+<div><dt>Tests</dt><dd>Prediction from a model, then explanation (understand to apply, misconception-busting). This is predict, observe, explain, the format the research recommends most.</dd></div>
+<div><dt>Can be gamed? <span class="verdict part">a little</span></dt><dd>The middle option is right in 5 of 8. Replaying a seen experiment pays again.</dd></div>
+<div><dt>Feedback</dt><dd>Strong: result, reason, particle picture. But the child never says why; the explain step is shown, not asked.</dd></div>
+<div><dt>Age fit</dt><dd>Excellent for 7 to 11. About 20 words per question; read-along helps.</dd></div>
+</dl>
+<div class="imp">
+<div class="kid"><h4>Kid</h4><ul>
+<li>A reason tier before the reveal, one reason being the misconception ("Water is lighter than ice"). <span class="sz">M</span></li>
+<li>Confidence tap; a bigger reveal for sure-and-wrong. <span class="sz">S</span></li>
+<li>Shuffle options; stars once per experiment. <span class="sz">S</span></li>
+<li>Experiments for other topics (A3, A8). <span class="sz">M each</span></li>
+</ul></div>
+<div class="adult"><h4>Grown-up</h4><ul>
+<li>Shared prediction: both pick before the reveal, the app shows both, then a "Say why" card each. <span class="sz">S</span></li>
+<li>A safe "try it at home" line (the cold glass, the jars). <span class="sz">S</span></li>
+</ul></div>
+</div>
+</article>
+
+<article class="game" id="g-who">
+<div class="head"><h3>Matter: Who is right?</h3><span class="where">Matter · 7 items</span></div>
+<p class="how"><span class="q">"A puddle on the pavement has dried up. Where did the water go?"</span> Cat: <span class="q">"It soaked into the pavement."</span> Dog: <span class="q">"It turned into invisible vapour and went into the air."</span> Rabbit: <span class="q">"It just disappeared."</span> Right 2 stars, wrong 1, then a why.</p>
+<dl class="sum">
+<div><dt>Tests</dt><dd>Recognising the scientific idea among real rival ideas (understand, misconception-busting). Concept cartoons at their best.</dd></div>
+<div><dt>Can be gamed? <span class="verdict yes">yes</span></dt><dd>The order is fixed and the cat is never right. The right answer is the longest in 6 of 7 cards and the one that says "molecules" or "vapour".</dd></div>
+<div><dt>Feedback</dt><dd>A good why, aimed at the misconception.</dd></div>
+<div><dt>Age fit</dt><dd>Very good for 7 to 11.</dd></div>
+</dl>
+<div class="imp">
+<div class="kid"><h4>Kid</h4><ul>
+<li>Shuffle speakers; make wrong answers as long and sure as the right one. <span class="sz">S</span></li>
+<li>"Why is the cat wrong?" with two reasons to pick. <span class="sz">S</span></li>
+<li>Confidence tap. <span class="sz">S</span></li>
+<li>Cartoons for space, atoms, cells, body (A3, A8). <span class="sz">M</span></li>
+</ul></div>
+<div class="adult"><h4>Grown-up</h4><ul>
+<li>"Pick your friend": each player picks, and if they disagree each must convince the other before the reveal. The most promising grown-up mode in the app. <span class="sz">M</span></li>
+</ul></div>
+</div>
+</article>
+
+<article class="game" id="g-order">
+<div class="head"><h3>Space: In order!</h3><span class="where">Space</span></div>
+<p class="how"><span class="q">"Tap the planets in order, starting next to the Sun."</span> The buttons are alphabetical, but the picture above them is the planet row: all eight in order, labelled and tappable. A miss: <span class="q">"Not that one. Which planet comes next?"</span>. Three stars at the end.</p>
+<dl class="sum">
+<div><dt>Tests</dt><dd>Nothing, as built: the answer is on screen.</dd></div>
+<div><dt>Can be gamed? <span class="verdict yes">yes</span></dt><dd>Tap the picture left to right.</dd></div>
+<div><dt>Feedback</dt><dd>No information on a miss.</dd></div>
+<div><dt>Age fit</dt><dd>Planet order suits 7 to 11; sizes and "closer or farther" pairs suit 6 to 7.</dd></div>
+</dl>
+<div class="imp">
+<div class="kid"><h4>Kid</h4><ul>
+<li>Draw the Sun and eight empty slots; fill each as the child names it. No labels, no taps on the picture. <span class="sz">S</span></li>
+<li>Explain misses: "Mars is fourth. Which rocky planet comes before it?" <span class="sz">S</span></li>
+<li>3 stars only with no misses; add a sizes variant. <span class="sz">S</span></li>
+</ul></div>
+<div class="adult"><h4>Grown-up</h4><ul>
+<li>Make up a planet sentence together; the app keeps it. <span class="sz">S</span></li>
+</ul></div>
+</div>
+</article>
+</section>
+
+<section aria-labelledby="duel"><h2 id="duel">The Duel</h2>
+<p>Two players race through 10 rounds on one screen (side by side, or face to face with one half upside down) or on two devices. Each round is about one item, with a different question for each player. The grown-up's buttons unlock after a head start (0, 3 or 6 seconds, default 3). A wrong answer locks that player for the round. The first right answer ends the round, the right option lights up, and 1.8 seconds later the next round starts. The loser sees <span class="q">"Too slow this time"</span>. On one device only the child's wins earn stars.</p>
+<div class="tablebox duel"><table>
+<thead><tr><th>Kind</th><th>Child sees and picks</th><th>Grown-up sees and picks</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Elements</td><td>"Find:" + a name (1 to 36); 4 tiles with symbol and name</td><td>"What is the number of this element?" + a name (1 to 92); 6 consecutive numbers</td><td>Child: word matching. Adult: trivia, close to a 1 in 6 guess.</td></tr>
+<tr><td>Molecules</td><td>a clue ("We breathe it out, and plants take it in."); 4 names</td><td>the same clue; 6 formulas</td><td>Both meaningful. Adult distractors are random, often obviously wrong.</td></tr>
+<tr><td>Body</td><td>a clue ("It growls when you are hungry."); 4 organ names</td><td>the organ's name; 4 jobs</td><td>Child: good inference. Adult: easier than the child's task. Answer leak.</td></tr>
+<tr><td>Cells</td><td>a clue ("A big round ball that keeps the DNA."); 4 part names</td><td>the part's name; 4 jobs</td><td>Fair for both. Answer leak.</td></tr>
+</tbody></table></div>
+<dl class="sum">
+<div><dt>Tests</dt><dd>The child's clue rounds (Molecules, Body, Cells) are the best item type in the Duel: read a description, infer the thing. Elements is pure word matching. The grown-up side is either trivia (atomic numbers) or easier than the child's (organ jobs).</dd></div>
+<div><dt>Can be gamed? <span class="verdict yes">yes</span></dt><dd>On one screen, in Body and Cells the grown-up's half shows the part's name in big letters, and that name is the child's answer. Side by side it is upright; face to face an older child can still read it.</dd></div>
+<div><dt>Feedback</dt><dd>The right option lit for 1.8 seconds. Nothing says why. "Too slow this time" is a comparison, not information.</dd></div>
+<div><dt>Fit and co-play</dt><dd>The race rewards reading speed. The grown-up never models thinking: there is no moment to explain, predict or ask. Co-play research recommends different roles, a shared goal and light cues for the adult.</dd></div>
+</dl>
+<div class="imp">
+<div class="kid"><h4>Kid</h4><ul>
+<li>Elements: symbols only on the tiles for readers, or a clue prompt ("It's in nails and frying pans"). <span class="sz">S</span></li>
+<li>A 3-second card after each round: clue, answer, job or formula, read aloud. <span class="sz">S</span></li>
+<li>Replace "Too slow this time" with the fact. <span class="sz">S</span></li>
+<li>Child pool set by the age setting: everyday organs and cell parts for 6 to 8. <span class="sz">S</span></li>
+</ul></div>
+<div class="adult"><h4>Grown-up</h4><ul>
+<li>Remove the leak: give the adult the clue or a picture, not the name. <span class="sz">S</span></li>
+<li>Questions that need reasoning: heavier of a close pair, metal or gas, outer electrons; formulas that share atoms with the answer; near-miss jobs (liver and kidneys for "cleans the blood"). <span class="sz">S</span></li>
+<li>"Say why" rule: the adult explains before tapping, the child awards a reason star. <span class="sz">S</span></li>
+<li>Team mode: one question, a hint card only the adult sees, the team scores when the child answers. <span class="sz">M</span></li>
+<li>Cartoon duel: both pick a speaker, both explain, then the reveal; points for changing your mind for a good reason. <span class="sz">M</span></li>
+</ul></div>
+</div>
+<p class="note">The grown-ups report also belongs to the adult side. Today it shows stickers, stars, Find-it accuracy and "tricky names" for elements only. It should list misconceptions picked in every game, what is due for review, and one home activity each (M).</p>
+</section>
+
+<section aria-labelledby="findings"><h2 id="findings">Findings across games</h2>
+<ol class="lessons">
+<li><strong>The answer is often on the screen or in the pattern.</strong>In order! draws it, Who is right? signals it by length and position, the Crossword bank narrows it to an anagram, and Plant or animal? is 75% "Both". Wrong options teach only when they are plausible (Little &amp; Bjork 2015), and are best when they are real misconceptions (Sadler 1998; the AAAS item bank).</li>
+<li><strong>Persistence is paid like knowledge.</strong>Retry-until-right is fine for a 6-year-old if the reward shows the difference. Pay first tries; after two misses show the answer and bring the item back later. Shute (2008) warns against hints that always end in the answer.</li>
+<li><strong>Feedback marks, it rarely explains.</strong>Elaborated feedback that says why beats right or wrong (Shute 2008; Hattie &amp; Timperley 2007), and it stops children remembering the wrong option (Butler &amp; Roediger 2008). The app already has the explanations; most games don't show them after a miss.</li>
+<li><strong>Praise is about the child, often about the wrong skill.</strong>"Great reading!" appears in games where nothing was read. Self-level praise is the least effective kind, and stickers carry little task information (Hattie &amp; Timperley 2007). Keep the stars; put the fact next to them.</li>
+<li><strong>Labels and places dominate.</strong>All three find games test location. Functions, chains and causes, which the research flags, live in the texts and two Matter modes, not in the games children repeat most.</li>
+<li><strong>No retrieval schedule.</strong>Practice testing and spacing are the two techniques rated high utility (Dunlosky et al. 2013). Spacing helped 5 to 7-year-olds generalise science ideas (Vlach &amp; Sandhofer 2012). The app quizzes, but never spaces or mixes.</li>
+<li><strong>The grown-up side is a race, not a conversation.</strong>The Duel is the only adult mode, and its adult questions are trivia or easier than the child's. Productive joint media engagement needs different roles, a shared goal and light cues for the adult (Takeuchi &amp; Stevens 2011).</li>
+<li><strong>The best formats are the smallest.</strong>Experiments and Who is right? have 15 items, all in Matter. Every other topic has documented rival ideas ready to become cartoons.</li>
+</ol>
+</section>
+
+<section aria-labelledby="plan"><h2 id="plan">What to do, in order</h2>
+<div class="filters" role="group" aria-label="Show changes for">
+<span class="lab">Show:</span>
+<button type="button" data-s="any" aria-pressed="true">All</button>
+<button type="button" data-s="kid" aria-pressed="false">Kid</button>
+<button type="button" data-s="adult" aria-pressed="false">Grown-up</button>
+</div>
+
+<div class="pri fix"><h3>Fix now</h3><ul>
+<li data-s="kid"><b>FK1</b><span>In order!: empty orbit slots, no labels or taps on the picture; explain misses; 3 stars only without misses.</span><span class="tags"><span class="chip kid">Kid</span><span class="chip">S</span></span></li>
+<li data-s="kid"><b>FK2</b><span>Who is right?: shuffle speakers; wrong answers as long and sure as the right one.</span><span class="tags"><span class="chip kid">Kid</span><span class="chip">S</span></span></li>
+<li data-s="kid"><b>FK3</b><span>Pay first tries in Cells and Body Find it!; after two misses light the answer and re-ask later.</span><span class="tags"><span class="chip kid">Kid</span><span class="chip">S</span></span></li>
+<li data-s="kid"><b>FK4</b><span>One sentence of why on every wrong answer: find games, Plant or animal?, Sort it!, Elements quiz.</span><span class="tags"><span class="chip kid">Kid</span><span class="chip">S</span></span></li>
+<li data-s="kid"><b>FK5</b><span>Task feedback instead of "Great reading!".</span><span class="tags"><span class="chip kid">Kid</span><span class="chip">S</span></span></li>
+<li data-s="kid"><b>FK6</b><span>Elements quiz hint 2: show the numbers it asks the child to find.</span><span class="tags"><span class="chip kid">Kid</span><span class="chip">S</span></span></li>
+<li data-s="kid"><b>FK7</b><span>Crossword: misses cost a star; restate the clue after solving.</span><span class="tags"><span class="chip kid">Kid</span><span class="chip">S</span></span></li>
+<li data-s="kid"><b>FK8</b><span>Build a molecule: fewer stars with "Show formula".</span><span class="tags"><span class="chip kid">Kid</span><span class="chip">S</span></span></li>
+<li data-s="kid"><b>FK9</b><span>Experiments: shuffle options; stars once per experiment.</span><span class="tags"><span class="chip kid">Kid</span><span class="chip">S</span></span></li>
+<li data-s="adult"><b>FA1</b><span>Duel: remove the Body and Cells answer leak on one screen.</span><span class="tags"><span class="chip adult">Grown-up</span><span class="chip">S</span></span></li>
+<li data-s="adult"><b>FA2</b><span>Duel: adult questions that need reasoning, with competitive wrong options.</span><span class="tags"><span class="chip adult">Grown-up</span><span class="chip">S</span></span></li>
+<li data-s="kid adult"><b>FA3</b><span>Duel: a 3-second why card after each round; the fact instead of "Too slow this time".</span><span class="tags"><span class="chip both">Both</span><span class="chip">S</span></span></li>
+</ul></div>
+
+<div class="pri next"><h3>Add next</h3><ul>
+<li data-s="kid"><b>AK1</b><span>Confidence tap in Experiments, Who is right?, Which is heavier?; bigger reveal for sure-and-wrong.</span><span class="tags"><span class="chip kid">Kid</span><span class="chip">S</span></span></li>
+<li data-s="kid"><b>AK2</b><span>A "why" tier in Experiments and Who is right?, with a misconception among the reasons.</span><span class="tags"><span class="chip kid">Kid</span><span class="chip">M</span></span></li>
+<li data-s="kid"><b>AK3</b><span>Find by job and by clue in Cells and Body; a food and air chain round (A13).</span><span class="tags"><span class="chip kid">Kid</span><span class="chip">M</span></span></li>
+<li data-s="kid"><b>AK4</b><span>Review round: 5 questions from all games, missed and old items, due after 1, 3 and 7 days.</span><span class="tags"><span class="chip kid">Kid</span><span class="chip">M</span></span></li>
+<li data-s="kid"><b>AK5</b><span>"Science mix": a round that interleaves topics.</span><span class="tags"><span class="chip kid">Kid</span><span class="chip">S</span></span></li>
+<li data-s="kid"><b>AK6</b><span>Cartoons and experiments for Space, Atoms, Cells, Body (A3, A8).</span><span class="tags"><span class="chip kid">Kid</span><span class="chip">M each</span></span></li>
+<li data-s="kid"><b>AK7</b><span>Harder Sort it! items with reasons (A14); "Is it made of cells?" (A10).</span><span class="tags"><span class="chip kid">Kid</span><span class="chip">M</span></span></li>
+<li data-s="kid"><b>AK8</b><span>Fade Build an atom: hide the neutron number; predict before the last proton.</span><span class="tags"><span class="chip kid">Kid</span><span class="chip">S</span></span></li>
+<li data-s="adult"><b>AA1</b><span>Duel team mode: shared question, hint card for the adult, team scores when the child answers.</span><span class="tags"><span class="chip adult">Grown-up</span><span class="chip">M</span></span></li>
+<li data-s="adult"><b>AA2</b><span>"Say why" rule: the adult explains before tapping; the child awards a reason star.</span><span class="tags"><span class="chip adult">Grown-up</span><span class="chip">S</span></span></li>
+<li data-s="adult"><b>AA3</b><span>Shared predictions in Experiments and Who is right?, then a "Say why" card each.</span><span class="tags"><span class="chip adult">Grown-up</span><span class="chip">S</span></span></li>
+<li data-s="adult"><b>AA4</b><span>Talk cards: one question per game, with what a good answer contains.</span><span class="tags"><span class="chip adult">Grown-up</span><span class="chip">S</span></span></li>
+<li data-s="adult"><b>AA5</b><span>Grown-ups report: misconceptions picked, items due, a home activity each.</span><span class="tags"><span class="chip adult">Grown-up</span><span class="chip">M</span></span></li>
+</ul></div>
+
+<div class="pri later"><h3>Later</h3><ul>
+<li data-s="kid"><b>LK1</b><span>Item memory across all games (Leitner boxes), driving every game's pool.</span><span class="tags"><span class="chip kid">Kid</span><span class="chip">L</span></span></li>
+<li data-s="kid"><b>LK2</b><span>Age setting (L7): item pools, picture and audio prompts for 6 to 8, explorer parts hidden.</span><span class="tags"><span class="chip kid">Kid</span><span class="chip">L</span></span></li>
+<li data-s="kid adult"><b>LK3</b><span>The child records a 20-second explanation after an experiment; the grown-up listens.</span><span class="tags"><span class="chip both">Both</span><span class="chip">M</span></span></li>
+<li data-s="adult"><b>LA1</b><span>Cartoon duel: pick, explain, reveal; points for changing your mind for a good reason.</span><span class="tags"><span class="chip adult">Grown-up</span><span class="chip">M</span></span></li>
+<li data-s="adult"><b>LA2</b><span>Two-device team mode, with the adult's hint cards on their device only.</span><span class="tags"><span class="chip adult">Grown-up</span><span class="chip">M</span></span></li>
+</ul></div>
+</section>
+
+<section aria-labelledby="ages"><h2 id="ages">Ages</h2>
+<dl class="research">
+<dt>6 to 8</dt><dd>Prompts should be heard as well as read: Duel clues and cartoons need read-along by default. Test what fits: whole objects and comparisons, organs and their jobs, everyday cell parts, planet order and sizes, solid and liquid by behaviour. Retry-until-right is fine if the answer is shown after two misses. Leave out 118 symbols and five extra organelles.</dd>
+<dt>9 to 11</dt><dd>Ready for two-tier items (answer and reason), confidence taps, counting rows in the table, isotope reversals and chains. Also test-wise, so the shortcuts matter more for them.</dd>
+<dt>Grown-ups</dt><dd>Need questions that are hard in a way that shows thinking (reasons, near misses, predictions), and a cue to talk, because useful talk often doesn't happen by itself.</dd>
+</dl>
+</section>
+
+<section aria-labelledby="research"><h2 id="research">What the research says, and for whom</h2>
+<dl class="research">
+<dt>Retrieval practice</dt><dd>Testing beats restudy for long-term retention (Roediger &amp; Karpicke 2006, college students). Practice testing and spaced practice are the two techniques rated high utility (Dunlosky et al. 2013). Elementary children show retrieval benefits when first retrieval succeeds (Karpicke, Blunt &amp; Smith 2016). Keep early success high and give feedback.</dd>
+<dt>Spacing and interleaving</dt><dd>Spacing helped 5 to 7-year-olds generalise science concepts (Vlach &amp; Sandhofer 2012). Interleaving helped seventh graders in maths (Rohrer, Dedrick &amp; Stershic 2015); evidence for younger children in science is thinner, so the mixed round is a good bet, not a proven one.</dd>
+<dt>Feedback</dt><dd>Task and process feedback works; self-level praise is least effective; stickers carry little information (Hattie &amp; Timperley 2007). Give elaborated feedback in small units, avoid normative comparisons, praise sparingly, give feedback after an attempt, avoid hints that always end in the answer, and be more directive with novices (Shute 2008). Over a third of feedback interventions lowered performance, mostly when they drew attention to the self (Kluger &amp; DeNisi 1996). Mostly older learners.</dd>
+<dt>Multiple-choice design</dt><dd>Feedback removes the harm of reading wrong options (Butler &amp; Roediger 2008). Plausible wrong options help learning (Little &amp; Bjork 2015). Both with college students. Misconception distractors show where each learner is (Sadler 1998, grades 8 to 12); the AAAS item bank, now at BSCS, is the main public source.</dd>
+<dt>Confidence</dt><dd>High-confidence errors are corrected more readily after feedback, with adults and with children (Metcalfe &amp; Finn 2011, 2012).</dd>
+<dt>Predict, observe, explain; concept cartoons</dt><dd>POE surfaces children's ideas (White &amp; Gunstone 1992). Concept cartoons were evaluated in primary and secondary classes (Keogh &amp; Naylor 1999). The misconception files in this folder give the topic evidence for 6 to 11.</dd>
+<dt>Worked examples</dt><dd>Studying examples, then fading them, helps novices (Renkl 2014, mostly older learners). Build an atom has the first half.</dd>
+<dt>Co-play</dt><dd>Takeuchi &amp; Stevens (2011) describe productive joint media engagement (mutual engagement, dialogic inquiry, co-creation, boundary crossing, intention to develop, focus on content not control) and design principles including differentiation of roles, scaffolds for the adult, and partners who "work toward a common goal together". They also cite work suggesting young children have little sense of competition, which argues for a team option next to the race. The evidence is case studies.</dd>
+</dl>
+</section>
+
+<section aria-labelledby="sources"><h2 id="sources">Sources and how each was checked</h2>
+<ul class="src">
+<li>Roediger &amp; Karpicke (2006). Test-enhanced learning. <i>Psychological Science</i> 17(3). <a href="https://pubmed.ncbi.nlm.nih.gov/16507066/">PubMed 16507066</a><span class="how">Abstract and design read.</span></li>
+<li>Dunlosky, Rawson, Marsh, Nathan &amp; Willingham (2013). Improving students' learning with effective learning techniques. <i>PSPI</i> 14(1). <a href="https://doi.org/10.1177/1529100612453266">doi</a> · <a href="https://www.aft.org/ae/fall2013/dunlosky">AFT summary</a><span class="how">Abstract listing and the author's summary.</span></li>
+<li>Hattie &amp; Timperley (2007). The power of feedback. <i>Review of Educational Research</i> 77(1). <a href="https://www.uky.edu/~gmswan3/575/Hattie_Timperly_2007.pdf">PDF</a><span class="how">Full text read for the four levels, praise and rewards.</span></li>
+<li>Shute (2008). Focus on formative feedback. <i>Review of Educational Research</i> 78(1). <a href="https://myweb.fsu.edu/vshute/pdf/shute%202008_b.pdf">PDF</a><span class="how">Tables 2 to 5 read in full.</span></li>
+<li>Kluger &amp; DeNisi (1996). The effects of feedback interventions on performance. <i>Psychological Bulletin</i> 119(2). <a href="https://pluto.huji.ac.il/%7Emskluger/files/Download/Kluger%20&amp;%20%20DeNisi%20abstract.doc">Abstract</a><span class="how">Abstract via search excerpts.</span></li>
+<li>Takeuchi &amp; Stevens (2011). <i>The New Coviewing</i>. Joan Ganz Cooney Center. <a href="https://joanganzcooneycenter.org/?p=5755">Report page</a> · <a href="https://joanganzcooneycenter.org/wp-content/uploads/2014/03/JGC_CoViewing_iPadPrint.pdf">PDF</a><span class="how">Full text read for the JME features and design principles.</span></li>
+<li>Butler &amp; Roediger (2008). Feedback enhances the positive effects and reduces the negative effects of multiple-choice testing. <i>Memory &amp; Cognition</i> 36(3). <a href="https://pubmed.ncbi.nlm.nih.gov/18491500/">PubMed 18491500</a><span class="how">Abstract.</span></li>
+<li>Little &amp; Bjork (2015). Optimizing multiple-choice tests as tools for learning. <i>Memory &amp; Cognition</i> 43(1). <a href="https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2017/01/LittleBjorkMC2014.pdf">PDF</a><span class="how">Abstract and a citing paper.</span></li>
+<li>Sadler (1998). Psychometric models of student conceptions in science. <i>JRST</i> 35(3). <a href="https://users.nber.org/~sewp/events/2004.05.28/Sadler_PsychometricModels.pdf">PDF</a><span class="how">Abstract and summaries.</span></li>
+<li>AAAS Project 2061 Science Assessment, now at BSCS. <a href="https://www.aaas.org/news/aaas-testing-web-site-probes-students-misconceptions-about-science">AAAS release</a> · <a href="https://assess.bscs.org/science/">BSCS site</a><span class="how">Release and hosting note; the item site did not load from here.</span></li>
+<li>Karpicke, Blunt &amp; Smith (2016). Retrieval-based learning in elementary school children. <i>Frontiers in Psychology</i> 7. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4786565/">PMC4786565</a><span class="how">Abstract and introduction excerpts.</span></li>
+<li>Vlach &amp; Sandhofer (2012). Distributing learning over time. <i>Child Development</i> 83(4). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3399982/">PMC3399982</a><span class="how">Abstract.</span></li>
+<li>Rohrer, Dedrick &amp; Stershic (2015). Interleaved practice improves mathematics learning. <i>Journal of Educational Psychology</i> 107(3). <a href="https://ies.ed.gov/use-work/awards/interleaved-mathematics-practice">IES record</a><span class="how">Abstract via IES.</span></li>
+<li>Metcalfe &amp; Finn (2011). People's hypercorrection of high-confidence errors. <i>JEP: LMC</i> 37(2). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3079415/">PMC3079415</a>. Metcalfe &amp; Finn (2012). Hypercorrection of high confidence errors in children. <i>Learning and Instruction</i> 22(4).<span class="how">2011 abstract read; the 2012 children study through papers that cite it.</span></li>
+<li>White &amp; Gunstone (1992). <i>Probing Understanding</i>. Falmer Press. <a href="https://arbs.nzcer.org.nz/node/7187">NZCER summary of POE</a><span class="how">Secondary descriptions.</span></li>
+<li>Keogh &amp; Naylor (1999). Concept cartoons, teaching and learning in science. <i>IJSE</i> 21(4). <a href="https://doi.org/10.1080/095006999290642">doi</a><span class="how">Cited from misconceptions-atoms.md; not re-read.</span></li>
+<li>Renkl (2014). Toward an instructionally oriented theory of example-based learning. <i>Cognitive Science</i> 38(1). <a href="https://www.pubmed.gov/24070563/">PubMed 24070563</a><span class="how">Abstract.</span></li>
+<li>Topic research in this folder: <a href="https://github.com/obulat/obulat/blob/main/research/misconceptions-body.md">body</a>, <a href="https://github.com/obulat/obulat/blob/main/research/misconceptions-cells.md">cells</a>, <a href="https://github.com/obulat/obulat/blob/main/research/misconceptions-matter.md">matter</a>, <a href="https://github.com/obulat/obulat/blob/main/research/misconceptions-space.md">space</a>, <a href="https://github.com/obulat/obulat/blob/main/research/misconceptions-atoms.md">atoms</a>, <a href="https://github.com/obulat/obulat/blob/main/research/app-changes.md">change plan</a>.<span class="how">Read here.</span></li>
+<li>App code: <code>science-explorer/app.html</code> on <code>origin/main</code> at 7de4e71.<span class="how">Every mode's code read; option positions and answer lengths counted from the <code>EXP</code> and <code>WHO</code> arrays.</span></li>
+</ul>
+</section>
+
+<footer>Most of the learning research is with older students. Treat the advice for 6 to 8 as well grounded in principle but not tested at that age, and test the changes with a few families before building the big ones.</footer>
+</div>
+<script>
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('.filters button'));
+  var items=[].slice.call(document.querySelectorAll('.pri li'));
+  function apply(s){
+    btns.forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.s===s))});
+    items.forEach(function(el){el.hidden=!(s==='any'||el.dataset.s.split(' ').indexOf(s)>-1)});
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.s)})});
+})();
+</script>
