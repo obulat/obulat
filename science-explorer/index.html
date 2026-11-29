@@ -546,6 +546,10 @@ h3{margin:var(--s2) 0 calc(-1*var(--s2));font-size:var(--fs-xl);font-weight:700}
 .zlad i{display:block;height:8px;border-radius:var(--r1);background:repeating-linear-gradient(90deg,var(--brand) 0 calc(var(--dk) - 1px),transparent calc(var(--dk) - 1px) var(--dk));opacity:.6}
 .zlad.nob button{grid-template-columns:minmax(0,1fr)}
 .zstep{margin:var(--s1) 0 0;font-weight:700;color:var(--brand-ink)}
+.zsee{display:flex;gap:var(--s2);align-items:flex-start;margin:var(--s2) 0 0;font-size:var(--fs-sm);color:var(--ink-mute)}
+.zsee .ic{flex:none;width:20px;height:20px;color:var(--brand-ink)}.zsee b{color:var(--ink)}
+.zlad .zband{display:flex;gap:var(--s1);align-items:center;margin-top:var(--s2);padding:0 var(--s2);font-size:var(--fs-xs);font-weight:800;color:var(--brand-ink);text-transform:uppercase;letter-spacing:.03em}
+.zlad .zband:first-child{margin-top:0}.zlad .zband .ic{width:16px;height:16px;flex:none}
 .mbox{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:var(--s3)}
 #m-cv{width:100%;aspect-ratio:4/3;background:linear-gradient(var(--sky-1),var(--sky-2));border-radius:var(--r2);box-shadow:inset 0 0 0 2px var(--line)}
 .mtherm{display:grid;justify-items:center;gap:var(--s2);align-content:end}
@@ -1400,11 +1404,44 @@ const ZOOM=[
 {id:"quark",m:1e-18,name:["A quark","Кварк","Bir kuark"],big:["Inside every proton there are 3 quarks","Внутри каждого протона — 3 кварка","Her protonun içinde 3 kuark vardır"],easy:["So small that nobody has measured one yet. Scientists only know that a quark is smaller than this!","Такой крошечный, что его размер ещё никто не смог измерить. Учёные знают только, что кварк меньше этого!","O kadar küçük ki henüz kimse ölçemedi. Bilim insanları yalnızca kuarkın bundan küçük olduğunu biliyor!"]},
 {id:"planck",m:1.6e-35,name:["Planck length","Планковская длина","Planck uzunluğu"],big:["A proton is as much bigger than this as the Milky Way is bigger than a bus!","Протон больше этой длины во столько же раз, во сколько Млечный Путь больше автобуса!","Bir proton bundan, Samanyolu'nun bir otobüsten büyük olduğu kadar büyüktür!"],easy:["Scientists think nothing smaller than this can be measured. Nobody knows what space looks like down here!","Учёные думают, что ничего меньше этого измерить нельзя. Никто не знает, как здесь выглядит пространство!","Bilim insanları bundan küçük bir şeyin ölçülemeyeceğini düşünüyor. Burada uzayın neye benzediğini kimse bilmiyor!"]}
 ];
-const ZOOMT={title:["Zoom from a galaxy to the tiniest length","От галактики до самого крошечного","Galaksiden en küçük uzunluğa yolculuk"],hint:["Tap + to zoom in, − to zoom out. Some steps shrink things just a little, others millions of times.","Нажми +, чтобы приблизить, и −, чтобы отдалить. Одни шаги уменьшают совсем чуть-чуть, другие — в миллионы раз.","Yakınlaştırmak için +, uzaklaştırmak için − düğmesine dokun. Bazı adımlar biraz küçültür, bazıları milyonlarca kat."],
+const ZOOMT={title:["Zoom from the whole universe to the tiniest length","От всей Вселенной до самого крошечного","Bütün evrenden en küçük uzunluğa yolculuk"],hint:["Tap + to zoom in, − to zoom out. Some steps shrink things just a little, others millions of times.","Нажми +, чтобы приблизить, и −, чтобы отдалить. Одни шаги уменьшают совсем чуть-чуть, другие — в миллионы раз.","Yakınlaştırmak için +, uzaklaştırmak için − düğmesine dokun. Bazı adımlar biraz küçültür, bazıları milyonlarca kat."],
   same:["About the same size as the last one.","Почти такой же размер, как на прошлом шаге.","Bir önceki adımla neredeyse aynı boyda."],
   little:["A little smaller than the last one.","Чуть меньше, чем на прошлом шаге.","Bir önceki adımdan biraz küçük."],
   times:["About {n} times smaller than the last one.","Примерно в {n} раз меньше, чем на прошлом шаге.","Bir önceki adımdan yaklaşık {n} kat küçük."],
   lad:["The bars are not real sizes. Each mark along a bar means ten times bigger.","Полоски — не настоящие размеры. Каждая отметка на полоске значит: в десять раз больше.","Çubuklar gerçek boyutlar değildir. Çubuktaki her çentik on kat büyük demektir."]};
+/* landmarks in the big gaps of the zoom; ZOOM is kept sorted from biggest to smallest */
+const ZOOM_MORE=[
+{id:"universe",m:8.8e26,topic:"space",name:["The observable universe","Наблюдаемая Вселенная","Gözlemlenebilir evren"],big:["Light from its edge set off almost 14 billion years ago","Свет с её края вылетел почти 14 миллиардов лет назад","Kenarından gelen ışık neredeyse 14 milyar yıl önce yola çıktı"],easy:["This is all the space we can see from Earth, in every direction. It is about 93 billion light-years across, with hundreds of billions of galaxies.","Это всё пространство, которое мы видим с Земли во все стороны. Оно примерно 93 миллиарда световых лет в поперечнике, и в нём сотни миллиардов галактик.","Dünya'dan her yöne görebildiğimiz bütün uzay budur. Yaklaşık 93 milyar ışık yılı genişliğindedir ve içinde yüz milyarlarca galaksi vardır."]},
+{id:"web",m:1.3e25,topic:"space",name:["The cosmic web","Космическая паутина","Kozmik ağ"],big:["Galaxies line up in long threads, with huge empty spaces between","Галактики выстроены в длинные нити, а между ними огромные пустоты","Galaksiler uzun iplikler hâlinde dizilir, aralarında dev boşluklar vardır"],easy:["From very far away, galaxies are not spread out evenly. They make threads and walls, like a giant spider web. One wall of galaxies is more than a billion light-years long.","Если смотреть издалека, галактики разбросаны неровно. Они образуют нити и стены, как гигантская паутина. Одна такая стена из галактик длиннее миллиарда световых лет.","Çok uzaktan bakınca galaksiler eşit dağılmamıştır. Dev bir örümcek ağı gibi iplikler ve duvarlar oluştururlar. Galaksilerden oluşan bir duvar bir milyar ışık yılından uzundur."]},
+{id:"laniakea",m:4.9e24,topic:"space",name:["Laniakea Supercluster","Сверхскопление Ланиакея","Laniakea Süperkümesi"],big:["Our home supercluster: about 100,000 galaxies","Наше родное сверхскопление: около 100 000 галактик","Evimiz olan süperküme: yaklaşık 100.000 galaksi"],easy:["Laniakea means \"immense heaven\" in Hawaiian. The Milky Way is one small galaxy in it, near its edge.","Ланиакея по-гавайски значит «необъятные небеса». Млечный Путь — одна маленькая галактика в нём, недалеко от края.","Laniakea, Hawaii dilinde \"uçsuz bucaksız gökyüzü\" demektir. Samanyolu onun içinde, kenarına yakın küçük bir galaksidir."]},
+{id:"localgroup",m:9.5e22,topic:"space",name:["The Local Group","Местная группа галактик","Yerel Grup"],big:["Dozens of galaxies, mostly small ones","Десятки галактик, в основном маленьких","Düzinelerce galaksi, çoğu küçük"],easy:["This is our galaxy's family. The two biggest are the Milky Way and Andromeda. Many small galaxies circle around them.","Это семья нашей галактики. Две самые большие — Млечный Путь и Андромеда. Вокруг них кружат много маленьких галактик.","Burası galaksimizin ailesi. En büyük ikisi Samanyolu ve Andromeda'dır. Etraflarında birçok küçük galaksi döner."]},
+{id:"mwm31",m:2.4e22,topic:"space",name:["From the Milky Way to Andromeda","От Млечного Пути до Андромеды","Samanyolu'ndan Andromeda'ya"],big:["Light takes 2.5 million years to get from Andromeda to us","Свет летит от Андромеды до нас 2,5 миллиона лет","Işık Andromeda'dan bize 2,5 milyon yılda gelir"],easy:["Andromeda and the Milky Way are slowly coming closer. Billions of years from now they might join into one big galaxy.","Андромеда и Млечный Путь медленно сближаются. Через миллиарды лет они, может быть, сольются в одну большую галактику.","Andromeda ve Samanyolu yavaşça birbirine yaklaşıyor. Milyarlarca yıl sonra tek bir büyük galaksiye dönüşebilirler."]},
+{id:"andromeda",m:2.1e21,topic:"space",name:["Andromeda galaxy","Галактика Андромеды","Andromeda Galaksisi"],big:["On a dark night you can see it with just your eyes, as a faint smudge","Тёмной ночью её видно даже глазами, как бледное пятнышко","Karanlık bir gecede onu çıplak gözle, soluk bir leke gibi görebilirsin"],easy:["Andromeda is a spiral galaxy like ours, but about twice as wide. It has about a trillion stars.","Андромеда — спиральная галактика, как наша, но примерно вдвое шире. В ней около триллиона звёзд.","Andromeda bizimki gibi sarmal bir galaksidir, ama yaklaşık iki kat geniştir. İçinde yaklaşık bir trilyon yıldız vardır."]},
+{id:"sun",m:1.39e9,topic:"space",name:["The Sun","Солнце","Güneş"],big:["About 109 Earths fit in a row across it","Поперёк него в ряд поместятся около 109 Земель","Çapına yan yana yaklaşık 109 Dünya sığar"],easy:["The Sun is a star, the closest star to us. It is so big that more than a million Earths could fit inside it.","Солнце — это звезда, самая близкая к нам. Оно такое большое, что внутрь поместилось бы больше миллиона Земель.","Güneş bir yıldızdır, bize en yakın yıldız. O kadar büyüktür ki içine bir milyondan fazla Dünya sığar."]},
+{id:"moon",m:3.47e6,topic:"space",name:["The Moon","Луна","Ay"],big:["Almost 4 Moons in a row are as wide as the Earth","Почти 4 Луны в ряд — как ширина Земли","Yan yana neredeyse 4 Ay, Dünya kadar geniştir"],easy:["The Moon goes around the Earth. It is much smaller than the Earth, and it has no air to breathe.","Луна летает вокруг Земли. Она гораздо меньше Земли, и на ней нет воздуха, чтобы дышать.","Ay, Dünya'nın etrafında döner. Dünya'dan çok daha küçüktür ve üzerinde solunacak hava yoktur."]},
+{id:"city",m:3.5e4,name:["A big city","Большой город","Büyük bir şehir"],big:["Walking across it would take you a whole day","Чтобы пройти его пешком, нужен целый день","Onu yürüyerek geçmek bütün bir gün sürer"],easy:["Millions of people can live in one big city. From a plane, its streets look like thin lines.","В одном большом городе могут жить миллионы людей. Из самолёта его улицы похожи на тонкие линии.","Büyük bir şehirde milyonlarca insan yaşayabilir. Uçaktan bakınca sokakları ince çizgiler gibi görünür."]},
+{id:"everest",m:8849,name:["Mount Everest","Гора Эверест","Everest Dağı"],big:["The tallest mountain on Earth, but big planes fly even higher","Самая высокая гора на Земле, но большие самолёты летают ещё выше","Dünya'nın en yüksek dağı, ama büyük uçaklar ondan da yükseğe uçar"],easy:["At the top of Mount Everest the air is so thin that most climbers carry oxygen to breathe.","На вершине Эвереста воздух такой редкий, что почти все альпинисты берут с собой кислород.","Everest'in tepesinde hava o kadar seyrektir ki çoğu dağcı nefes almak için yanında oksijen taşır."]},
+{id:"tower",m:828,name:["The tallest building","Самое высокое здание","En yüksek bina"],big:["As tall as about 700 children standing on each other's heads","Высотой примерно с 700 детей, вставших друг другу на голову","Üst üste duran yaklaşık 700 çocuk kadar yüksek"],easy:["The Burj Khalifa in Dubai has more than 160 floors. It is the tallest building in the world.","В небоскрёбе Бурдж-Халифа в Дубае больше 160 этажей. Это самое высокое здание в мире.","Dubai'deki Burj Halife'nin 160'tan fazla katı var. Dünyanın en yüksek binasıdır."]},
+{id:"ant",m:4e-3,name:["An ant","Муравей","Bir karınca"],big:["About 25 ants in a row are as wide as your hand","Около 25 муравьёв в ряд — как ширина ладошки","Yan yana yaklaşık 25 karınca, elin kadar geniştir"],easy:["An ant has 6 legs and a body in 3 parts. It can carry things much heavier than itself.","У муравья 6 ног, а тело из 3 частей. Он может нести то, что гораздо тяжелее его самого.","Karıncanın 6 bacağı ve 3 bölümlü bir gövdesi vardır. Kendisinden çok daha ağır şeyleri taşıyabilir."]},
+{id:"sand",m:5e-4,topic:"matter",name:["A grain of sand","Песчинка","Bir kum tanesi"],big:["About 8 grains in a row are as long as an ant","Около 8 песчинок в ряд — как длина муравья","Yan yana yaklaşık 8 kum tanesi, bir karınca boyundadır"],easy:["Each grain of sand is a tiny solid bit of rock. A pile of sand pours, but every grain keeps its own shape.","Каждая песчинка — крошечный твёрдый кусочек камня. Кучка песка сыплется, но каждая песчинка сохраняет свою форму.","Her kum tanesi minicik, katı bir taş parçasıdır. Kum yığını dökülür, ama her tane kendi şeklini korur."]},
+{id:"virus",m:1e-7,topic:"cells",name:["A virus","Вирус","Bir virüs"],big:["About 20 fit in a row across a bacterium","Около 20 вирусов поместятся в ряд поперёк бактерии","Bir bakterinin genişliğine yan yana yaklaşık 20 tane sığar"],easy:["A virus is much smaller than a bacterium, and it is not a cell. It can only make copies of itself inside a living cell.","Вирус гораздо меньше бактерии, и это не клетка. Он может размножаться только внутри живой клетки.","Virüs bir bakteriden çok daha küçüktür ve bir hücre değildir. Kendi kopyalarını ancak canlı bir hücrenin içinde yapabilir."]}
+];
+ZOOM.push(...ZOOM_MORE);ZOOM.sort((a,b)=>b.m-a.m);
+/* how we can see each size: the band starts at the first step at or below `m` */
+const ZBANDS=[
+{m:1e30,ic:"telescope",t:["Too big to see at once. Scientists map it with telescopes.","Слишком большое, чтобы увидеть целиком. Учёные составляют карты с помощью телескопов.","Bir bakışta görülemeyecek kadar büyük. Bilim insanları onun haritasını teleskoplarla çıkarır."]},
+{m:5e21,ic:"eye",t:["You can see it with your eyes","Это видно глазами","Gözle görülebilir"]},
+{m:1e-3,ic:"scan",t:["A magnifying glass helps","Поможет лупа","Büyüteç yardımcı olur"]},
+{m:5e-5,ic:"microscope",t:["You need a microscope","Нужен микроскоп","Mikroskop gerekir"]},
+{m:2e-7,ic:"microscope",t:["You need an electron microscope, a super-strong one","Нужен электронный микроскоп, сверхсильный","Elektron mikroskobu gerekir, süper güçlü bir mikroskop"]},
+{m:1e-9,ic:"atom",t:["No microscope that uses light can show it. Special machines show atoms only as fuzzy bumps.","Ни один световой микроскоп это не покажет. Особые приборы показывают атомы только как размытые бугорки.","Işıkla çalışan hiçbir mikroskop bunu gösteremez. Özel aletler atomları yalnızca bulanık tümsekler olarak gösterir."]},
+{m:5e-11,ic:"flask-conical",t:["Nobody can see it. Scientists learn about it from experiments.","Это никто не может увидеть. Учёные узнают о нём из опытов.","Bunu kimse göremez. Bilim insanları onu deneylerle öğrenir."]}];
+const zBand=m=>{let k=0;ZBANDS.forEach((b,i)=>{if(m<b.m)k=i});return k};
+const ZBANDT={see:["How we see it:","Как это увидеть:","Nasıl görürüz:"],sun:["Never look straight at the Sun: it can hurt your eyes.","Никогда не смотри прямо на Солнце: это вредно для глаз.","Güneş'e asla doğrudan bakma: gözlerine zarar verebilir."],half:["Cut it in half","Разрежь пополам","İkiye böl"]};
+/* extra notes on some steps: the "made of" chain, and cell size against animal size */
+const ZNOTE={
+molecule:{t:["Made of","Из чего состоит","Neyden yapılmış"],x:["You are made of cells. Cells are made of molecules. Molecules are made of atoms. Atoms are not alive, but you are!","Ты состоишь из клеток. Клетки состоят из молекул. Молекулы состоят из атомов. Атомы не живые, а ты — живой!","Sen hücrelerden oluşursun. Hücreler moleküllerden oluşur. Moleküller atomlardan oluşur. Atomlar canlı değildir, ama sen canlısın!"]},
+cell:{t:["Big animals, small cells","Большие звери, маленькие клетки","Büyük hayvanlar, küçük hücreler"],x:["An elephant has many more cells than a mouse. But its cells are about the same size.","У слона гораздо больше клеток, чем у мыши. Но клетки у них примерно одного размера.","Bir filin hücreleri bir farenin hücrelerinden çok daha fazladır. Ama hücreleri yaklaşık aynı boydadır."]}};
 const SPACE={
 sun:{
 name:["Sun","Солнце","Güneş"],
@@ -2996,6 +3033,38 @@ function zoomArt(id){
   case'proton':return `<circle cx="150" cy="150" r="120" fill="#ffe3e3" stroke="#e03131" stroke-width="6"/>${[[150,95,'#e03131'],[100,185,'#e03131'],[200,185,'#1c7ed6']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="30" fill="${c}"/>`).join('')}<path d="M150 125Q140 140 150 155T150 175M125 175Q150 165 175 175M118 162Q130 140 140 122" fill="none" stroke="#f59f00" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 8"/>`;
   case'quark':return `<rect width="300" height="300" fill="#0b0e22"/><circle cx="150" cy="150" r="110" fill="#e03131" opacity=".12"/><circle cx="150" cy="150" r="70" fill="#e03131" opacity=".2"/><circle cx="150" cy="150" r="32" fill="#e03131"/><circle cx="140" cy="140" r="9" fill="#fff" opacity=".6"/>`;
   case'planck':{let d='<rect width="300" height="300" fill="#0b0e22"/>';const r=(()=>{let s=9;return()=>(s=s*16807%2147483647)/2147483647})();for(let i=0;i<46;i++)d+=`<circle cx="${(r()*300).toFixed(0)}" cy="${(r()*300).toFixed(0)}" r="${(8+r()*34).toFixed(0)}" fill="none" stroke="${['#748ffc','#b197fc','#63e6be'][i%3]}" stroke-width="2" opacity="${(.35+r()*.5).toFixed(2)}"/>`;return d}
+  }return zoomArtMore(id)}
+/* art for the landmark steps; space scenes sit on the same night sky as the galaxy */
+function zoomArtMore(id){
+  const sky='<rect width="300" height="300" fill="#0b0e22"/>',rnd=(s=>()=>(s=s*16807%2147483647)/2147483647),
+    spiral=(cx,cy,R,tilt,col,n=40)=>{let d=`<ellipse cx="${cx}" cy="${cy}" rx="${R*.3}" ry="${R*.3*tilt}" fill="#fff3bf"/>`;
+      for(let a=0;a<2;a++)for(let i=0;i<n;i++){const t=i/7,r=R*.12+i*R/n,x=cx+r*Math.cos(t+a*Math.PI),y=cy+r*tilt*Math.sin(t+a*Math.PI);d+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(R/40*(1.6-i/n)+.6).toFixed(1)}" fill="${col}"/>`}return d},
+    dots=(seed,k,cols,rmax=2.2)=>{const r=rnd(seed);let d='';for(let i=0;i<k;i++)d+=`<circle cx="${(r()*300).toFixed(0)}" cy="${(r()*300).toFixed(0)}" r="${(.6+r()*rmax).toFixed(1)}" fill="${cols[i%cols.length]}" opacity="${(.5+r()*.5).toFixed(2)}"/>`;return d};
+  switch(id){
+  case'universe':return sky+`<circle cx="150" cy="150" r="138" fill="#1b1f45" stroke="#e599f7" stroke-width="3"/>`+dots(5,170,['#d0bfff','#a5d8ff','#ffd8a8','#fff3bf']).replace(/<circle cx="(\d+)" cy="(\d+)"/g,(m,x,y)=>((x-150)**2+(y-150)**2<132*132?m:'<circle cx="-9" cy="-9"'))+`<circle cx="150" cy="150" r="4" fill="#4dabf7"/>`;
+  case'web':{const r=rnd(11),P=[...Array(16)].map(()=>[20+r()*260,20+r()*260]);let d=sky;
+    P.forEach(([x,y],i)=>P.slice(i+1).forEach(([u,v])=>{if((x-u)**2+(y-v)**2<95*95)d+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)}L${u.toFixed(0)} ${v.toFixed(0)}" stroke="#9775fa" stroke-width="5" opacity=".45" stroke-linecap="round"/>`}));
+    return d+P.map(([x,y])=>`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="7" fill="#e599f7"/><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="3" fill="#fff"/>`).join('')}
+  case'laniakea':{const r=rnd(7);let d=sky;for(let i=0;i<14;i++){const a=i/14*6.283,R=110+r()*25;let p=`M${(150+R*Math.cos(a)).toFixed(0)} ${(150+R*Math.sin(a)).toFixed(0)}`;
+      for(let k=1;k<=6;k++){const rr=R*(1-k/6.6),aa=a+k*.18;p+=`L${(150+rr*Math.cos(aa)).toFixed(0)} ${(150+rr*Math.sin(aa)).toFixed(0)}`}
+      d+=`<path d="${p}" fill="none" stroke="#748ffc" stroke-width="3" opacity=".6" stroke-linejoin="round"/>`}
+    return d+dots(3,110,['#d0bfff','#a5d8ff','#fff3bf'],1.6)+`<circle cx="150" cy="150" r="14" fill="#fff3bf" opacity=".85"/><circle cx="252" cy="118" r="6" fill="none" stroke="#ffd43b" stroke-width="2"/>`}
+  case'localgroup':return sky+dots(13,40,['#d0bfff','#a5d8ff'],1.2)+spiral(95,160,60,.5,'#d0bfff',30)+spiral(215,130,75,.45,'#a5d8ff',34)+[[60,60],[150,230],[250,240],[40,250],[265,55],[160,70],[120,110]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="5" fill="#fff3bf" opacity=".8"/>`).join('');
+  case'mwm31':return sky+dots(17,60,['#d0bfff','#a5d8ff'],1)+spiral(50,180,40,.5,'#d0bfff',24)+spiral(245,110,48,.45,'#a5d8ff',26)+`<path d="M85 165L205 122" stroke="#ffd43b" stroke-width="3" stroke-dasharray="8 7"/><path d="M196 116l12 5-9 9" fill="none" stroke="#ffd43b" stroke-width="3"/>`;
+  case'andromeda':return sky+dots(23,50,['#d0bfff','#a5d8ff'],1)+`<g transform="rotate(-35 150 150)">${spiral(150,150,135,.32,'#a5d8ff',60)}</g><ellipse cx="190" cy="95" rx="9" ry="6" fill="#fff3bf" opacity=".8"/><circle cx="115" cy="185" r="5" fill="#fff3bf" opacity=".8"/>`;
+  case'sun':return sky+`<circle cx="150" cy="150" r="128" fill="#ffd43b" opacity=".35"/><circle cx="150" cy="150" r="115" fill="#ffb300"/><circle cx="120" cy="125" r="16" fill="#f59f00" opacity=".6"/><circle cx="185" cy="185" r="10" fill="#f59f00" opacity=".6"/><circle cx="282" cy="272" r="1.1" fill="#4dabf7"/><circle cx="282" cy="272" r="9" fill="none" stroke="#a5d8ff" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+  case'moon':return sky+`<circle cx="150" cy="150" r="110" fill="#ced4da"/>${[[110,110,22],[190,130,14],[140,200,28],[200,200,10],[95,170,9],[170,80,8]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#adb5bd" stroke="#868e96" stroke-width="2"/>`).join('')}`;
+  case'city':{const r=rnd(4);let d='<rect width="300" height="300" fill="#d0ebff"/><circle cx="240" cy="60" r="22" fill="#ffd43b"/>';
+    for(let i=0;i<12;i++){const w=18+r()*14,h=60+r()*150,x=i*25-4;d+=`<rect x="${x.toFixed(0)}" y="${(270-h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="${['#868e96','#adb5bd','#495057'][i%3]}"/>`;
+      for(let y=280-h;y<255;y+=16)d+=`<rect x="${(x+5).toFixed(0)}" y="${y.toFixed(0)}" width="5" height="7" fill="#fff3bf"/>`}
+    return d+'<rect y="270" width="300" height="30" fill="#495057"/>'}
+  case'everest':return `<rect width="300" height="300" fill="#d0ebff"/><path d="M0 280L150 40L300 280Z" fill="#868e96"/><path d="M150 40L116 95L135 88L150 104L166 86L186 95Z" fill="#fff"/><path d="M-20 280L70 150L160 280Z" fill="#adb5bd"/><path d="M160 280L250 170L330 280Z" fill="#adb5bd"/><path d="M40 70h60M230 110h50" stroke="#fff" stroke-width="12" stroke-linecap="round"/><rect y="280" width="300" height="20" fill="#8ce99a"/>`;
+  case'tower':return `<rect width="300" height="300" fill="#d0ebff"/>${[[136,28,270],[130,40,215],[124,52,160],[118,64,110],[112,76,60]].map(([x,w,y])=>`<rect x="${x}" y="${300-y-(y<100?40:0)}" width="${w}" height="${y}" fill="#adb5bd" stroke="#495057" stroke-width="2"/>`).join('')}<path d="M150 6V40" stroke="#495057" stroke-width="4"/><rect y="282" width="300" height="18" fill="#e9c46a"/><rect x="40" y="250" width="22" height="32" fill="#868e96"/><rect x="232" y="258" width="26" height="24" fill="#868e96"/>`;
+  case'ant':return `<rect width="300" height="300" fill="#fff9db"/><g stroke="#343a40" stroke-width="5" fill="none" stroke-linecap="round"><path d="M135 150L105 100M135 150L100 200M150 150L150 95M150 150L150 205M165 150L195 100M165 150L200 200"/><path d="M238 140C255 110 270 105 285 110M238 140C262 125 280 130 290 140"/></g><ellipse cx="85" cy="150" rx="50" ry="36" fill="#343a40"/><ellipse cx="152" cy="150" rx="28" ry="18" fill="#343a40"/><circle cx="215" cy="148" r="26" fill="#343a40"/><circle cx="225" cy="140" r="5" fill="#fff"/>`;
+  case'sand':{const r=rnd(8);let d='<rect width="300" height="300" fill="#fff3bf"/>';
+    [[90,100,55],[210,90,45],[150,200,60],[60,230,30],[250,220,35]].forEach(([x,y,R],i)=>{const n=7;let p='';for(let k=0;k<n;k++){const a=k/n*6.283,rr=R*(.75+r()*.35);p+=(k?'L':'M')+(x+rr*Math.cos(a)).toFixed(0)+' '+(y+rr*Math.sin(a)).toFixed(0)}
+      d+=`<path d="${p}Z" fill="${['#e9c46a','#d9a066','#f4d58d','#c9a227','#e0b872'][i]}" stroke="#a0782c" stroke-width="3" stroke-linejoin="round"/>`});return d}
+  case'virus':return `<rect width="300" height="300" fill="#f3f0ff"/>${[...Array(16)].map((_,k)=>{const a=k/16*6.283,x1=150+86*Math.cos(a),y1=150+86*Math.sin(a),x2=150+116*Math.cos(a),y2=150+116*Math.sin(a);return `<path d="M${x1.toFixed(0)} ${y1.toFixed(0)}L${x2.toFixed(0)} ${y2.toFixed(0)}" stroke="#9c36b5" stroke-width="6"/><circle cx="${x2.toFixed(0)}" cy="${y2.toFixed(0)}" r="9" fill="#e599f7" stroke="#9c36b5" stroke-width="3"/>`}).join('')}<circle cx="150" cy="150" r="88" fill="#eebefa" stroke="#9c36b5" stroke-width="6"/><path d="M110 140c20-30 40 30 60 0s30 20 20 30M120 175c15-10 35 10 55-5" fill="none" stroke="#862e9c" stroke-width="5" stroke-linecap="round"/>`;
   }return''}
 /* a size as "5,3 × 10⁻¹⁰ m": the leading number shows the difference between steps of the same power of ten */
 function zSize(m){const e=Math.floor(Math.log10(m)+1e-9),k=m/10**e,sup=String(e).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]),
@@ -3012,21 +3081,23 @@ function zStep(i){if(!i)return'';const li=LX(),r=ZOOM[i-1].m/ZOOM[i].m;
     else if(l==='tr')n=`${c===1?'bir':c} ${BIGW.tr[g]}`;else n=`${c===1?'a':c} ${BIGW.en[g]}`}
   return fill(ZOOMT.times[li],{n})}
 const ZATOMS=['cs','og','au','atom','h','he'];
+const zSee=z=>{const b=ZBANDS[zBand(z.m)];return `<p class="zsee"><svg class="ic" aria-hidden="true"><use href="#i-${b.ic}"/></svg><span><b>${esc(ZBANDT.see[LX()])}</b> ${esc(b.t[LX()])}${z.id==='sun'?' '+esc(ZBANDT.sun[LX()]):''}</span></p>`};
 function renderZoom(){
   const t=TL(),z=ZOOM[ZV.i],li=LX();
   $('#tp-zoom').innerHTML=`<h2 class="th">${esc(ZOOMT.title[li])}</h2>
    <section class="tstage"><div class="tfig zfig"><svg viewBox="0 0 300 300" class="zart" role="img" aria-label="${esc(z.name[li])}">${zoomArt(z.id)}</svg>
      <div class="zctrl"><button class="pill alt ib" id="z-out" ${ZV.i?'':'disabled'}><svg class="ic" aria-hidden="true"><use href="#i-zoom-out"/></svg><span class="bl">${esc(t.zoomOut)}</span></button><span class="zexp">${S.sci?zSize(z.m):`${ZV.i+1} / ${ZOOM.length}`}</span><button class="pill ib" id="z-in" ${ZV.i<ZOOM.length-1?'':'disabled'}><svg class="ic" aria-hidden="true"><use href="#i-zoom-in"/></svg><span class="bl">${esc(t.zoomIn)}</span></button></div></div>
-   <div class="tcard"><div class="prompt">${bigWord(z.name[li])}<div class="zbig">${esc(z.big[li])}</div>${ZV.i?`<p class="zstep">${esc(zStep(ZV.i))}</p>`:''}${ZATOMS.includes(z.id)?`<p class="help">${esc(L().notScale)}</p>`:''}<div class="row"><button class="pill alt ib" data-say="${esc(z.name[li])}"><svg class="ic" aria-hidden="true"><use href="#i-volume-2"/></svg><span class="bl">${esc(L().listen)}</span></button>${z.topic?`<button class="pill" data-go-topic="${z.topic}">${esc(t.open)}</button>`:''}</div></div>
-     ${factBox('z-easy','',z.easy[li])}
+   <div class="tcard"><div class="prompt">${bigWord(z.name[li])}<div class="zbig">${esc(z.big[li])}</div>${ZV.i?`<p class="zstep">${esc(zStep(ZV.i))}</p>`:''}${ZATOMS.includes(z.id)?`<p class="help">${esc(L().notScale)}</p>`:''}${zSee(z)}<div class="row"><button class="pill alt ib" data-say="${esc(z.name[li])}"><svg class="ic" aria-hidden="true"><use href="#i-volume-2"/></svg><span class="bl">${esc(L().listen)}</span></button>${z.topic?`<button class="pill" data-go-topic="${z.topic}">${esc(t.open)}</button>`:''}${z.id==='hair'?`<button class="pill" data-half><svg class="ic" aria-hidden="true"><use href="#i-scissors"/></svg>${esc(ZBANDT.half[li])}</button>`:''}</div></div>
+     ${factBox('z-easy','',z.easy[li])}${ZNOTE[z.id]?factBox('z-note',ZNOTE[z.id].t[li],ZNOTE[z.id].x[li]):''}
      ${S.sci?`<p class="help">${esc(ZOOMT.lad[li])}</p>`:''}
-     <ol class="zlad${S.sci?'':' nob'}">${ZOOM.map((x,i)=>{const w=Math.max(3,(Math.log10(x.m)+35)/56*100);return `<li><button data-zi="${i}" aria-pressed="${i===ZV.i}"><span>${esc(x.name[li])}</span>${S.sci?`<i style="width:${w.toFixed(0)}%;--dk:${(100/56/w*100).toFixed(2)}%"></i>`:''}</button></li>`}).join('')}</ol></div></section>
+     <ol class="zlad${S.sci?'':' nob'}">${ZOOM.map((x,i)=>{const w=Math.max(3,(Math.log10(x.m)+35)/62*100),bd=zBand(x.m);return `${!i||bd!==zBand(ZOOM[i-1].m)?`<li class="zband"><svg class="ic" aria-hidden="true"><use href="#i-${ZBANDS[bd].ic}"/></svg>${esc(ZBANDS[bd].t[li].split('. ')[0].replace(/\.$/,''))}</li>`:''}<li><button data-zi="${i}" aria-pressed="${i===ZV.i}"><span>${esc(x.name[li])}</span>${S.sci?`<i style="width:${w.toFixed(0)}%;--dk:${(100/62/w*100).toFixed(2)}%"></i>`:''}</button></li>`}).join('')}</ol></div></section>
    <p class="note">${esc(ZOOMT.hint[li])}</p>`;
 }
 $('#tp-zoom').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='z-in'&&ZV.i<ZOOM.length-1){ZV.i++;renderZoom();$('.zart').classList.add('zin')}
   else if(b.id==='z-out'&&ZV.i>0){ZV.i--;renderZoom();$('.zart').classList.add('zout')}
   else if(b.dataset.zi){ZV.i=+b.dataset.zi;renderZoom()}
+  else if(b.dataset.half!=null){MV.mode='half';location.hash='t-matter'}
   else if(b.dataset.goTopic)location.hash='t-'+b.dataset.goTopic});
 
 /* ---------- topic: space ---------- */
@@ -3366,7 +3437,7 @@ function mUI(){const th=$('#tp-matter .mtherm');if(!th)return;
   $('#tp-matter .tcard').innerHTML=matterCard()}
 function matterFigure(){
   const t=TL(),li=LX();
-  if(MV.mode==='exp')return exFigure();if(MV.mode==='who')return whoFigure();
+  if(MV.mode==='exp')return exFigure();if(MV.mode==='who')return whoFigure();if(MV.mode==='half')return halfFigure();
   if(MV.mode==='cycle'){const G=(id,inner)=>`<g class="org${MV.sel===id?' sel':''}" data-cy="${id}">${inner}</g>`;
     return `<svg viewBox="0 0 400 280" role="img"><rect width="400" height="280" fill="#d0ebff" rx="10"/><circle cx="50" cy="45" r="28" fill="#ffd43b"/><path d="M240 280L330 110L400 190V280Z" fill="#8ce99a" stroke="#2b8a3e" stroke-width="3"/><path d="M0 230Q100 210 200 235T400 240V280H0Z" fill="#339af0"/>
       ${G('evap',`<path d="M60 222C55 185 170 190 170 142M105 222C100 192 195 192 195 142M150 222C150 196 220 192 220 142M364 132C362 122 352 116 336 114" fill="none" stroke="transparent" stroke-width="22"/><path d="M60 222C55 185 170 190 170 142M105 222C100 192 195 192 195 142M150 222C150 196 220 192 220 142M364 132C362 122 352 116 336 114" fill="none" stroke="#1864ab" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0 7"/><path d="M164 149l6-7 6 7M189 149l6-7 6 7M214 149l6-7 6 7M344 106L336 114L346 120" fill="none" stroke="#1864ab" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M366 154v-16M366 148c-8-2-12-8-12-14 7 0 12 5 12 12M366 144c6-2 10-7 10-13-6 0-10 5-10 11" fill="#2f9e44" stroke="#2b8a3e" stroke-width="2"/><text x="16" y="172" fill="#1864ab" font-size="13" font-style="italic">${esc(t.invis)}</text>`)}
@@ -3378,7 +3449,7 @@ function matterFigure(){
     <div class="row mrow"><button class="pill alt" id="m-cool"><svg class="ic" aria-hidden="true"><use href="#i-snowflake"/></svg>${esc(t.colder)}</button><input type="range" id="m-temp" min="-30" max="130" step="5" value="${MV.goal}" aria-label="°C"><button class="pill" id="m-heat"><svg class="ic" aria-hidden="true"><use href="#i-thermometer"/></svg>${esc(t.warmer)}</button></div>`}
 function matterCard(){
   const t=TL(),li=LX();
-  if(MV.mode==='exp')return exCard();if(MV.mode==='who')return whoCard();
+  if(MV.mode==='exp')return exCard();if(MV.mode==='who')return whoCard();if(MV.mode==='half')return halfCard();
   if(MV.mode==='cycle'){if(!MV.sel)return `<div class="prompt"><div class="word" style="font-size:clamp(var(--fs-2xl),3vw,var(--fs-3xl))">${esc(t.tapCycle)}</div></div>`+factBox('m-c',MATTERT.cycleT[li],MATTERT.cycle[li]);
     const c=CYCLE[MV.sel];return `<div class="prompt">${bigWord(c.name[li])}</div>`+factBox('m-ce','',c.easy[li])}
   if(MV.mode==='sort')return `<div class="prompt"><span class="qp">${esc(t.msortP)}</span></div><div class="choices" id="m-sch">${['solid','liquid','gas'].map(k=>`<button data-ms="${k}">${esc(MATTER[k].name[li])}</button>`).join('')}</div><div class="msg" id="m-smsg"></div>`;
@@ -3460,6 +3531,109 @@ const WHO=[
 {ic:'cloud',sit:["What is a cloud made of?","Из чего состоит облако?","Bulut neyden oluşur?"],
  says:[["Water vapour.","Из водяного пара.","Su buharından."],["Smoke.","Из дыма.","Dumandan."],["Tiny drops of water or bits of ice.","Из крошечных капелек воды или льдинок.","Minicik su damlacıklarından ya da buz parçacıklarından."]],ans:2,
  why:["Water vapour is invisible. We see clouds because the vapour has cooled and turned into tiny drops or ice crystals.","Водяной пар невидим. Мы видим облака, потому что пар остыл и превратился в крошечные капельки или льдинки.","Su buharı görünmezdir. Bulutları görürüz çünkü buhar soğuyup minicik damlacıklara ya da buz kristallerine dönüşmüştür."]}];
+/* more experiments and "Who is right?" cards: air takes up space, salt stays when water dries,
+   heat against temperature, and changes that go back against changes that don't */
+EXP.push(
+{id:'cup',ic:'glass-water',zk:'cup',
+ q:["A dry tissue is pushed into the bottom of a glass. We turn the glass upside down and push it straight down into water. Will the tissue get wet?","Сухую салфетку засунули на дно стакана. Переворачиваем стакан вверх дном и опускаем прямо в воду. Салфетка намокнет?","Bir bardağın dibine kuru bir peçete sıkıştırıyoruz. Bardağı ters çevirip dümdüz suya bastırıyoruz. Peçete ıslanır mı?"],
+ opts:[["Yes, it gets wet","Да, намокнет","Evet, ıslanır"],["No, it stays dry","Нет, останется сухой","Hayır, kuru kalır"],["Only half of it gets wet","Намокнет только наполовину","Sadece yarısı ıslanır"]],ans:1,
+ res:["The tissue stays dry! The water comes only a little way into the glass.","Салфетка осталась сухой! Вода зашла в стакан совсем чуть-чуть.","Peçete kuru kaldı! Su bardağın içine çok az girdi."],
+ why:["The glass was not empty. It was full of air. Air is stuff and takes up space, so the water cannot get in. Tip the glass and a bubble of air comes out, and then water can go in.","Стакан не был пустым: он был полон воздуха. Воздух — это вещество, он занимает место, поэтому вода не может зайти. Наклони стакан — выйдет пузырь воздуха, и тогда вода зайдёт.","Bardak boş değildi, havayla doluydu. Hava da maddedir ve yer kaplar, bu yüzden su içeri giremez. Bardağı eğersen bir hava kabarcığı çıkar, sonra su içeri girebilir."],
+ zl:[["In the glass: air","В стакане: воздух","Bardakta: hava"],["In the bowl: water","В миске: вода","Kapta: su"]]},
+{id:'salt',ic:'salt',zk:'salt',
+ q:["A dish of salty water stands in the sun for a few days, until the water dries up. What is left in the dish?","Блюдце с солёной водой стоит на солнце несколько дней, пока вода не высохнет. Что останется в блюдце?","Bir tabak tuzlu su, suyu kuruyana kadar birkaç gün güneşte duruyor. Tabakta ne kalır?"],
+ opts:[["Nothing","Ничего","Hiçbir şey"],["White salt","Белая соль","Beyaz tuz"],["A little salty water","Немного солёной воды","Biraz tuzlu su"]],ans:1,
+ res:["White salt is left in the dish.","В блюдце осталась белая соль.","Tabakta beyaz tuz kaldı."],
+ why:["Only the water molecules flew off into the air as vapour. The salt stayed behind. That is why rain is not salty, even when the water came from the sea.","В воздух улетели только молекулы воды, в виде пара. Соль осталась. Поэтому дождь не солёный, даже если вода пришла из моря.","Havaya buhar olarak yalnızca su molekülleri uçtu. Tuz geride kaldı. Bu yüzden su denizden gelse bile yağmur tuzlu değildir."],
+ zl:[["Salty water","Солёная вода","Tuzlu su"],["After it dries","После высыхания","Kuruduktan sonra"]]});
+WHO.push(
+{ic:'utensils',sit:["A metal spoon and a wooden spoon have been on the same table all day. The metal one feels colder. Why?","Металлическая и деревянная ложки весь день лежат на одном столе. Металлическая кажется холоднее. Почему?","Metal bir kaşık ve tahta bir kaşık bütün gün aynı masada duruyor. Metal olan daha soğuk geliyor. Neden?"],
+ says:[["The metal spoon really is colder.","Металлическая ложка правда холоднее.","Metal kaşık gerçekten daha soğuk."],["They are just as warm. Metal takes warmth from your fingers faster.","Они одинаково тёплые. Просто металл быстрее забирает тепло у пальцев.","İkisi de aynı sıcaklıkta. Metal, parmaklarının sıcaklığını daha hızlı alır."],["Wood makes its own heat.","Дерево само делает тепло.","Tahta kendi ısısını üretir."]],ans:1,
+ why:["Both spoons are as warm as the room. Metal carries warmth away from your fingers quickly, so it feels cold. Wood carries it away slowly, so it feels warmer.","Обе ложки такой же температуры, как комната. Металл быстро уносит тепло от пальцев, поэтому кажется холодным. Дерево уносит тепло медленно, поэтому кажется теплее.","İki kaşık da oda sıcaklığındadır. Metal, parmaklarındaki sıcaklığı hızla alıp götürür, bu yüzden soğuk gelir. Tahta onu yavaş alır, bu yüzden daha sıcak gelir."]},
+{ic:'thermometer',sit:["We put a thermometer inside a woolly mitten and leave it there for an hour. What will the thermometer show?","Кладём градусник в шерстяную варежку и оставляем на час. Что покажет градусник?","Yünlü bir eldivenin içine bir termometre koyup bir saat bekliyoruz. Termometre ne gösterecek?"],
+ says:[["It will go up. Mittens make heat.","Температура поднимется. Варежки делают тепло.","Yükselecek. Eldivenler ısı üretir."],["It will go down. Mittens are cold inside.","Температура опустится. В варежках холодно.","Düşecek. Eldivenlerin içi soğuktur."],["It will stay the same. A mitten keeps heat in, but makes none.","Останется такой же. Варежка сохраняет тепло, но сама его не делает.","Aynı kalacak. Eldiven ısıyı içeride tutar ama ısı üretmez."]],ans:2,
+ why:["Your hand makes the heat, and the mitten stops it from getting away. With no hand inside, there is no heat to keep in, so the thermometer stays the same.","Тепло делает твоя рука, а варежка не даёт ему уйти. Если руки нет, то и сохранять нечего, поэтому градусник показывает то же самое.","Isıyı elin üretir, eldiven de onun kaçmasını önler. İçeride el yoksa tutulacak ısı da yoktur, bu yüzden termometre aynı kalır."]},
+{ic:'egg',sit:["We melt some chocolate and fry an egg. Then we let both of them cool down. What happens?","Растапливаем шоколад и жарим яйцо. Потом даём им остыть. Что будет?","Biraz çikolata eritiyoruz ve bir yumurta pişiriyoruz. Sonra ikisini de soğumaya bırakıyoruz. Ne olur?"],
+ says:[["The chocolate gets hard again, but the egg can never be raw again.","Шоколад снова застынет, а яйцо уже никогда не станет сырым.","Çikolata yeniden sertleşir, ama yumurta asla yeniden çiğ olmaz."],["Both go back to how they were.","Оба станут такими, как были.","İkisi de eski hâline döner."],["Neither can go back.","Ни один не станет прежним.","Hiçbiri eski hâline dönemez."]],ans:0,
+ why:["Melting is a change that can go back: cool the chocolate and it is solid chocolate again. Cooking turns the egg into new stuff, so it can never turn back.","Таяние можно повернуть назад: остуди шоколад, и он снова твёрдый. А при жарке яйцо превращается в новое вещество, и назад уже не вернуть.","Erime geri dönebilen bir değişimdir: çikolatayı soğutursan yeniden katı çikolata olur. Pişirmek ise yumurtayı yeni bir maddeye çevirir, bu yüzden asla geri dönemez."]});
+function exScene2(e,li){
+  switch(e.id){
+  case 'cup':{const gl=(y,tis)=>`<path d="M160 ${y}V${y+90}M240 ${y}V${y+90}M160 ${y}H240" fill="none" stroke="#495057" stroke-width="4" stroke-linecap="round"/><rect x="163" y="${y+3}" width="74" height="${tis}" rx="3" fill="#fff" stroke="#ced4da" stroke-width="2"/>`;
+    return `<rect x="60" y="150" width="280" height="90" rx="10" fill="#f8f9fa" stroke="#495057" stroke-width="3"/>
+    <g class="b"><rect x="63" y="168" width="274" height="69" rx="8" fill="#74c0fc"/>${gl(40,22)}</g>
+    <g class="a"><rect x="63" y="162" width="274" height="75" rx="8" fill="#74c0fc"/><rect x="162" y="132" width="76" height="80" fill="#f8fbff"/><rect x="162" y="210" width="76" height="10" fill="#74c0fc"/>${gl(130,22)}<path d="M162 210H238" stroke="#1c7ed6" stroke-width="2"/></g>`}
+  case 'salt':{const dish=`<ellipse cx="200" cy="190" rx="130" ry="26" fill="#f1f3f5" stroke="#495057" stroke-width="3"/><ellipse cx="200" cy="184" rx="110" ry="16" fill="#e9ecef"/>`;
+    return `<circle cx="40" cy="40" r="22" fill="#ffd43b"/>${dish}<g class="b"><ellipse cx="200" cy="184" rx="104" ry="13" fill="#74c0fc"/></g>
+    <g class="a">${[[150,182],[172,188],[196,180],[220,186],[244,181],[186,190],[232,191],[162,178],[208,176]].map(([x,y])=>`<rect x="${x}" y="${y}" width="9" height="9" fill="#fff" stroke="#adb5bd" stroke-width="1.5" transform="rotate(20 ${x+4} ${y+4})"/>`).join('')}</g>`}
+  }return ''}
+/* molecules for the new experiments: [left box, right box] */
+function exZoom2(zk){const W=(x,y)=>exMol(x,y,10),A=(x,y)=>exAir(x,y),S=(x,y)=>`<rect x="${x-6}" y="${y-6}" width="12" height="12" fill="#fff" stroke="#868e96" stroke-width="2"/>`,
+  at=(x,y,arr,f)=>arr.map(([a,b])=>f(x+a,y+b)).join('');
+  if(zk==='cup')return [at(40,70,[[6,10],[96,0],[40,52],[130,40],[10,108],[84,96],[122,118]],A),at(232,70,[[0,0],[34,4],[68,0],[102,4],[136,0],[16,30],[50,34],[84,30],[118,34],[0,60],[34,64],[68,60],[102,64],[136,60],[16,90],[50,94],[84,90],[118,94],[0,120],[68,120],[136,120]],W)];
+  if(zk==='salt')return [at(40,70,[[0,0],[40,6],[80,0],[120,6],[20,40],[100,40],[0,80],[60,84],[120,80],[30,120],[90,120]],W)+at(40,70,[[62,36],[22,100],[110,110],[44,0]],S),
+    at(240,170,[[0,0],[14,0],[28,0],[42,0],[56,0],[70,0],[7,-14],[21,-14],[35,-14],[49,-14],[63,-14],[28,-28],[42,-28]],S)+at(250,60,[[0,0],[80,20]],W)+`<path d="M258 92v-14M338 112v-14" stroke="#495057" stroke-width="2" marker-end="url(#exArr)"/>`];
+  return ['','']}
+/* ---------- Matter: "Cut it in half". Keep halving 4 g of clay: the grams shrink but never reach 0.
+   A 4 g ball is about 16 mm wide; each cut makes it 2^(1/3) times narrower, so 22 cuts reach 0.1 mm (too small to see),
+   29 a cell (20 µm), 39 a bacterium (2 µm), 72 a molecule (1 nm) and 76 about two atoms */
+const HALV={n:0,p:[null,null],anim:0};
+const HSTOPS=[22,29,39,72,76];
+const HALFT={
+mode:["Cut in half","Пополам","İkiye böl"],
+start:["This ball of clay weighs 4 g. Cut it in half and keep one half. Then cut that half again, and again.","Этот шарик пластилина весит 4 г. Разрежь его пополам и оставь одну половинку. Потом разрежь её снова, и ещё раз.","Bu oyun hamuru topu 4 g geliyor. Onu ikiye böl ve yarısını al. Sonra o yarıyı yine böl, tekrar tekrar."],
+q:[["If you keep cutting, will the piece ever weigh 0 g?","Если резать и резать, будет ли кусочек когда-нибудь весить 0 г?","Böldükçe bölersen, parça bir gün 0 g gelir mi?"],["You cannot see the piece now. Does it weigh 0 g?","Кусочек уже не видно. Он весит 0 г?","Parça artık görünmüyor. 0 g mı geliyor?"]],
+yes:[["Yes, one day it will be 0 g","Да, когда-нибудь будет 0 г","Evet, bir gün 0 g olur"],["Yes, 0 g","Да, 0 г","Evet, 0 g"]],
+no:[["No, never 0 g","Нет, никогда не будет 0 г","Hayır, asla 0 g olmaz"],["No, it still weighs a tiny bit","Нет, он всё ещё весит чуть-чуть","Hayır, hâlâ azıcık ağırlığı var"]],
+cut:["Cut in half","Разрезать пополам","İkiye böl"],many:["Keep cutting","Резать дальше","Bölmeye devam"],again:["Start again","Сначала","Baştan başla"],
+cuts:["Cuts: {n}","Разрезов: {n}","Kesim: {n}"],
+zeros:[["zero","zeros"],["ноль","нуля","нулей"],["sıfır"]],point:["after the point","после запятой","virgülden sonra"],
+dot:["still there, still weighs a tiny bit","всё ещё тут и всё ещё весит","hâlâ orada, hâlâ ağırlığı var"],
+kitchen:["A kitchen scale would show 0 g now. But the piece is still there, so our super scale still weighs it.","Кухонные весы теперь показали бы 0 г. Но кусочек ведь есть, и наши сверхточные весы его взвешивают.","Mutfak terazisi artık 0 g gösterirdi. Ama parça hâlâ orada, süper terazimiz onu tartıyor."],
+see:["Now the piece is too small to see: about as wide as a hair. No knife is this sharp, so from here on we imagine the cuts.","Теперь кусочек такой маленький, что его не видно: он шириной с волос. Такого острого ножа нет, поэтому дальше режем в воображении.","Parça artık görülemeyecek kadar küçük: bir saç teli kadar ince. Bu kadar keskin bıçak yok, bundan sonrasını hayal ediyoruz."],
+seeA:["It is still there and still weighs a tiny bit. Too small to see is not the same as nothing.","Он никуда не делся и всё ещё весит чуть-чуть. Не видно — не значит, что ничего нет.","Parça hâlâ orada ve azıcık ağırlığı var. Görünmemek, yok olmak demek değildir."],
+cell:["Now the piece is as small as one of your cells. Still not 0 g!","Теперь кусочек размером с одну клетку твоего тела. И всё ещё не 0 г!","Parça artık vücudundaki bir hücre kadar küçük. Hâlâ 0 g değil!"],
+bact:["As small as a bacterium. A microscope could still find it.","Размером с бактерию. В микроскоп его ещё можно найти.","Bir bakteri kadar küçük. Mikroskopla hâlâ bulunabilir."],
+mol:["As small as a molecule. No microscope that uses light can show it, but it still weighs something.","Размером с молекулу. Ни один световой микроскоп его не покажет, но он всё равно что-то весит.","Bir molekül kadar küçük. Işıkla çalışan hiçbir mikroskop onu gösteremez, ama yine de bir ağırlığı var."],
+atom:["Now it is only about two atoms. Cut again and it is not clay any more. But every atom weighs a tiny bit, so the scale never shows 0 g. Air, vapour and sugar in tea weigh something too!","Теперь это всего около двух атомов. Разрежешь ещё — и это уже не пластилин. Но каждый атом весит чуть-чуть, поэтому весы никогда не покажут 0 г. И воздух, и пар, и сахар в чае тоже что-то весят!","Artık sadece iki kadar atom kaldı. Bir daha bölersen artık oyun hamuru olmaz. Ama her atomun azıcık ağırlığı var, bu yüzden terazi asla 0 g göstermez. Hava, buhar ve çaydaki şeker de bir şey tartar!"]};
+const hMass=n=>4/2**n;
+function hFmt(m){const e=Math.floor(Math.log10(m)+1e-9),l=S.lang;
+  if(e>=-10)return {s:m.toLocaleString(l,{maximumSignificantDigits:e>=-6?3:2}),z:-e-1>4?-e-1:0};
+  const sep=(.5).toLocaleString(l)[1],d=Math.round(m/10**(e-1));return {s:`0${sep}000…000${d}`,z:-e-1}}
+function hZeros(z){const li=LX(),f=HALFT.zeros[li];let w;
+  if(li===1)w=f[{one:0,few:1}[new Intl.PluralRules('ru').select(z)]??2];else if(li===0)w=f[z===1?0:1];else w=f[0];
+  return `${z} ${w} ${HALFT.point[li]}`}
+function halfFigure(){const n=HALV.n,li=LX(),g=L().gU||'g',m=hFmt(hMass(n)),r=46*2**(-n/3),k=HSTOPS.filter(s=>s<=n).length;
+  const ball=r>=3?`<circle class="hball" cx="200" cy="${(196-r).toFixed(1)}" r="${r.toFixed(1)}" fill="#ff922b" stroke="#d9480f" stroke-width="${Math.min(3,r/4).toFixed(1)}"/>`
+    :`<circle cx="200" cy="192" r="2.5" fill="#d9480f"/><circle cx="200" cy="192" r="16" fill="none" stroke="#d9480f" stroke-width="2" stroke-dasharray="4 4"/><path d="M200 172V150" stroke="#495057" stroke-width="2"/><text x="200" y="140" class="exl" text-anchor="middle">${esc(HALFT.dot[li])}</text>`;
+  return `<svg viewBox="0 0 400 260" role="img" class="exs done" aria-label="${esc(m.s+' '+g)}"><rect x="95" y="196" width="210" height="10" rx="4" fill="#adb5bd"/><rect x="75" y="206" width="250" height="44" rx="8" fill="#dee2e6" stroke="#868e96" stroke-width="2"/><rect x="95" y="212" width="210" height="32" rx="4" fill="#212529"/><text x="200" y="234" class="lcd">${esc(m.s+' '+g)}</text>${ball}
+    ${n?`<path d="M368 76l-26 46" stroke="#868e96" stroke-width="7" stroke-linecap="round"/><path d="M368 76l12-20" stroke="#495057" stroke-width="11" stroke-linecap="round"/>`:''}
+    <text x="16" y="28" class="exl">${esc(fill(HALFT.cuts[li],{n}))}</text>${m.z?`<text x="16" y="48" class="exl">${esc(hZeros(m.z))}</text>`:''}</svg>`}
+function halfCard(){const n=HALV.n,li=LX(),t=TL(),qi=n<HSTOPS[0]?0:1,p=HALV.p[qi],busy=HALV.anim;
+  const txt=n>=76?HALFT.atom:n>=72?HALFT.mol:n>=39?HALFT.bact:n>=29?HALFT.cell:n>=22?(p==null?HALFT.see:HALFT.seeA):n>=4?HALFT.kitchen:HALFT.start;
+  const ask=(n===0||n===HSTOPS[0])&&!busy;
+  let h=factBox('m-half','',txt[li]);
+  if(ask){h+=`<div class="prompt"><span class="qp">${esc(HALFT.q[qi][li])}</span></div><div class="choices">${[0,1].map(i=>`<button data-hq="${i}" ${p!=null?'disabled':''} class="${p!=null&&i===1?'right':p===i?'no':''}">${esc((i?HALFT.no:HALFT.yes)[qi][li])}</button>`).join('')}</div>`;
+    if(p!=null)h+=`<div class="msg ${p===1?'ok':'bad'}">${esc(p===1?t.exRight:t.exWrong)}</div>`}
+  const wait=ask&&p==null,end=n>=76;
+  return h+`<div class="row">${end?'':`<button class="pill ib" id="h-cut" ${wait||busy?'disabled':''}><svg class="ic" aria-hidden="true"><use href="#i-scissors"/></svg><span class="bl">${esc(HALFT.cut[li])}</span></button>`}
+    ${n>=3&&!end?`<button class="pill alt ib" id="h-many" ${wait||busy?'disabled':''}><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="bl">${esc(HALFT.many[li])}</span></button>`:''}
+    ${n?`<button class="pill alt ib" id="h-again" ${busy?'disabled':''}><svg class="ic" aria-hidden="true"><use href="#i-refresh-cw"/></svg><span class="bl">${esc(HALFT.again[li])}</span></button>`:''}</div>`}
+function hUI(){const f=$('#tp-matter .tfig'),c=$('#tp-matter .tcard');if(!f||MV.mode!=='half')return;f.innerHTML=halfFigure();c.innerHTML=halfCard()}
+function hCut(many){if(HALV.anim)return;const to=many?HSTOPS.find(s=>s>HALV.n):HALV.n+1;if(to==null)return;
+  if(!many||matchMedia('(prefers-reduced-motion: reduce)').matches){HALV.n=to;hUI();return}
+  HALV.anim=1;const go=()=>{HALV.n++;if(HALV.n>=to){HALV.anim=0;hUI();return}hUI();setTimeout(go,45)};go()}
+$('#tp-matter').addEventListener('click',e=>{if(MV.mode!=='half')return;const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.hq){const qi=HALV.n?1:0;if(HALV.p[qi]!=null)return;HALV.p[qi]=+b.dataset.hq;tStar(HALV.p[qi]===1?2:1);hUI();return}
+  if(b.id==='h-cut')hCut(false);else if(b.id==='h-many')hCut(true);else if(b.id==='h-again'){HALV.n=0;HALV.p=[null,null];hUI()}});
+/* harder "Sort it!" items, each with the reason shown after the answer; toothpaste counts as either */
+const MSORT_X=[
+{k:'solid',w:["sand","песок","kum"],why:["Sand pours, but each tiny grain keeps its own shape. Sand is lots of tiny solids.","Песок сыплется, но каждая песчинка сохраняет свою форму. Песок — это много крошечных твёрдых тел.","Kum dökülür, ama her minik tane kendi şeklini korur. Kum, bir sürü minik katıdır."]},
+{k:'solid',w:["sugar","сахар","şeker"],why:["Sugar pours like sand, but each little grain is a hard solid.","Сахар сыплется, как песок, но каждая крупинка — твёрдое тело.","Şeker kum gibi dökülür, ama her küçük tanesi sert bir katıdır."]},
+{k:'solid',w:["sponge","губка","sünger"],why:["A sponge is soft and squishy, but it keeps its own shape. Its holes are full of air.","Губка мягкая, но сохраняет свою форму. Её дырочки полны воздуха.","Sünger yumuşaktır ama kendi şeklini korur. Delikleri havayla doludur."]},
+{k:'solid',w:["dough","тесто","hamur"],why:["Dough is soft, but it stays in the shape you make. A solid can be soft.","Тесто мягкое, но остаётся такой формы, какую ты слепил. Твёрдое тело может быть мягким.","Hamur yumuşaktır ama ona verdiğin şekilde kalır. Katı da yumuşak olabilir."]},
+{k:'liquid',w:["honey","мёд","bal"],why:["Honey is thick and slow, but it flows and takes the shape of its jar. It is a liquid.","Мёд густой и медленный, но он течёт и принимает форму банки. Это жидкость.","Bal koyu ve yavaştır, ama akar ve kavanozunun şeklini alır. O bir sıvıdır."]},
+{k:'liquid',w:["oil","растительное масло","sıvı yağ"],why:["Oil is not water, but it pours and takes the shape of its cup. It is a liquid.","Масло — не вода, но оно льётся и принимает форму чашки. Это жидкость.","Sıvı yağ su değildir, ama dökülür ve kabının şeklini alır. O bir sıvıdır."]},
+{k:['solid','liquid'],w:["toothpaste","зубная паста","diş macunu"],why:["A tricky one! Toothpaste keeps its shape on your brush, like a solid, but flows when you squeeze it, like a liquid. It is a paste, a bit of both.","Хитрый вопрос! На щётке паста держит форму, как твёрдое тело, а когда давишь на тюбик — течёт, как жидкость. Паста — немного и то и другое.","Zor bir soru! Diş macunu fırçanın üstünde katı gibi şeklini korur, ama sıkınca sıvı gibi akar. Macun, biraz ikisi birden."]}];
 const PALS=[['cat','#f59f00'],['dog','#7950f2'],['rabbit','#e64980']];
 
 /* drawing helpers: all scenes share a 400x260 box; .b is before, .a is after */
@@ -3493,7 +3667,7 @@ function exScene(e,li){const g=L().gU||'g';
   case 'kettle':return `<path d="M120 210V140Q120 110 160 108H220Q260 110 260 140V210Z" fill="#ff8787" stroke="#495057" stroke-width="3"/><path d="M150 108Q190 70 230 108" fill="none" stroke="#495057" stroke-width="6"/><path d="M258 150L310 118L318 126L262 172Z" fill="#ff8787" stroke="#495057" stroke-width="3"/>
     <g class="a">${[[350,96,14],[366,82,18],[384,70,16],[372,58,14],[392,50,12],[356,72,12]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#dee2e6" stroke-width="2" opacity=".95"/>`).join('')}
       <path d="M330 112L330 196" stroke="#adb5bd" stroke-width="2" stroke-dasharray="3 4"/><text x="330" y="214" class="exl" text-anchor="middle">${esc(e.zl[0][li])}</text><text x="398" y="30" class="exl" text-anchor="end">${esc(e.zl[1][li])}</text></g>`}
-  return ''}
+  return exScene2(e,li)}
 /* the same molecules before and after, side by side */
 function exZoom(e,li){const P=(x,y,s)=>s.map(([a,b])=>[x+a,y+b]);
   const grid=[0,1,2].flatMap(r=>[0,1,2,3].map(c=>[c*36,r*36])),jumble=[[4,6],[40,0],[70,14],[110,4],[12,42],[52,38],[90,48],[120,36],[0,80],[38,74],[78,86],[116,76]];
@@ -3509,7 +3683,8 @@ function exZoom(e,li){const P=(x,y,s)=>s.map(([a,b])=>[x+a,y+b]);
   case 'glass':A=L1(40,80,spread,(a,b)=>exMol(a,b,10));B=`<rect x="212" y="40" width="22" height="170" fill="#4263eb"/><rect x="234" y="40" width="6" height="170" fill="#dee2e6"/>`+L1(256,100,[[0,0],[2,22],[22,10],[20,32],[0,44],[40,24]],(a,b)=>exMol(a,b,10))+L1(320,70,[[0,0],[40,90]],(a,b)=>exMol(a,b,10));break;
   case 'bubble':A=L1(34,74,dense.slice(0,15).concat([[20,78],[60,82],[100,80]]),(a,b)=>exMol(a,b,10));
     B=L1(224,74,dense.filter(([a,b])=>!((a-60)**2+(b-40)**2<52*52)).concat([[0,80],[40,84],[130,84]]),(a,b)=>exMol(a,b,10))+`<circle cx="286" cy="116" r="44" fill="#e7f5ff" stroke="#74c0fc" stroke-width="2"/>`+L1(266,102,[[0,0],[40,10],[16,36]],(a,b)=>exMol(a,b,9));break;
-  case 'kettle':A=L1(40,80,spread,(a,b)=>exMol(a,b,10));B=[[236,80],[316,100],[256,160],[336,166]].map(([x,y])=>L1(x,y,[[0,0],[18,2],[8,16],[-8,12]],(a,b)=>exMol(a,b,9))).join('');break}
+  case 'kettle':A=L1(40,80,spread,(a,b)=>exMol(a,b,10));B=[[236,80],[316,100],[256,160],[336,166]].map(([x,y])=>L1(x,y,[[0,0],[18,2],[8,16],[-8,12]],(a,b)=>exMol(a,b,9))).join('');break;
+  default:[A,B]=exZoom2(e.zk)}
   return `<svg viewBox="0 0 400 230" role="img" class="exzoom"><defs><marker id="exArr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#495057"/></marker></defs>
     <rect x="10" y="30" width="185" height="190" rx="12" fill="#f8f9fa" stroke="#ced4da" stroke-width="2"/><rect x="205" y="30" width="185" height="190" rx="12" fill="#f8f9fa" stroke="#ced4da" stroke-width="2"/>
     <text x="102" y="20" class="exl" text-anchor="middle">${esc(e.zl[0][li])}</text><text x="297" y="20" class="exl" text-anchor="middle">${esc(e.zl[1][li])}</text>${A}${B}</svg>`}
@@ -3539,13 +3714,13 @@ function exPick(i){const e=EXP[MV.ex];MV.exPick=i;MV.exGo=true;MV.exZoom=false;S
   clearTimeout(MV.exT);MV.exT=setTimeout(()=>{MV.exGo=false},3200)}
 
 function renderMatter(){const t=TL(),li=LX();
-  $('#tp-matter').innerHTML=modeBar('m-modes',[['states','thermometer',t.states],['cycle','cloud-rain',t.cycle],['exp','flask-conical',t.exps],['who','smile',t.who],['sort','shield',t.msort]],MV.mode)+
+  $('#tp-matter').innerHTML=modeBar('m-modes',[['states','thermometer',t.states],['cycle','cloud-rain',t.cycle],['exp','flask-conical',t.exps],['who','smile',t.who],['sort','shield',t.msort],['half','scissors',HALFT.mode[li]]],MV.mode)+
    `<section class="tstage"><div class="tfig">${matterFigure()}</div><div class="tcard">${matterCard()}</div></section><section class="cintro">${factBox('m-what',MATTERT.whatT[li],MATTERT.what[li])}${factBox('m-part',MATTERT.partT[li],MATTERT.part[li])}${factBox('m-heat',MATTERT.heatT[li],MATTERT.heat[li])}</section>`;
   if(MV.mode==='states')mStart()}
 function mSetTemp(v){MV.goal=Math.max(-30,Math.min(130,v));
   if(!MV.ph){const had=MV.chg;MV.chg=[];mAdvance();if(!MV.ph)MV.chg=had}
   mUI()}
-function mNewSort(){const pool=[];['solid','liquid','gas'].forEach(k=>MATTER[k].ex[LX()].forEach(w=>pool.push({w,k})));let q;do q=pick(pool);while(MV.sortQ&&q.w===MV.sortQ.w);MV.sortQ=q}
+function mNewSort(){const pool=[];['solid','liquid','gas'].forEach(k=>MATTER[k].ex[LX()].forEach(w=>pool.push({w,k})));MSORT_X.forEach(x=>pool.push({w:x.w[LX()],k:x.k,why:x.why[LX()]}));let q;do q=pick(pool);while(MV.sortQ&&q.w===MV.sortQ.w);MV.sortQ=q}
 $('#tp-matter').addEventListener('click',e=>{const t=TL();
   const mb=e.target.closest('#m-modes button');if(mb){MV.mode=mb.dataset.v;MV.sel='';if(MV.mode==='sort')mNewSort();renderMatter();return}
   const b=e.target.closest('button');
@@ -3556,8 +3731,10 @@ $('#tp-matter').addEventListener('click',e=>{const t=TL();
   if(b&&b.dataset.who){const i=+b.dataset.who,w=WHO[MV.who];MV.whoPick=i;tStar(i===w.ans?2:1);renderMatter();if(innerWidth<900)$('#tp-matter .tcard .msg').scrollIntoView({behavior:'smooth',block:'center'});say('',w.says[w.ans][LX()]);return}
   if(b&&b.id==='m-whon'){MV.who=(MV.who+1)%WHO.length;MV.whoPick=null;renderMatter();return}
   if(b&&b.id==='m-heat'){mSetTemp(MV.goal+10);return}if(b&&b.id==='m-cool'){mSetTemp(MV.goal-10);return}
-  if(b&&b.dataset.ms){const ok=b.dataset.ms===MV.sortQ.k,m=$('#m-smsg');document.querySelectorAll('#m-sch button').forEach(x=>{x.disabled=true;x.classList.toggle('right',x.dataset.ms===MV.sortQ.k)});
-    if(ok){m.textContent=t.yes;m.className='msg ok';tStar(1)}else{b.classList.add('no');m.textContent=MATTER[MV.sortQ.k].name[LX()];m.className='msg bad'}
+  if(b&&b.id==='m-sn'){mNewSort();renderMatter();return}
+  if(b&&b.dataset.ms){const q=MV.sortQ,ks=[].concat(q.k),ok=ks.includes(b.dataset.ms),m=$('#m-smsg');document.querySelectorAll('#m-sch button').forEach(x=>{x.disabled=true;x.classList.toggle('right',ks.includes(x.dataset.ms))});
+    if(ok){m.textContent=t.yes;m.className='msg ok';tStar(1)}else{b.classList.add('no');m.textContent=ks.map(k=>MATTER[k].name[LX()]).join(' / ');m.className='msg bad'}
+    if(q.why){m.insertAdjacentHTML('afterend',factBox('m-swhy','',q.why)+`<div class="row"><button class="pill ib" id="m-sn"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="bl">${esc(t.exNext)}</span></button></div>`);return}
     setTimeout(()=>{mNewSort();renderMatter()},1700);return}
   const c=e.target.closest('[data-cy]');if(c){MV.sel=c.dataset.cy;renderMatter();say('',CYCLE[MV.sel].name[LX()])}});
 $('#tp-matter').addEventListener('input',e=>{if(e.target.id==='m-temp')mSetTemp(+e.target.value)});
