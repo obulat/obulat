@@ -631,8 +631,6 @@ h3{margin:var(--s2) 0 calc(-1*var(--s2));font-size:var(--fs-xl);font-weight:700}
 .bcred a{color:inherit}
 .bart .focus .org:not(.sel):not(.base){opacity:.3}
 .bart .org.sel{filter:drop-shadow(0 0 14px var(--glow)) drop-shadow(0 0 10px var(--brand))}
-.spinx{transform-box:fill-box;transform-origin:50% 50%;animation:spinx 8s linear infinite}
-@keyframes spinx{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
 @media(max-width:899px){.tstage{grid-template-columns:minmax(0,1fr)}.tfig>svg{max-height:60svh}}
 @media(max-width:600px){.tp .choices button{font-size:var(--fs-md)}.zlad button{grid-template-columns:minmax(0,8em) minmax(0,1fr)}.zlad.nob button{grid-template-columns:minmax(0,1fr)}}
 
@@ -1391,7 +1389,7 @@ d:12756,au:1.00,day:23.9,year:365.25,moons:1,temp:15,col:"#2e86de"},
 moon:{
 name:["Moon","Луна","Ay"],
 nick:["Earth's friend","Подруга Земли","Dünya'nın arkadaşı"],
-easy:["The Moon goes around the Earth. People have walked on it!","Луна летает вокруг Земли. Люди уже гуляли по ней!","Ay, Dünya'nın etrafında döner. İnsanlar onun üstünde yürüdü!"],
+easy:["We call it Earth's friend. In science it is Earth's satellite: it goes around the Earth. People have walked on it!","Её зовут подругой Земли, а по-научному Луна — спутник Земли: она летает вокруг Земли. Люди уже гуляли по ней!","Ona Dünya'nın arkadaşı deriz, ama bilimdeki adı Dünya'nın uydusudur: Dünya'nın etrafında döner. İnsanlar onun üstünde yürüdü!"],
 sci:["The Moon circles Earth in about 27 days and always shows us the same side. Twelve astronauts walked on it between 1969 and 1972.","Луна облетает Землю примерно за 27 дней и всегда повёрнута к нам одной стороной. С 1969 по 1972 год по ней ходили двенадцать астронавтов.","Ay, Dünya'nın etrafını yaklaşık 27 günde dolaşır ve bize hep aynı yüzünü gösterir. 1969 ile 1972 arasında on iki astronot Ay'da yürüdü."],
 d:3475,au:1,day:655.7,year:27.3,moons:0,temp:-20,col:"#c8c8c8"},
 mars:{
@@ -1431,9 +1429,10 @@ sys:["The solar system is the Sun and everything that goes around it. Eight plan
 dayT:["Why do day and night happen?","Почему бывают день и ночь?","Gece ve gündüz neden olur?"],
 day:["Earth spins like a top, once in about 24 hours. The side facing the Sun has day. The side facing away from the Sun has night.","Земля крутится, как юла, и делает один оборот примерно за 24 часа. На той стороне, что повёрнута к Солнцу, день. На другой стороне ночь.","Dünya bir topaç gibi kendi etrafında döner ve bir turu yaklaşık 24 saatte tamamlar. Güneş'e bakan tarafta gündüz olur. Güneş'e arkasını dönen tarafta ise gece olur."],
 seasonT:["Why do we have seasons?","Почему меняются времена года?","Mevsimler neden olur?"],
-season:["Seasons happen because Earth is tilted, not because it gets closer to the Sun. When your half of Earth leans toward the Sun, sunlight is stronger and days are longer, so it is summer. When it leans away, it is winter.","Времена года бывают потому, что Земля наклонена, а не потому, что она подлетает ближе к Солнцу. Когда твоя половина Земли наклонена к Солнцу, лучи греют сильнее и дни длиннее, и наступает лето. Когда она наклонена от Солнца, наступает зима.","Mevsimler, Dünya Güneş'e yaklaştığı için değil, Dünya'nın ekseni eğik olduğu için olur. Yaşadığın yarım küre Güneş'e doğru eğildiğinde ışınlar daha güçlü gelir ve günler uzar, yani yaz olur. Güneş'ten uzağa eğildiğinde kış olur."],
+season:["Seasons happen because Earth is tilted, not because it gets closer to the Sun. In summer your half of Earth gets the Sun high in the sky, so sunlight is stronger and days are longer. In winter the Sun stays low in the sky, so it is colder.","Времена года бывают потому, что Земля наклонена, а не потому, что она подлетает ближе к Солнцу. Летом над твоей половиной Земли Солнце поднимается высоко в небе, поэтому лучи греют сильнее и дни длиннее. Зимой Солнце стоит низко, поэтому холоднее.","Mevsimler, Dünya Güneş'e yaklaştığı için değil, Dünya'nın ekseni eğik olduğu için olur. Yazın yaşadığın yarım kürede Güneş gökyüzünde yükseğe çıkar, bu yüzden ışınlar daha güçlü gelir ve günler uzar. Kışın Güneş gökyüzünde alçakta kalır, bu yüzden hava soğuktur."],
+months:[["June","September","December","March"],["Июнь","Сентябрь","Декабрь","Март"],["Haziran","Eylül","Aralık","Mart"]],
 moonT:["Why does the Moon change shape?","Почему Луна меняет форму?","Ay neden şekil değiştirir?"],
-moon:["The Moon does not glow by itself. Sunlight lights up half of it, and as it goes around Earth we see more or less of that bright half. The whole cycle takes about 29.5 days.","Луна сама не светится. Солнце освещает её половину, а пока Луна летает вокруг Земли, мы видим то больше, то меньше этой светлой половины. Весь круг занимает около 29,5 дня.","Ay kendi kendine ışık saçmaz. Güneş Ay'ın yarısını aydınlatır; Ay, Dünya'nın etrafında dolanırken bu aydınlık yarının bazen çoğunu, bazen azını görürüz. Ay'ın evrelerinin tamamı yaklaşık 29,5 gün sürer."],
+moon:["The Moon is Earth's satellite: it travels around Earth. It does not glow by itself. Sunlight lights up half of it, and as it goes around Earth we see more or less of that bright half. The whole cycle takes about 29.5 days.","Луна — спутник Земли: она летает вокруг Земли. Сама Луна не светится. Солнце освещает её половину, а пока Луна летает вокруг Земли, мы видим то больше, то меньше этой светлой половины. Весь круг занимает около 29,5 дня.","Ay, Dünya'nın uydusudur: Dünya'nın etrafında dolanır. Ay kendi kendine ışık saçmaz. Güneş Ay'ın yarısını aydınlatır; Ay, Dünya'nın etrafında dolanırken bu aydınlık yarının bazen çoğunu, bazen azını görürüz. Ay'ın evrelerinin tamamı yaklaşık 29,5 gün sürer."],
 phases:[
 ["New moon","Waxing crescent","First quarter","Waxing gibbous","Full moon","Waning gibbous","Last quarter","Waning crescent"],
 ["Новолуние","Растущий серп","Первая четверть","Растущая Луна","Полнолуние","Убывающая Луна","Последняя четверть","Убывающий серп"],
@@ -2825,17 +2824,17 @@ $('#c-card').addEventListener('click',e=>{const b=e.target.closest('button');if(
 /* ---------- texts shared by the new topics ---------- */
 const TT={
 en:{exps:'Experiments',who:'Who is right?',exThink:'What do you think? Pick an answer, then watch.',exRight:'You were right!',exWrong:'Let\'s see what really happens.',exLook:'Look at the molecules',exBack:'Back to the experiment',exNext:'Next',whoP:'Read what they say. Tap the one who is right.',whoRight:'Yes, that is right!',whoWrong:'Not quite. The one who is right:',gU:'g',pals:['Cat','Dog','Rabbit'],zoomIn:'Zoom in',zoomOut:'Zoom out',open:'Explore this topic',planets:'Planets',daynight:'Day and night',seasons:'Seasons',moon:'Moon phases',order:'In order!',
-  dia:'Diameter',dist:'From the Sun',dayL:'Spins once in',yearL:'One year',moonsL:'Moons',tempL:'Temperature',km:'km',mkm:'million km',hrs:'hours',days:'days',sizeNote:'The planets are drawn to their true sizes compared with each other. Real distances between them are much, much bigger than shown here.',
+  dia:'Diameter',dist:'From the Sun',dayL:'Spins once in',yearL:'One year',moonsL:'Moons',tempL:'Temperature',km:'km',mkm:'million km',hrs:'hours',days:'days',dnDay:'Day',dnNight:'Night',dnTurn:'One turn = one day',dnAbove:'Seen from above the North Pole',invis:'invisible',cycNote:'Arrows show the order of steps. Water vapour is invisible.',sizeNote:'The planets are drawn to their true sizes compared with each other. Real distances between them are much, much bigger than shown here.',
   orderP:'Tap the planets in order, starting next to the Sun.',orderOk:'All eight in order!',orderNo:'Not that one. Which planet comes next?',
   states:'Solid, liquid, gas',cycle:'Water cycle',msort:'Sort it!',warmer:'Warmer',colder:'Colder',water:'Water at {t} °C',msortP:'Solid, liquid or gas?',
   organs:'Organs',dnaZ:'Zoom to DNA',bfind:'Find it!',findP:'Find:',next:'Next',yes:'Yes! Great reading!',no:'That is: {x}. Try again!',tapOrgan:'Tap a part of the body.',tapPlanet:'Tap a planet.',tapCycle:'Tap a part of the picture.',job:'Its job'},
 ru:{exps:'Опыты',who:'Кто прав?',exThink:'Как ты думаешь? Выбери ответ, а потом посмотри.',exRight:'Верно, так и есть!',exWrong:'Посмотрим, что будет на самом деле.',exLook:'Посмотреть на молекулы',exBack:'Назад к опыту',exNext:'Дальше',whoP:'Прочитай, что они говорят. Нажми на того, кто прав.',whoRight:'Да, это правильно!',whoWrong:'Не совсем. Прав:',gU:'г',pals:['Кот','Пёс','Кролик'],zoomIn:'Приблизить',zoomOut:'Отдалить',open:'Открыть тему',planets:'Планеты',daynight:'День и ночь',seasons:'Времена года',moon:'Фазы Луны',order:'По порядку!',
-  dia:'Диаметр',dist:'От Солнца',dayL:'Оборот вокруг себя',yearL:'Один год',moonsL:'Спутники',tempL:'Температура',km:'км',mkm:'млн км',hrs:'ч',days:'дней',sizeNote:'Планеты нарисованы в настоящем соотношении размеров. А настоящие расстояния между ними гораздо-гораздо больше, чем здесь.',
+  dia:'Диаметр',dist:'От Солнца',dayL:'Оборот вокруг себя',yearL:'Один год',moonsL:'Спутники',tempL:'Температура',km:'км',mkm:'млн км',hrs:'ч',days:'дней',dnDay:'День',dnNight:'Ночь',dnTurn:'Один оборот = одни сутки',dnAbove:'Вид сверху, над Северным полюсом',invis:'невидимый',cycNote:'Стрелки показывают, что за чем идёт. Водяной пар невидим.',sizeNote:'Планеты нарисованы в настоящем соотношении размеров. А настоящие расстояния между ними гораздо-гораздо больше, чем здесь.',
   orderP:'Нажимай на планеты по порядку, начиная от Солнца.',orderOk:'Все восемь по порядку!',orderNo:'Не эта. Какая планета дальше?',
   states:'Твёрдое, жидкость, газ',cycle:'Круговорот воды',msort:'Разложи!',warmer:'Теплее',colder:'Холоднее',water:'Вода при {t} °C',msortP:'Твёрдое, жидкость или газ?',
   organs:'Органы',dnaZ:'До ДНК',bfind:'Найди!',findP:'Найди:',next:'Дальше',yes:'Да! Отлично прочитано!',no:'Это: {x}. Попробуй ещё!',tapOrgan:'Нажми на часть тела.',tapPlanet:'Нажми на планету.',tapCycle:'Нажми на часть картинки.',job:'Работа'},
 tr:{exps:'Deneyler',who:'Kim haklı?',exThink:'Sence ne olacak? Bir cevap seç, sonra izle.',exRight:'Doğru tahmin!',exWrong:'Bakalım gerçekte ne olacak.',exLook:'Moleküllere bak',exBack:'Deneye dön',exNext:'Sonraki',whoP:'Ne dediklerini oku. Haklı olana dokun.',whoRight:'Evet, doğru!',whoWrong:'Tam değil. Haklı olan:',gU:'g',pals:['Kedi','Köpek','Tavşan'],zoomIn:'Yaklaş',zoomOut:'Uzaklaş',open:'Konuyu aç',planets:'Gezegenler',daynight:'Gece ve gündüz',seasons:'Mevsimler',moon:"Ay'ın evreleri",order:'Sırala!',
-  dia:'Çap',dist:"Güneş'e uzaklık",dayL:'Kendi etrafında bir tur',yearL:'Bir yıl',moonsL:'Uydular',tempL:'Sıcaklık',km:'km',mkm:'milyon km',hrs:'saat',days:'gün',sizeNote:'Gezegenler birbirlerine göre gerçek boyutlarında çizildi. Aralarındaki gerçek uzaklıklar burada gösterilenden çok çok daha büyük.',
+  dia:'Çap',dist:"Güneş'e uzaklık",dayL:'Kendi etrafında bir tur',yearL:'Bir yıl',moonsL:'Uydular',tempL:'Sıcaklık',km:'km',mkm:'milyon km',hrs:'saat',days:'gün',dnDay:'Gündüz',dnNight:'Gece',dnTurn:'Bir tur = bir gün',dnAbove:'Kuzey Kutbu\'nun üstünden görünüş',invis:'görünmez',cycNote:'Oklar adımların sırasını gösterir. Su buharı görünmez.',sizeNote:'Gezegenler birbirlerine göre gerçek boyutlarında çizildi. Aralarındaki gerçek uzaklıklar burada gösterilenden çok çok daha büyük.',
   orderP:"Gezegenlere Güneş'e en yakından başlayarak sırayla dokun.",orderOk:'Sekizi de sırayla!',orderNo:'O değil. Sırada hangi gezegen var?',
   states:'Katı, sıvı, gaz',cycle:'Su döngüsü',msort:'Ayır!',warmer:'Isıt',colder:'Soğut',water:'{t} °C sıcaklıkta su',msortP:'Katı mı, sıvı mı, gaz mı?',
   organs:'Organlar',dnaZ:"DNA'ya yolculuk",bfind:'Bul!',findP:'Bul:',next:'Sonraki',yes:'Evet! Harika okudun!',no:'Bu: {x}. Tekrar dene!',tapOrgan:'Vücudun bir bölümüne dokun.',tapPlanet:'Bir gezegene dokun.',tapCycle:'Resmin bir bölümüne dokun.',job:'Görevi'}};
@@ -2929,17 +2928,34 @@ function planetArt(id,cx,cy,r){const c=SPACE[id].col;
 function spaceFigure(){
   const t=TL(),li=LX();
   if(SPV.mode==='planets'||SPV.mode==='order'){
-    const k=70/71492;let x=60,items='';const H=240,cy=150;
+    const k=70/71492,gap=[26,28,32,40,50,60,72,24];let x=82,items='';const H=240,cy=150;
     const rs=PLANETS.map(p=>Math.max(1.6,SPACE[p].d/2*k));
-    PLANETS.forEach((p,i)=>{const r=rs[i];const extra=p==='saturn'?r*1.25:0;x+=r+extra+(i<4?22:12);const done=SPV.order.includes(p);
+    PLANETS.forEach((p,i)=>{const r=rs[i];const extra=p==='saturn'?r*1.25:0;x+=r+extra;const done=SPV.order.includes(p);
       items+=`<g class="org pl${SPV.sel===p?' sel':''}${done?' done':''}" data-p="${p}">${planetArt(p,x,cy,r)}<circle cx="${x}" cy="${cy}" r="${Math.max(r,16)}" fill="transparent"/><text class="lbl" x="${x}" y="${i<4&&i%2?cy-Math.max(r,10)-12:cy+Math.max(r,10)+22}" text-anchor="middle">${esc(SPACE[p].name[li])}</text></g>`;
-      x+=r+extra+12});
+      x+=r+extra+gap[i]});
     const W=x+20;
     return `<svg viewBox="0 0 ${W.toFixed(0)} ${H}" role="img"><rect width="${W.toFixed(0)}" height="${H}" fill="#0b0e22" rx="10"/><g class="org" data-p="sun"><circle cx="-640" cy="${cy}" r="680" fill="#ffb300"/></g>${items}</svg><p class="note">${esc(t.sizeNote)}</p>`}
-  if(SPV.mode==='daynight')return `<svg viewBox="0 0 400 260" role="img"><rect width="400" height="260" fill="#0b0e22" rx="10"/><circle cx="20" cy="130" r="60" fill="#ffb300"/>${[0,1,2,3,4].map(i=>`<path d="M90 ${70+i*30}h60" stroke="#ffe066" stroke-width="3" stroke-dasharray="8 6"/>`).join('')}
-    <clipPath id="ecl"><circle cx="260" cy="130" r="90"/></clipPath><circle cx="260" cy="130" r="90" fill="#1c7ed6"/><g clip-path="url(#ecl)"><g class="spinx"><path d="M200 90c30-20 60-5 55 20s-40 25-35 55-30 20-40 0-10-55 20-75zM300 140c25-10 45 5 40 30s-30 40-45 25-20-45 5-55z" fill="#51cf66"/></g><rect x="260" y="40" width="90" height="180" fill="#0b0e22" opacity=".6"/></g><circle cx="260" cy="130" r="90" fill="none" stroke="#a5d8ff" stroke-width="3"/></svg>`;
-  if(SPV.mode==='seasons'){const pos=[[200,40],[350,130],[200,220],[50,130]];
-    return `<svg viewBox="0 0 400 260" role="img"><rect width="400" height="260" fill="#0b0e22" rx="10"/><ellipse cx="200" cy="130" rx="150" ry="90" fill="none" stroke="#3b4170" stroke-width="2"/><circle cx="200" cy="130" r="30" fill="#ffb300"/>${pos.map(([x,y])=>`<g transform="rotate(23 ${x} ${y})"><circle cx="${x}" cy="${y}" r="18" fill="#1c7ed6"/><path d="M${x} ${y-28}V${y+28}" stroke="#fff" stroke-width="2"/><path d="M${x-18} ${y}h36" stroke="#51cf66" stroke-width="2"/></g>`).join('')}</svg>`}
+  if(SPV.mode==='daynight'){
+    /* seen from above the North Pole: the Sun is far bigger than Earth, its light arrives as parallel rays,
+       and the globe turns anticlockwise once a day, carrying the marked person into night and back out */
+    const cx=275,cy=140,R=86,still=matchMedia('(prefers-reduced-motion: reduce)').matches,
+      turn=still?'':`<animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="-360 ${cx} ${cy}" dur="12s" repeatCount="indefinite"/>`,
+      rays=[70,90,110,130,150,170,190,210].map(y=>{const dy=y-cy,xe=cx-Math.sqrt(R*R-dy*dy)-4;return `<path d="M48 ${y}H${xe.toFixed(0)}" stroke="#ffe066" stroke-width="2.5" stroke-dasharray="8 6"/>`}).join(''),
+      a=Math.PI*40/180,ax=(cx+120*Math.cos(a)).toFixed(1),ay1=(cy+120*Math.sin(a)).toFixed(1),ay2=(cy-120*Math.sin(a)).toFixed(1);
+    return `<svg viewBox="0 0 400 280" role="img" aria-label="${esc(t.dnTurn)}"><rect width="400" height="280" fill="#0b0e22" rx="10"/><circle cx="-520" cy="${cy}" r="560" fill="#ffb300"/>${rays}
+    <clipPath id="ecl"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath>
+    <g clip-path="url(#ecl)"><g><circle cx="${cx}" cy="${cy}" r="${R}" fill="#1c7ed6"/><path d="M215 95c20-25 55-20 50 5s-30 20-25 45-35 15-35-10 0-25 10-40zM300 70c30 0 50 25 40 45s-35 5-45-10-15-35 5-35zM290 175c25-5 45 15 35 35s-40 15-45 0 0-30 10-35zM205 175c15 5 25 25 10 35s-30-5-25-20z" fill="#51cf66"/><circle cx="${cx}" cy="${cy}" r="13" fill="#f8f9fa"/>${turn}</g>
+    <path d="M${cx} ${cy-R}A${R} ${R} 0 0 1 ${cx} ${cy+R}Z" fill="#0b0e22" opacity=".65"/></g>
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#a5d8ff" stroke-width="3"/>
+    <g><path d="M${cx-R} ${cy}h-14M${cx-R-8} ${cy-7}v14" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M${cx-R} ${cy}h-14M${cx-R-8} ${cy-7}v14" stroke="#e03131" stroke-width="4" stroke-linecap="round"/><circle cx="${cx-R-20}" cy="${cy}" r="6" fill="#e03131" stroke="#fff" stroke-width="2"/>${turn}</g>
+    <path d="M${ax} ${ay1}A120 120 0 0 0 ${ax} ${ay2}" fill="none" stroke="#ced4da" stroke-width="2.5"/><path d="M${ax} ${ay2}l2 12M${ax} ${ay2}l11 5" stroke="#ced4da" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="220" y="20" text-anchor="middle" fill="#ced4da" font-size="12">${esc(t.dnAbove)}</text>
+    <text x="215" y="47" text-anchor="middle" fill="#ffe066" font-size="15" font-weight="700">${esc(t.dnDay)}</text><text x="335" y="47" text-anchor="middle" fill="#a5d8ff" font-size="15" font-weight="700">${esc(t.dnNight)}</text>
+    <text x="${cx}" y="272" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">${esc(t.dnTurn)}</text></svg>`}
+  if(SPV.mode==='seasons'){
+    /* seen from above: a near-circular orbit, a Sun much bigger than Earth, and the axis tilted the same way all year */
+    const pos=[[105,130,105,172,'middle'],[200,225,226,230,'start'],[295,130,295,172,'middle'],[200,35,226,40,'start']];
+    return `<svg viewBox="0 0 400 260" role="img"><rect width="400" height="260" fill="#0b0e22" rx="10"/><circle cx="200" cy="130" r="95" fill="none" stroke="#3b4170" stroke-width="2"/><circle cx="200" cy="130" r="42" fill="#ffb300"/>${pos.map(([x,y,lx,ly,an],i)=>`<g transform="rotate(23 ${x} ${y})"><circle cx="${x}" cy="${y}" r="14" fill="#1c7ed6"/><path d="M${x} ${y-22}V${y+22}" stroke="#fff" stroke-width="2"/><path d="M${x-14} ${y}h28" stroke="#51cf66" stroke-width="2"/></g><text x="${lx}" y="${ly}" text-anchor="${an}" fill="#e9ecef" font-size="14" font-weight="700">${esc(SPACET.months[li][i])}</text>`).join('')}</svg>`}
   if(SPV.mode==='moon'){let g='';for(let i=0;i<8;i++){const cx=50+(i%4)*100,cy=i<4?60:180,r=32,f=i/8,lit=Math.cos(f*2*Math.PI),sw=f<.5?1:0;
       const rx=Math.abs(lit)*r;const d=`M${cx} ${cy-r}A${r} ${r} 0 0 ${sw} ${cx} ${cy+r}A${rx.toFixed(1)} ${r} 0 0 ${lit>0?1-sw:sw} ${cx} ${cy-r}Z`;
       g+=`<g class="org${SPV.moonSel===i?' sel':''}" data-ph="${i}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#343a40"/>${i===0?'':i===4?`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff3bf"/>`:`<path d="${d}" fill="#fff3bf"/>`}<text class="lbl" x="${cx}" y="${cy+r+18}" text-anchor="middle" style="font-size:13px">${SPACET.phases[li][i].split(" ").map((w,j)=>`<tspan x="${cx}" dy="${j?15:0}">${esc(w)}</tspan>`).join("")}</text></g>`}
@@ -2973,44 +2989,72 @@ $('#tp-space').addEventListener('click',e=>{const t=TL();
   SPV.sel=p;renderSpace();say('',SPACE[p].name[LX()])});
 
 /* ---------- topic: matter ---------- */
-const MV={mode:'states',temp:-15,sel:'',parts:null,raf:0,last:'',sortQ:null,ex:0,exPick:null,exGo:false,exZoom:false,who:0,whoPick:null};
-function mState(T){return T<0?'solid':T<100?'liquid':'gas'}
+const MV={mode:'states',temp:-15,goal:-15,st:'solid',ph:null,chg:[],chgAt:0,sel:'',parts:null,raf:0,last:'',sortQ:null,ex:0,exPick:null,exGo:false,exZoom:false,who:0,whoPick:null};
+/* Each particle has its own state. A change of state takes time: the thermometer waits at 0 °C or 100 °C
+   while the particles change one by one. A liquid always loses a few fast particles from its surface
+   (evaporation), more when it is warmer. Particles look the same in every state; only spacing and motion change. */
 function mStart(){
   const cv=$('#m-cv');if(!cv)return;const ctx=cv.getContext('2d');cancelAnimationFrame(MV.raf);
-  const W=cv.width=cv.clientWidth*2,H=cv.height=cv.clientHeight*2,N=64,r=W/34;
-  if(!MV.parts){MV.parts=[];const cols=8;for(let i=0;i<N;i++){const lx=W*.2+(i%cols)*(r*2.3),ly=H-r*1.5-Math.floor(i/cols)*(r*2.3);MV.parts.push({x:lx,y:ly,lx,ly,vx:0,vy:0})}}
+  const W=cv.width=cv.clientWidth*2,H=cv.height=cv.clientHeight*2,N=64,r=W/34,surf=H-r*10;if(!W)return;
+  /* ice is an open grid (spacing 2.3 r); liquid particles are pushed only to almost touching (2 r), so ice takes a little more room */
+  const lat=i=>[W*.2+(i%8)*r*2.3,H-r*1.5-Math.floor(i/8)*r*2.3];
+  if(!MV.parts){MV.parts=[];for(let i=0;i<N;i++){const[x,y]=lat(i);MV.parts.push({i,x,y,vx:0,vy:0,s:MV.st})}}
   const step=()=>{MV.raf=requestAnimationFrame(step);if($('#tp-matter').hidden||MV.mode!=='states')return;
-    const T=MV.temp,st=mState(T),sp=(T+40)/40;ctx.clearRect(0,0,W,H);
-    for(const p of MV.parts){
-      if(st==='solid'){p.x+=(p.lx-p.x)*.2+(Math.random()-.5)*sp*1.2;p.y+=(p.ly-p.y)*.2+(Math.random()-.5)*sp*1.2;p.vx=p.vy=0}
-      else{const v=st==='gas'?sp*3:sp*1.1;p.vx+=(Math.random()-.5)*v;p.vy+=(Math.random()-.5)*v+(st==='liquid'?.25:0);const lim=st==='gas'?v*4:v*1.6;p.vx=Math.max(-lim,Math.min(lim,p.vx));p.vy=Math.max(-lim,Math.min(lim,p.vy));
-        p.x+=p.vx;p.y+=p.vy;const top=st==='gas'?r:H*.48;
-        if(p.x<r){p.x=r;p.vx=Math.abs(p.vx)}if(p.x>W-r){p.x=W-r;p.vx=-Math.abs(p.vx)}if(p.y>H-r){p.y=H-r;p.vy=-Math.abs(p.vy)}if(p.y<top){p.y=top;p.vy=Math.abs(p.vy)}}
-      ctx.beginPath();ctx.arc(p.x,p.y,r*.9,0,7);ctx.fillStyle=st==='solid'?'#a5d8ff':st==='liquid'?'#339af0':'#d0ebff';ctx.fill();
+    const T=MV.temp,sp=(T+40)/40,P=MV.parts,ph=MV.ph;ctx.clearRect(0,0,W,H);
+    if(ph){const now=performance.now();if(now-(ph.t||0)>=40){ph.t=now;const k=ph.k,from=CHANGE[k].from,to=CHANGE[k].to;
+        if(k==='freeze')P.forEach(p=>{if(p.s==='gas')p.s='liquid'});
+        const c=P.filter(p=>p.s===from);
+        if(c.length){const q=k==='melt'?c.reduce((a,b)=>b.i>a.i?b:a):pick(c);q.s=to;if(to==='gas')q.vy=-sp*4}
+        else mPhaseDone()}}
+    else if(MV.st==='liquid'){const v=P.filter(p=>p.s==='gas'),want=Math.round(1+T/14);
+      if(v.length<want&&Math.random()<.03+T/2000){const q=P.filter(p=>p.s==='liquid').reduce((a,b)=>b.y<a.y?b:a);q.s='gas';q.vy=-sp*5;mEvap()}
+      else if(v.length&&Math.random()<(v.length>want?.03:.006))pick(v).s='liquid';
+      if(v.length)mEvap()}
+    const calm=!ph&&MV.st==='liquid';
+    for(const p of P){
+      if(p.s==='solid'){const[lx,ly]=lat(p.i);p.x+=(lx-p.x)*.1+(Math.random()-.5)*sp*1.2;p.y+=(ly-p.y)*.1+(Math.random()-.5)*sp*1.2;p.vx=p.vy=0;continue}
+      const gas=p.s==='gas',v=gas?sp*3:sp*1.1;p.vx+=(Math.random()-.5)*v;p.vy+=(Math.random()-.5)*v+(gas?0:p.y<surf?.8:.25);const lim=gas?v*4:v*1.6;p.vx=Math.max(-lim,Math.min(lim,p.vx));p.vy=Math.max(-lim,Math.min(lim,p.vy));
+      p.x+=p.vx;p.y+=p.vy;
+      if(gas&&calm&&p.y>surf-r){p.y=surf-r;p.vy=-Math.abs(p.vy)}}
+    const L=P.filter(p=>p.s!=='gas');
+    for(let it=0;it<3;it++)for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];if(a.s==='solid'&&b.s==='solid')continue;
+      const dx=b.x-a.x,dy=b.y-a.y,dd=dx*dx+dy*dy;if(dd>=4*r*r||dd<.01)continue;const m=(2*r-Math.sqrt(dd))/Math.sqrt(dd)*.5;
+      if(a.s==='solid'){b.x+=dx*m*2;b.y+=dy*m*2}else if(b.s==='solid'){a.x-=dx*m*2;a.y-=dy*m*2}else{a.x-=dx*m;a.y-=dy*m;b.x+=dx*m;b.y+=dy*m}}
+    for(const p of P){
+      if(p.s!=='solid'){if(p.x<r){p.x=r;p.vx=Math.abs(p.vx)}if(p.x>W-r){p.x=W-r;p.vx=-Math.abs(p.vx)}if(p.y>H-r){p.y=H-r;p.vy=-Math.abs(p.vy)}if(p.y<r){p.y=r;p.vy=Math.abs(p.vy)}}
+      ctx.beginPath();ctx.arc(p.x,p.y,r*.9,0,7);ctx.fillStyle='#339af0';ctx.fill();
       ctx.beginPath();ctx.arc(p.x-r*.35,p.y-r*.55,r*.32,0,7);ctx.arc(p.x+r*.35,p.y-r*.55,r*.32,0,7);ctx.fillStyle='#fff';ctx.fill()}};
   step()}
+/* the next step toward the slider's temperature: either a change of state (the thermometer waits) or the temperature itself */
+function mAdvance(){const g=MV.goal,st=MV.st,k=st==='solid'&&g>=0?'melt':st==='liquid'&&g>=100?'boil':st==='liquid'&&g<0?'freeze':st==='gas'&&g<100?'cond':'';
+  if(k){MV.temp=k==='melt'||k==='freeze'?0:100;MV.ph={k};if(!MV.chg.includes(k))MV.chg.push(k);MV.chgAt=Date.now()}else MV.temp=g}
+function mPhaseDone(){MV.st=CHANGE[MV.ph.k].to;MV.ph=null;MV.chgAt=Date.now();say('',MATTER[MV.st].name[LX()]);mAdvance();mUI()}
+function mEvap(){if(MV.chg.includes('evap')||Date.now()-MV.chgAt<6000)return;MV.chg=['evap'];MV.chgAt=Date.now();mUI()}
+function mUI(){const th=$('#tp-matter .mtherm');if(!th)return;
+  th.querySelector('i').style.height=((MV.temp+30)/160*100).toFixed(0)+'%';th.querySelector('b').textContent=MV.temp+' °C';
+  $('#m-cv').setAttribute('aria-label',MATTER[MV.st].name[LX()]);const sl=$('#m-temp');if(sl&&+sl.value!==MV.goal)sl.value=MV.goal;
+  $('#tp-matter .tcard').innerHTML=matterCard()}
 function matterFigure(){
   const t=TL(),li=LX();
   if(MV.mode==='exp')return exFigure();if(MV.mode==='who')return whoFigure();
   if(MV.mode==='cycle'){const G=(id,inner)=>`<g class="org${MV.sel===id?' sel':''}" data-cy="${id}">${inner}</g>`;
     return `<svg viewBox="0 0 400 280" role="img"><rect width="400" height="280" fill="#d0ebff" rx="10"/><circle cx="50" cy="45" r="28" fill="#ffd43b"/><path d="M240 280L330 110L400 190V280Z" fill="#8ce99a" stroke="#2b8a3e" stroke-width="3"/><path d="M0 230Q100 210 200 235T400 240V280H0Z" fill="#339af0"/>
-      ${G('evap',`<path d="M60 225c-8-15 8-25 0-40s8-25 0-40M100 225c-8-15 8-25 0-40s8-25 0-40M140 225c-8-15 8-25 0-40s8-25 0-40" fill="none" stroke="#1c7ed6" stroke-width="4" stroke-dasharray="6 6"/><path d="M52 150l8-14 8 14M92 150l8-14 8 14M132 150l8-14 8 14" fill="none" stroke="#1c7ed6" stroke-width="4"/>`)}
+      ${G('evap',`<path d="M60 222C55 185 170 190 170 142M105 222C100 192 195 192 195 142M150 222C150 196 220 192 220 142M364 132C362 122 352 116 336 114" fill="none" stroke="transparent" stroke-width="22"/><path d="M60 222C55 185 170 190 170 142M105 222C100 192 195 192 195 142M150 222C150 196 220 192 220 142M364 132C362 122 352 116 336 114" fill="none" stroke="#1864ab" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0 7"/><path d="M164 149l6-7 6 7M189 149l6-7 6 7M214 149l6-7 6 7M344 106L336 114L346 120" fill="none" stroke="#1864ab" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M366 154v-16M366 148c-8-2-12-8-12-14 7 0 12 5 12 12M366 144c6-2 10-7 10-13-6 0-10 5-10 11" fill="#2f9e44" stroke="#2b8a3e" stroke-width="2"/><text x="16" y="172" fill="#1864ab" font-size="13" font-style="italic">${esc(t.invis)}</text>`)}
       ${G('cond',`<path d="M150 90a28 28 0 0 1 52-14a24 24 0 0 1 44 12a20 20 0 0 1-4 40H160a22 22 0 0 1-10-38z" fill="#fff" stroke="#868e96" stroke-width="3"/>`)}
       ${G('prec',[0,1,2,3,4,5].map(k=>`<path d="M${255+k*14} ${140+(k%2)*8}l-6 22" stroke="#1971c2" stroke-width="4" stroke-linecap="round"/>`).join('')+`<path d="M250 88a24 24 0 0 1 44-10a20 20 0 0 1 36 10a18 18 0 0 1-4 34H262a20 20 0 0 1-12-34z" fill="#adb5bd" stroke="#495057" stroke-width="3"/>`)}
-      ${G('coll',`<path d="M330 200C300 215 280 230 250 235S200 240 190 240" fill="none" stroke="#1c7ed6" stroke-width="10" stroke-linecap="round"/>`)}</svg>`}
+      ${G('coll',`<path d="M330 200C300 215 280 230 250 235S200 240 190 240" fill="none" stroke="#1c7ed6" stroke-width="10" stroke-linecap="round"/>`)}</svg><p class="note">${esc(t.cycNote)}</p>`}
   if(MV.mode==='sort'){const q=MV.sortQ;return `<div class="msq"><div class="word">${esc(q.w)}</div></div>`}
-  const st=mState(MV.temp);
-  return `<div class="mbox"><canvas id="m-cv" aria-label="${esc(MATTER[st].name[li])}"></canvas><div class="mtherm"><div class="mt"><i style="height:${((MV.temp+30)/160*100).toFixed(0)}%"></i></div><b>${MV.temp} °C</b></div></div>
-    <div class="row mrow"><button class="pill alt" id="m-cool"><svg class="ic" aria-hidden="true"><use href="#i-snowflake"/></svg>${esc(t.colder)}</button><input type="range" id="m-temp" min="-30" max="130" step="5" value="${MV.temp}" aria-label="°C"><button class="pill" id="m-heat"><svg class="ic" aria-hidden="true"><use href="#i-thermometer"/></svg>${esc(t.warmer)}</button></div>`}
+  return `<div class="mbox"><canvas id="m-cv" aria-label="${esc(MATTER[MV.st].name[li])}"></canvas><div class="mtherm"><div class="mt"><i style="height:${((MV.temp+30)/160*100).toFixed(0)}%"></i></div><b>${MV.temp} °C</b></div></div>
+    <div class="row mrow"><button class="pill alt" id="m-cool"><svg class="ic" aria-hidden="true"><use href="#i-snowflake"/></svg>${esc(t.colder)}</button><input type="range" id="m-temp" min="-30" max="130" step="5" value="${MV.goal}" aria-label="°C"><button class="pill" id="m-heat"><svg class="ic" aria-hidden="true"><use href="#i-thermometer"/></svg>${esc(t.warmer)}</button></div>`}
 function matterCard(){
   const t=TL(),li=LX();
   if(MV.mode==='exp')return exCard();if(MV.mode==='who')return whoCard();
   if(MV.mode==='cycle'){if(!MV.sel)return `<div class="prompt"><div class="word" style="font-size:clamp(var(--fs-2xl),3vw,var(--fs-3xl))">${esc(t.tapCycle)}</div></div>`+factBox('m-c',MATTERT.cycleT[li],MATTERT.cycle[li]);
     const c=CYCLE[MV.sel];return `<div class="prompt">${bigWord(c.name[li])}</div>`+factBox('m-ce','',c.easy[li])}
   if(MV.mode==='sort')return `<div class="prompt"><span class="qp">${esc(t.msortP)}</span></div><div class="choices" id="m-sch">${['solid','liquid','gas'].map(k=>`<button data-ms="${k}">${esc(MATTER[k].name[li])}</button>`).join('')}</div><div class="msg" id="m-smsg"></div>`;
-  const st=mState(MV.temp),m=MATTER[st],ch=MV.last&&CHANGE[MV.last];
+  const m=MATTER[MV.st];
   return `<div class="prompt"><span class="qp">${esc(fill(t.water,{t:MV.temp}))}</span>${bigWord(m.name[li])}<div class="mex">${m.ex[li].map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>
-    ${ch?`<div class="fact mchange"><b class="fbt">→ ${esc(ch.name[li])}</b><div class="words" id="m-ch" data-text="${esc(ch.easy[li])}">${wordsHTML(ch.easy[li])}</div></div>`:''}
+    ${MV.chg.map((k,i)=>{const ch=CHANGE[k];return `<div class="fact mchange"><b class="fbt">→ ${esc(ch.name[li])}</b><div class="words" id="m-ch${i}" data-text="${esc(ch.easy[li])}">${wordsHTML(ch.easy[li])}</div></div>`}).join('')}
     ${factBox('m-se','',m.easy[li])}${S.sci?factBox('m-ss',L().sciL,m.sci[li]):''}`}
 /* ---------- Matter: experiments (predict, watch, look at the molecules) and "Who is right?" cartoons ----------
    Each one targets a misconception that research on children's ideas about matter keeps finding. */
@@ -3069,7 +3113,7 @@ const WHO=[
  says:[["It soaked into the pavement.","Она впиталась в асфальт.","Kaldırımın içine çekildi."],["It turned into invisible vapour and went into the air.","Она превратилась в невидимый пар и ушла в воздух.","Görünmez buhara dönüştü ve havaya karıştı."],["It just disappeared.","Она просто исчезла.","Öylece yok oldu."]],ans:1,
  why:["Water does not just disappear. Its molecules fly off into the air one by one. The air is full of invisible water vapour.","Вода не может просто исчезнуть. Её молекулы по одной улетают в воздух. В воздухе полно невидимого водяного пара.","Su öylece yok olmaz. Molekülleri tek tek havaya uçar. Hava görünmez su buharıyla doludur."]},
 {ic:'wind',sit:["Does air weigh anything?","Весит ли воздух что-нибудь?","Havanın ağırlığı var mı?"],
- says:[["No, air weighs nothing.","Нет, воздух ничего не весит.","Hayır, havanın ağırlığı yoktur."],["Air pulls things up, so it weighs less than nothing.","Воздух тянет вверх, поэтому весит меньше, чем ничего.","Hava her şeyi yukarı çeker, bu yüzden ağırlığı sıfırdan azdır."],["Yes, but very little.","Весит, но совсем чуть-чуть.","Evet, ama çok az."]],ans:2,
+ says:[["No, air weighs nothing.","Нет, воздух ничего не весит.","Hayır, havanın ağırlığı yoktur."],["Air pulls things up, so it weighs less than nothing.","Воздух тянет вверх, поэтому весит меньше, чем ничего.","Hava her şeyi yukarı çeker, bu yüzden ağırlığı sıfırdan azdır."],["Yes. A little air weighs very little, and a lot of air weighs a lot.","Да. Немного воздуха весит совсем чуть-чуть, а много воздуха весит много.","Evet. Az havanın ağırlığı çok azdır, çok havanın ağırlığı ise çoktur."]],ans:2,
  why:["Air is made of molecules, and every molecule has a tiny weight. The air in a small bedroom weighs about as much as a ten-year-old child!","Воздух состоит из молекул, а у каждой молекулы есть крошечный вес. Воздух в маленькой комнате весит примерно как десятилетний ребёнок!","Hava moleküllerden oluşur ve her molekülün minicik bir ağırlığı vardır. Küçük bir yatak odasındaki hava, yaklaşık on yaşında bir çocuk kadar ağırdır!"]},
 {ic:'cup-soda',sit:["A cold can of juice from the fridge gets covered in drops.","Холодная банка сока из холодильника покрылась каплями.","Buzdolabından çıkan soğuk meyve suyu kutusu damlalarla kaplandı."],
  says:[["Juice leaked through the can.","Сок просочился через банку.","Meyve suyu kutudan sızdı."],["The can is sweating, like a person.","Банка вспотела, как человек.","Kutu insan gibi terledi."],["Vapour from the air cooled on the cold can and turned into drops.","Пар из воздуха остыл на холодной банке и стал каплями.","Havadaki buhar soğuk kutuda soğudu ve damlalara dönüştü."]],ans:2,
@@ -3160,9 +3204,9 @@ function renderMatter(){const t=TL(),li=LX();
   $('#tp-matter').innerHTML=modeBar('m-modes',[['states','thermometer',t.states],['cycle','cloud-rain',t.cycle],['exp','flask-conical',t.exps],['who','smile',t.who],['sort','shield',t.msort]],MV.mode)+
    `<section class="tstage"><div class="tfig">${matterFigure()}</div><div class="tcard">${matterCard()}</div></section><section class="cintro">${factBox('m-what',MATTERT.whatT[li],MATTERT.what[li])}${factBox('m-part',MATTERT.partT[li],MATTERT.part[li])}${factBox('m-heat',MATTERT.heatT[li],MATTERT.heat[li])}</section>`;
   if(MV.mode==='states')mStart()}
-function mSetTemp(v){const before=mState(MV.temp);MV.temp=Math.max(-30,Math.min(130,v));const after=mState(MV.temp);
-  if(before!==after){const k=before+'>'+after;MV.last={'solid>liquid':'melt','liquid>solid':'freeze','liquid>gas':'boil','gas>liquid':'cond','solid>gas':'subl','gas>solid':'depo'}[k]||''}
-  const keepParts=MV.parts;renderMatter();MV.parts=keepParts;if(before!==after)say('',MATTER[after].name[LX()])}
+function mSetTemp(v){MV.goal=Math.max(-30,Math.min(130,v));
+  if(!MV.ph){const had=MV.chg;MV.chg=[];mAdvance();if(!MV.ph)MV.chg=had}
+  mUI()}
 function mNewSort(){const pool=[];['solid','liquid','gas'].forEach(k=>MATTER[k].ex[LX()].forEach(w=>pool.push({w,k})));let q;do q=pick(pool);while(MV.sortQ&&q.w===MV.sortQ.w);MV.sortQ=q}
 $('#tp-matter').addEventListener('click',e=>{const t=TL();
   const mb=e.target.closest('#m-modes button');if(mb){MV.mode=mb.dataset.v;MV.sel='';if(MV.mode==='sort')mNewSort();renderMatter();return}
@@ -3173,7 +3217,7 @@ $('#tp-matter').addEventListener('click',e=>{const t=TL();
   if(b&&b.id==='m-exn'){const seen=S.mexp||[],nx=EXP.findIndex((x,i)=>i>MV.ex&&!seen.includes(x.id));MV.ex=nx>=0?nx:(MV.ex+1)%EXP.length;MV.exPick=null;MV.exZoom=false;renderMatter();return}
   if(b&&b.dataset.who){const i=+b.dataset.who,w=WHO[MV.who];MV.whoPick=i;tStar(i===w.ans?2:1);renderMatter();if(innerWidth<900)$('#tp-matter .tcard .msg').scrollIntoView({behavior:'smooth',block:'center'});say('',w.says[w.ans][LX()]);return}
   if(b&&b.id==='m-whon'){MV.who=(MV.who+1)%WHO.length;MV.whoPick=null;renderMatter();return}
-  if(b&&b.id==='m-heat'){mSetTemp(MV.temp+10);return}if(b&&b.id==='m-cool'){mSetTemp(MV.temp-10);return}
+  if(b&&b.id==='m-heat'){mSetTemp(MV.goal+10);return}if(b&&b.id==='m-cool'){mSetTemp(MV.goal-10);return}
   if(b&&b.dataset.ms){const ok=b.dataset.ms===MV.sortQ.k,m=$('#m-smsg');document.querySelectorAll('#m-sch button').forEach(x=>{x.disabled=true;x.classList.toggle('right',x.dataset.ms===MV.sortQ.k)});
     if(ok){m.textContent=t.yes;m.className='msg ok';tStar(1)}else{b.classList.add('no');m.textContent=MATTER[MV.sortQ.k].name[LX()];m.className='msg bad'}
     setTimeout(()=>{mNewSort();renderMatter()},1700);return}
