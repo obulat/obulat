@@ -637,6 +637,7 @@ h3{margin:var(--s2) 0 calc(-1*var(--s2));font-size:var(--fs-xl);font-weight:700}
   #tp-elements.finding .pt{min-width:0;grid-template-columns:repeat(18,minmax(0,1fr));gap:var(--hair);margin-inline:calc(-1*var(--s2))}
   #tp-elements.finding .el{min-height:clamp(40px,6.4svh,56px);aspect-ratio:auto;padding:0;border-radius:var(--r1)}
   #tp-elements.finding .el small,#tp-elements.finding .el i,#tp-elements.finding .key{display:none}
+  #tp-elements.finding .pt.nums .el.hl small{display:block;position:static;font-size:var(--fs-3xs);line-height:1}
   #tp-elements.finding .el b{font-size:var(--fs-sm)}
   #tp-elements.finding .flab{font-size:var(--fs-3xs);padding:0;min-height:0}
   /* Lab and Make-a-molecule: atoms, tray and buttons first; the explanations follow */
@@ -2241,23 +2242,28 @@ $('#ptable').addEventListener('click',e=>{
 const POOL=[...Array(36)].map((_,i)=>i+1).concat([47,50,53,78,79,80,82,92]);
 function newQ(){const pool=S.sci?SYM.map((_,i)=>i+1):POOL;let z;do z=pool[Math.floor(Math.random()*pool.length)];while(z===quiz.z);
   quiz={z,tries:0,h:0,type:S.sci?['name','sym','p'][Math.floor(Math.random()*3)]:'name'};
-  highlight('');showQ();$('#q-msg').textContent='';$('#q-msg').className='qmsg';$('#q-clue').hidden=true;fitTable()}
+  highlight('');$('#ptable').classList.remove('nums');showQ();$('#q-msg').textContent='';$('#q-msg').className='qmsg';$('#q-clue').hidden=true;fitTable()}
 /* each tap on Hint gives the next clue: the element's family (its cells light up), then its protons, then its name read aloud */
 const PLR={};
 function plural(n,forms){const r=(PLR[S.lang]||(PLR[S.lang]=new Intl.PluralRules(S.lang))).select(n);return forms.length>2?forms[r==='one'?0:r==='few'?1:2]:forms[r==='one'?0:1]}
 function showClue(){const t=L(),q=quiz,c=catOf(q.z),el=$('#q-clue');if(!q.h){el.hidden=true;return}
   let txt=fill(t.hCat,{c:CAT[S.lang][c][S.lang==='en'?1:0].toLocaleLowerCase(S.lang)});
   if(q.h>1)txt+=' '+(q.type==='p'?fill(t.hSym,{s:SYM[q.z-1][0]}):fill(t.hP,{n:q.z,pw:plural(q.z,t.pw)}));
+  $('#ptable').classList.toggle('nums',q.h>1&&q.type!=='p');
   el.innerHTML=`<i class="c-${c}"></i><span>${esc(txt)}</span>`;el.hidden=false;fitTable()}
 function hint(){const q=quiz;q.h++;logEv(q.z,2);if(q.h===1)highlight(catOf(q.z),true);showClue();if(q.h>=3)say(`name/${S.lang}/${q.z}`,nm(q.z))}
 function showQ(){const t=L(),q=quiz,w=$('#q-word');$('#q-prompt').textContent=q.type==='sym'?t.qSym:q.type==='p'?t.qP:t.prompt;
   if(q.type==='name')setWord(w,nm(q.z));else{w.classList.remove('sy');w.textContent=q.type==='sym'?SYM[q.z-1]:q.z}}
+/* the quiz says which element was tapped, and on a right answer links the name to the symbol */
+const QZT={yes:["Yes! {n} is {s}.","Да! {n} — это {s}.","Evet! {n} elementinin simgesi {s}."],
+  no:["That is {s}: {n}.","Это {s}: {n}.","Bu {s}: {n}."],
+  noP:["That is {s}: {n}, with {z} {pw}.","Это {s}: {n}, у него {z} {pw}.","Bu {s}: {n}, {z} protonu var."]};
 function answer(z,b){
-  const m=$('#q-msg');
+  const m=$('#q-msg'),li={en:0,ru:1,tr:2}[S.lang];
   if(z===quiz.z){b.classList.add('right');S.stars+=quiz.tries||quiz.h?1:2;save();progress();
-    const y=L().yes;m.textContent=y[Math.floor(Math.random()*y.length)];m.className='qmsg ok';
+    m.textContent=fill(QZT.yes[li],{n:nm(z),s:SYM[z-1]});m.className='qmsg ok';
     logEv(z,3);if(quiz.type==='name'&&addSticker(z))setTimeout(()=>toast('★ '+L().sticker),300);say(`name/${S.lang}/${z}`,nm(z));setTimeout(()=>{b.classList.remove('right');if(mode==='quiz')newQ()},1800)}
-  else{quiz.tries++;logEv(quiz.z,1);b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');m.textContent=L().no;m.className='qmsg bad';fitTable()}
+  else{quiz.tries++;logEv(quiz.z,1);b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');m.textContent=fill(QZT[quiz.type==='p'?'noP':'no'][li],{s:SYM[z-1],n:nm(z),z,pw:plural(z,L().pw)});m.className='qmsg bad';fitTable()}
 }
 $('#q-hint').onclick=hint;
 $('#q-start').onclick=()=>setMode('quiz');
@@ -3044,8 +3050,54 @@ function cPhoneFit(){if(innerWidth>600||(CV.view!=='animal'&&CV.view!=='plant'))
   const l=$('#c-card .list'),b=l&&l.querySelector('[aria-pressed=true]');if(b)l.scrollLeft=b.offsetLeft-(l.clientWidth-b.offsetWidth)/2;
   if(!CV.sel)return;requestAnimationFrame(()=>{const f=$('#c-fig').getBoundingClientRect(),c=$('#c-card').getBoundingClientRect();
     if(c.top<f.bottom||c.top>innerHeight-160)scrollBy(0,c.top-f.bottom-8)})}
-function cNewFind(){const pool=CIN[CV.cell];let q;do q=pool[Math.floor(Math.random()*pool.length)];while(q===CV.find&&pool.length>1);CV.find=q;CV.tries=0}
-function cNewSort(){let q;do q=CORGS[Math.floor(Math.random()*CORGS.length)].id;while(q===CV.sortQ);CV.sortQ=q}
+function cNewFind(){clearTimeout(CV.ft);CV.find=findPick('c-'+CV.cell,CIN[CV.cell],CV.find);CV.tries=0;CV.lock=false}
+function cNewSort(){clearTimeout(CV.st);let q;do q=CORGS[Math.floor(Math.random()*CORGS.length)].id;while(q===CV.sortQ);CV.sortQ=q}
+/* Find games (Cells, Body, Body by job) pay a first try: 1 star then, none after a miss.
+   After two misses the answer lights up and comes back three questions later. */
+const FINDQ={};
+function findPick(key,pool,last){const q=FINDQ[key]||(FINDQ[key]={n:0,due:[]});q.n++;
+  const i=q.due.findIndex(d=>d.at<=q.n&&d.id!==last&&pool.includes(d.id));if(i>=0)return q.due.splice(i,1)[0].id;
+  const fresh=pool.filter(id=>id!==last&&!q.due.some(d=>d.id===id));return pick(fresh.length?fresh:pool)}
+function findLater(key,id){const q=FINDQ[key]||(FINDQ[key]={n:0,due:[]});if(!q.due.some(d=>d.id===id))q.due.push({id,at:q.n+3})}
+const readMs=txt=>Math.min(6500,1600+txt.length*45);
+/* feedback about the task: a right find says what the part does, a miss says what to look for */
+const FBT={
+  cYes:["Yes, the {x}! {j}","Да, это «{x}»! {j}","Evet, bu {x}! {j}"],
+  cNo:["That is the {x}. Look for this: {c}","Это «{x}». Ищи вот что: {c}","Bu {x}. Şunu ara: {c}"],
+  bNo:["That is: {x}. Look for this: {c}","Это: {x}. Ищи вот что: {c}","Bu: {x}. Şunu ara: {c}"],
+  bJobNo:["That is: {x}. {j}","Это: {x}. {j}","Bu: {x}. {j}"],
+  shown:["Here it is: {x}. We will ask about it again soon.","Вот где это: {x}. Скоро спросим ещё раз.","İşte burada: {x}. Birazdan yine soracağız."]};
+/* what each cell part does, one sentence */
+const CWHY={
+membrane:["It lets good things in and sends waste out.","Она впускает нужное и выпускает лишнее.","İyi şeyleri içeri alır, atıkları dışarı atar."],
+wall:["It is a stiff box that helps a plant stand up tall.","Это жёсткая коробка, она помогает растению стоять прямо.","Bitkinin dik durmasına yardım eden sert bir kutudur."],
+cytoplasm:["All the other parts float in this jelly.","В этом желе плавают все остальные части.","Diğer bütün parçalar bu jölenin içinde yüzer."],
+nucleus:["It keeps the DNA, the cell's instructions.","В нём хранится ДНК — инструкции клетки.","Hücrenin talimatları olan DNA'yı saklar."],
+mito:["They turn the energy in food into energy the cell can use.","Они превращают энергию из еды в такую, которой клетка может пользоваться.","Besinlerdeki enerjiyi hücrenin kullanabileceği enerjiye çevirirler."],
+ribo:["They build proteins, the cell's building blocks.","Они делают белки — детали, из которых строится клетка.","Hücrenin yapı taşları olan proteinleri yaparlar."],
+er:["Things travel along its folded tubes.","По её трубочкам вещества перемещаются по клетке.","Maddeler onun kıvrımlı borularında taşınır."],
+golgi:["It packs things into little bags and sends them out.","Он упаковывает вещества в пузырьки и отправляет их.","Maddeleri küçük keseciklere paketleyip gönderir."],
+lyso:["They break down old parts so they can be used again.","Они разбирают старые части, чтобы всё пошло в дело.","Eski parçaları parçalayıp yeniden kullanılır hâle getirirler."],
+vacuole:["It stores water and other things the cell needs.","Она хранит воду и другие запасы клетки.","Suyu ve hücrenin ihtiyaç duyduğu başka şeyleri depolar."],
+chloro:["They use sunlight to make sugar for the plant.","Они с помощью солнечного света делают сахар для растения.","Güneş ışığıyla bitki için şeker yaparlar."],
+centri:["They help the cell split in two.","Они помогают клетке разделиться надвое.","Hücrenin ikiye bölünmesine yardım ederler."]};
+/* Plant or animal?: why each part is where it is */
+const CSORTWHY={
+membrane:["Every cell needs a skin that lets things in and out.","Каждой клетке нужна плёнка, которая впускает и выпускает вещества.","Her hücrenin, maddeleri içeri alıp dışarı atan bir zara ihtiyacı vardır."],
+wall:["A stiff wall helps a plant stand up. Animal cells stay soft.","Жёсткая стенка помогает растению стоять. Клетки животных остаются мягкими.","Sert duvar bitkinin dik durmasına yardım eder. Hayvan hücreleri yumuşak kalır."],
+cytoplasm:["Every cell is filled with this jelly.","Каждая клетка заполнена этим желе.","Her hücrenin içi bu jöleyle doludur."],
+nucleus:["Plant and animal cells both keep their DNA in a nucleus.","И растения, и животные хранят ДНК в ядре.","Bitki ve hayvan hücreleri DNA'larını çekirdekte saklar."],
+mito:["Plants need energy from food too, so both kinds of cells have them.","Растениям тоже нужна энергия из пищи, поэтому они есть у обоих.","Bitkilerin de besinlerden enerjiye ihtiyacı var, bu yüzden ikisinde de bulunur."],
+ribo:["Every cell builds proteins, so every cell has them.","Каждая клетка делает белки, поэтому они есть в каждой клетке.","Her hücre protein yapar, bu yüzden her hücrede bulunur."],
+er:["Both kinds of cells move things along these tubes.","В клетках обоих видов вещества движутся по этим трубочкам.","İki tür hücrede de maddeler bu borularda taşınır."],
+golgi:["Both kinds of cells pack things up and send them out.","Клетки обоих видов упаковывают и отправляют вещества.","İki tür hücre de maddeleri paketleyip gönderir."],
+lyso:["Animal cells have lots of them, plant cells only a few.","У клеток животных их много, у клеток растений совсем мало.","Hayvan hücrelerinde çok, bitki hücrelerinde ise az bulunur."],
+vacuole:["A plant cell has one huge one full of water. An animal cell has only small ones.","У клетки растения одна огромная вакуоль с водой, у клетки животного только маленькие.","Bitki hücresinde suyla dolu kocaman bir koful vardır. Hayvan hücresinde sadece küçükleri olur."],
+chloro:["Only plants make their own food from sunlight. Animals eat their food.","Только растения делают себе еду из солнечного света. Животные свою еду едят.","Sadece bitkiler besinini güneş ışığıyla kendisi yapar. Hayvanlar besinini yer."],
+centri:["Most plant cells split in two without them.","Большинство клеток растений делятся и без них.","Çoğu bitki hücresi onlar olmadan da ikiye bölünür."]};
+/* a part's name inside a sentence: small first letter in English and Turkish (Golgi is a person's name) */
+const cIn=id=>{const n=ctx(id,'name');return S.lang==='ru'||/^Golgi/.test(n)?n:n[0].toLocaleLowerCase(S.lang)+n.slice(1)};
+function cShow(id){const svg=$('#c-fig svg');if(!svg)return;svg.classList.add('focus');svg.querySelectorAll('.org').forEach(o=>o.classList.toggle('sel',o.dataset.o===id))}
 
 /* ---------- events ---------- */
 $('#c-modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;CV.view=b.dataset.v;
@@ -3053,8 +3105,11 @@ $('#c-modes').addEventListener('click',e=>{const b=e.target.closest('button');if
   if(CV.view==='animal'||CV.view==='plant'){CV.cell=CV.view;CV.sel=''}
   if(CV.view==='find'){cNewFind()}if(CV.view==='sort'){cNewSort()}if(CV.view==='made'&&!CV.mk)cMadeNew();renderCells()});
 $('#c-fig').addEventListener('click',e=>{const o=e.target.closest('.org');if(!o)return;const id=o.dataset.o;
-  if(CV.view==='find'){const m=$('#c-fmsg'),t=LC();if(id===CV.find){if(!S.cells.found.includes(id))S.cells.found.push(id);cStar(1);m.textContent=t.yes[Math.floor(Math.random()*t.yes.length)];m.className='msg ok';o.classList.add('flash');say('',ctx(id,'name'));setTimeout(()=>{cNewFind();renderCells()},1600)}
-    else{CV.tries++;m.textContent=fill(t.no,{x:ctx(id,'name')});m.className='msg bad';o.classList.add('flash');setTimeout(()=>o.classList.remove('flash'),1300)}return}
+  if(CV.view==='find'){if(CV.lock)return;const m=$('#c-fmsg'),li=cli(),again=()=>{if(CV.view==='find'){cNewFind();renderCells()}};
+    if(id===CV.find){CV.lock=true;if(!S.cells.found.includes(id))S.cells.found.push(id);if(!CV.tries)cStar(1);m.textContent=fill(FBT.cYes[li],{x:cIn(id),j:CWHY[id][li]});m.className='msg ok';o.classList.add('flash');say('',ctx(id,'name'));CV.ft=setTimeout(again,readMs(m.textContent))}
+    else{CV.tries++;o.classList.add('flash');setTimeout(()=>o.classList.remove('flash'),1300);
+      if(CV.tries>=2){CV.lock=true;findLater('c-'+CV.cell,CV.find);m.textContent=fill(FBT.shown[li],{x:cIn(CV.find)});cShow(CV.find);CV.ft=setTimeout(again,readMs(m.textContent)+800)}
+      else m.textContent=fill(FBT.cNo[li],{x:cIn(id),c:DUCELL[CV.find][li]});m.className='msg bad'}return}
   if(CV.view==='sort')return;
   if(CV.view==='compare'){CV.cell=o.closest('svg').dataset.cell;CV.view=CV.cell}
   CV.sel=id;renderCells();say('',ctx(id,'name'))});
@@ -3064,8 +3119,9 @@ $('#c-card').addEventListener('click',e=>{const b=e.target.closest('button');if(
   if(b.id==='c-fexit'){CV.view=CV.cell;CV.sel='';renderCells();scrollTo(0,0);return}
   if(b.id==='c-snext'){cNewSort();renderCells();return}
   if(b.dataset.s){const ans=CORGS.find(o=>o.id===CV.sortQ).where,t=LC(),m=$('#c-smsg');document.querySelectorAll('#c-sch button').forEach(x=>{x.disabled=true;x.classList.toggle('right',x.dataset.s===ans)});
-    if(b.dataset.s===ans){m.textContent=t.sortOk;m.className='msg ok';S.cells.sorted++;cStar(1)}else{b.classList.add('no');m.textContent=fill(t.sortNo,{x:cWhere(ans)});m.className='msg bad'}
-    setTimeout(()=>{cNewSort();renderCells()},1900)}});
+    const why=CSORTWHY[CV.sortQ][cli()];
+    if(b.dataset.s===ans){m.textContent=t.sortOk+' '+why;m.className='msg ok';S.cells.sorted++;cStar(1)}else{b.classList.add('no');m.textContent=fill(t.sortNo,{x:cWhere(ans)})+' '+why;m.className='msg bad'}
+    CV.st=setTimeout(()=>{if(CV.view==='sort'){cNewSort();renderCells()}},readMs(m.textContent)+300)}});
 
 /* "Who is right?" for cells: one cell can be a whole living thing, and big animals have more cells, not bigger ones */
 const WHO_CELLS=[
@@ -3277,6 +3333,14 @@ function planetArt(id,cx,cy,r){const c=SPACE[id].col;
   if(id==='earth')x+=`<path d="M${cx-r*.5} ${cy-r*.3}q${r*.4} ${-r*.4} ${r*.7} 0t${r*.2} ${r*.6}" fill="#51cf66"/>`;
   if(id==='uranus')x+=`<ellipse cx="${cx}" cy="${cy}" rx="${r*.25}" ry="${r*1.6}" fill="none" stroke="#a5f3fc" stroke-width="1.5"/>`;
   return x}
+/* In order!: the figure shows the Sun and eight empty orbit slots, numbered but not named and not tappable,
+   so the order has to come from memory; a slot fills in when the child names its planet */
+function orderSlot(p,i,x,cy,r,done){const ly=i<4&&i%2?cy-Math.max(r,10)-12:cy+Math.max(r,10)+22;
+  return `<circle cx="-640" cy="${cy}" r="${(x+640).toFixed(1)}" fill="none" stroke="#2b3163" stroke-width="1.5"/>`+(done
+    ?`<g class="pl done">${planetArt(p,x,cy,r)}<text class="lbl" x="${x}" y="${ly}" text-anchor="middle">${esc(SPACE[p].name[LX()])}</text></g>`
+    :`<circle cx="${x}" cy="${cy}" r="11" fill="#0b0e22" stroke="#8d95c9" stroke-width="2" stroke-dasharray="4 3"/><text class="lbl" x="${x}" y="${ly}" text-anchor="middle">${i+1}</text>`)}
+const ORDT={miss:["Not yet: {x} is planet number {n} from the Sun. Which planet is number {k}?","Пока нет: {x} — планета номер {n} от Солнца. Какая планета номер {k}?","Henüz değil: {x}, Güneş'ten {n}. gezegen. {k}. gezegen hangisi?"],
+  clean:["No mistakes: 3 stars!","Без ошибок: 3 звезды!","Hiç hata yok: 3 yıldız!"]};
 function spaceFigure(){
   const t=TL(),li=LX();
   if(SPX_VIEW[SPV.mode])return SPX_VIEW[SPV.mode][0]();
@@ -3284,10 +3348,11 @@ function spaceFigure(){
     const k=70/71492,gap=[26,28,32,40,50,60,72,24];let x=82,items='';const H=240,cy=150;
     const rs=PLANETS.map(p=>Math.max(1.6,SPACE[p].d/2*k));
     PLANETS.forEach((p,i)=>{const r=rs[i];const extra=p==='saturn'?r*1.25:0;x+=r+extra;const done=SPV.order.includes(p);
+      if(SPV.mode==='order'){items+=orderSlot(p,i,x,cy,r,done);x+=r+extra+gap[i];return}
       items+=`<g class="org pl${SPV.sel===p?' sel':''}${done?' done':''}" data-p="${p}">${planetArt(p,x,cy,r)}<circle cx="${x}" cy="${cy}" r="${Math.max(r,16)}" fill="transparent"/><text class="lbl" x="${x}" y="${i<4&&i%2?cy-Math.max(r,10)-12:cy+Math.max(r,10)+22}" text-anchor="middle">${esc(SPACE[p].name[li])}</text></g>`;
       x+=r+extra+gap[i]});
     const W=x+20;
-    return `<svg viewBox="0 0 ${W.toFixed(0)} ${H}" role="img"><rect width="${W.toFixed(0)}" height="${H}" fill="#0b0e22" rx="10"/><g class="org" data-p="sun"><circle cx="-640" cy="${cy}" r="680" fill="#ffb300"/></g>${items}</svg><p class="note">${esc(t.sizeNote)}</p>`}
+    return `<svg viewBox="0 0 ${W.toFixed(0)} ${H}" role="img"><rect width="${W.toFixed(0)}" height="${H}" fill="#0b0e22" rx="10"/>${SPV.mode==='order'?`<circle cx="-640" cy="${cy}" r="680" fill="#ffb300"/>`:`<g class="org" data-p="sun"><circle cx="-640" cy="${cy}" r="680" fill="#ffb300"/></g>`}${items}</svg><p class="note">${esc(t.sizeNote)}</p>`}
   if(SPV.mode==='daynight'){
     /* seen from above the North Pole: the Sun is far bigger than Earth, its light arrives as parallel rays,
        and the globe turns anticlockwise once a day, carrying the marked person into night and back out */
@@ -3531,16 +3596,16 @@ function renderSpace(){const t=TL(),who=SPV.mode==='who'&&whoNow(WHO_SPACE,'spac
   $('#tp-space').innerHTML=modeBar('sp-modes',[['planets','orbit',t.planets],['ball','globe',SPT().ballM],['daynight','sun',t.daynight],['seasons','leaf',t.seasons],['moon','moon',t.moon],['stars','sparkles',SPT().stars],['scale','ruler',SPT().scale],['order','rocket',t.order],['who','smile',t.who]],SPV.mode)+
    `<section class="tstage"><div class="tfig" id="sp-fig">${who?whoFig(who.w,who.v.p,'sp-who'):spaceFigure()}</div><div class="tcard">${who?whoCrd(who.w,who.v.p,'sp-who'):spaceCard()}</div></section>`}
 $('#tp-space').addEventListener('click',e=>{const t=TL();
-  const mb=e.target.closest('#sp-modes button');if(mb){SPV.mode=mb.dataset.v;SPV.sel='';SPV.order=[];renderSpace();return}
-  if(e.target.closest('#sp-again')){SPV.order=[];renderSpace();return}
+  const mb=e.target.closest('#sp-modes button');if(mb){SPV.mode=mb.dataset.v;SPV.sel='';SPV.order=[];SPV.miss=0;renderSpace();return}
+  if(e.target.closest('#sp-again')){SPV.order=[];SPV.miss=0;renderSpace();return}
   const wb=e.target.closest('[data-who]');if(wb){whoTap(WHO_SPACE,'space',+wb.dataset.who,renderSpace,'#tp-space .tcard');return}
   if(e.target.closest('#sp-whon')){whoNext(WHO_SPACE,'space',renderSpace);return}
   if(spxClick(e))return;
   const ph=e.target.closest('[data-ph]');if(ph){SPV.moonSel=+ph.dataset.ph;renderSpace();say('',SPACET.phases[LX()][SPV.moonSel]);return}
   const g=e.target.closest('[data-p]');if(!g)return;const p=g.dataset.p;
   if(SPV.mode==='order'){const want=PLANETS[SPV.order.length];if(!want)return;
-    if(p===want){SPV.order.push(p);say('',SPACE[p].name[LX()]);if(SPV.order.length===8)tStar(3);renderSpace();if(SPV.order.length===8){$('#sp-msg').textContent=t.orderOk;$('#sp-msg').className='msg ok'}}
-    else{const m=$('#sp-msg');m.textContent=t.orderNo;m.className='msg bad'}return}
+    if(p===want){SPV.order.push(p);say('',SPACE[p].name[LX()]);const end=SPV.order.length===8,miss=SPV.miss||0;if(end)tStar(miss?miss>2?1:2:3);renderSpace();if(end){$('#sp-msg').textContent=t.orderOk+(miss?'':' '+ORDT.clean[LX()]);$('#sp-msg').className='msg ok'}}
+    else{SPV.miss=(SPV.miss||0)+1;const m=$('#sp-msg');m.textContent=fill(ORDT.miss[LX()],{x:SPACE[p].name[LX()],n:PLANETS.indexOf(p)+1,k:SPV.order.length+1});m.className='msg bad'}return}
   SPV.sel=p;renderSpace();say('',SPACE[p].name[LX()])});
 /* clicks and the sunlight slider for the added Space views */
 function spxClick(e){const x=SPT();
@@ -3792,6 +3857,7 @@ function hCut(many){if(HALV.anim)return;const to=many?HSTOPS.find(s=>s>HALV.n):H
 $('#tp-matter').addEventListener('click',e=>{if(MV.mode!=='half')return;const b=e.target.closest('button');if(!b)return;
   if(b.dataset.hq){const qi=HALV.n?1:0;if(HALV.p[qi]!=null)return;HALV.p[qi]=+b.dataset.hq;tStar(HALV.p[qi]===1?2:1);hUI();return}
   if(b.id==='h-cut')hCut(false);else if(b.id==='h-many')hCut(true);else if(b.id==='h-again'){HALV.n=0;HALV.p=[null,null];hUI()}});
+const MSORT_YES=['Yes!','Да!','Evet!'];
 /* harder "Sort it!" items, each with the reason shown after the answer; toothpaste counts as either */
 const MSORT_X=[
 {k:'solid',w:["sand","песок","kum"],why:["Sand pours, but each tiny grain keeps its own shape. Sand is lots of tiny solids.","Песок сыплется, но каждая песчинка сохраняет свою форму. Песок — это много крошечных твёрдых тел.","Kum dökülür, ama her minik tane kendi şeklini korur. Kum, bir sürü minik katıdır."]},
@@ -3859,8 +3925,10 @@ function exFigure(){const t=TL(),li=LX(),e=EXP[MV.ex],ph=MV.exPick==null?'ask':M
   return `<div class="exnav">${EXP.map((x,i)=>`<button data-exi="${i}" aria-pressed="${i===MV.ex}" aria-label="${i+1}"${(S.mexp||[]).includes(x.id)?' class="seen"':''}><svg class="ic" aria-hidden="true"><use href="#i-${x.ic}"/></svg></button>`).join('')}</div>`+
    (MV.exZoom?exZoom(e,li):`<svg viewBox="0 0 400 260" role="img" class="exs ${ph}${e.id==='balloon'?' bal':''}">${exScene(e,li)}</svg>`)+
    (MV.exPick!=null?`<button class="pill alt" id="m-exz"><svg class="ic" aria-hidden="true"><use href="#i-${MV.exZoom?'image':'zoom-in'}"/></svg>${esc(MV.exZoom?t.exBack:t.exLook)}</button>`:'')}
+/* the options come in a new order for every try, so "the middle one" is not a rule */
+function exOrder(){const e=EXP[MV.ex];if(MV.exOrdK!==MV.ex||(MV.exPick==null&&MV.exOrdUsed)){MV.exOrdK=MV.ex;MV.exOrdUsed=false;MV.exOrd=shuffle(e.opts.map((_,i)=>i))}if(MV.exPick!=null)MV.exOrdUsed=true;return MV.exOrd}
 function exCard(){const t=TL(),li=LX(),e=EXP[MV.ex],p=MV.exPick;
-  const ch=e.opts.map((o,i)=>`<button data-exo="${i}" ${p!=null?'disabled':''} class="${p!=null&&i===e.ans?'right':p===i?'no':''}">${esc(o[li])}</button>`).join('');
+  const ch=exOrder().map(i=>[e.opts[i],i]).map(([o,i])=>`<button data-exo="${i}" ${p!=null?'disabled':''} class="${p!=null&&i===e.ans?'right':p===i?'no':''}">${esc(o[li])}</button>`).join('');
   return factBox('m-exq','',e.q[li])+`<div class="choices exch">${ch}</div>`+
    (p==null?`<p class="note">${esc(t.exThink)}</p>`:`<div class="msg ${p===e.ans?'ok':'bad'}">${esc(p===e.ans?t.exRight:t.exWrong)}</div>`+factBox('m-exr','',e.res[li]+' '+e.why[li])+`<div class="row"><button class="pill ib" id="m-exn"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="bl">${esc(t.exNext)}</span></button></div>`)}
 /* "Who is right?" in any topic: w is one item, p the pal the child tapped (null before the guess), x the id prefix */
@@ -3877,7 +3945,7 @@ const whoNow=(set,k)=>{const v=WHOV[k]||(WHOV[k]={i:0,p:null});return {v,w:set[v
 function whoTap(set,k,i,render,box){const {v,w}=whoNow(set,k);if(v.p!=null)return;v.p=i;tStar(i===w.ans?2:1);render();
   const m=document.querySelector(box+' .msg');if(m&&innerWidth<900)m.scrollIntoView({behavior:'smooth',block:'center'});say('',w.says[w.ans][LX()])}
 function whoNext(set,k,render){const {v}=whoNow(set,k);v.i=(v.i+1)%set.length;v.p=null;render()}
-function exPick(i){const e=EXP[MV.ex];MV.exPick=i;MV.exGo=true;MV.exZoom=false;S.mexp=S.mexp||[];if(!S.mexp.includes(e.id))S.mexp.push(e.id);tStar(i===e.ans?2:1);renderMatter();if(innerWidth<900)$('#tp-matter .exs').scrollIntoView({behavior:'smooth',block:'center'});
+function exPick(i){const e=EXP[MV.ex];MV.exPick=i;MV.exGo=true;MV.exZoom=false;S.mexp=S.mexp||[];if(!S.mexp.includes(e.id)){S.mexp.push(e.id);tStar(i===e.ans?2:1)}renderMatter();if(innerWidth<900)$('#tp-matter .exs').scrollIntoView({behavior:'smooth',block:'center'});
   clearTimeout(MV.exT);MV.exT=setTimeout(()=>{MV.exGo=false},3200)}
 
 function renderMatter(){const t=TL(),li=LX();
@@ -3887,7 +3955,7 @@ function renderMatter(){const t=TL(),li=LX();
 function mSetTemp(v){MV.goal=Math.max(-30,Math.min(130,v));
   if(!MV.ph){const had=MV.chg;MV.chg=[];mAdvance();if(!MV.ph)MV.chg=had}
   mUI()}
-function mNewSort(){const pool=[];['solid','liquid','gas'].forEach(k=>MATTER[k].ex[LX()].forEach(w=>pool.push({w,k})));MSORT_X.forEach(x=>pool.push({w:x.w[LX()],k:x.k,why:x.why[LX()]}));let q;do q=pick(pool);while(MV.sortQ&&q.w===MV.sortQ.w);MV.sortQ=q}
+function mNewSort(){const pool=[];['solid','liquid','gas'].forEach(k=>MATTER[k].ex[LX()].forEach(w=>pool.push({w,k,why:MATTER[k].easy[LX()].split(/(?<=[.!?])\s/)[0]})));MSORT_X.forEach(x=>pool.push({w:x.w[LX()],k:x.k,why:x.why[LX()]}));let q;do q=pick(pool);while(MV.sortQ&&q.w===MV.sortQ.w);MV.sortQ=q}
 $('#tp-matter').addEventListener('click',e=>{const t=TL();
   const mb=e.target.closest('#m-modes button');if(mb){MV.mode=mb.dataset.v;MV.sel='';if(MV.mode==='sort')mNewSort();renderMatter();return}
   const b=e.target.closest('button');
@@ -3900,7 +3968,7 @@ $('#tp-matter').addEventListener('click',e=>{const t=TL();
   if(b&&b.id==='m-heat'){mSetTemp(MV.goal+10);return}if(b&&b.id==='m-cool'){mSetTemp(MV.goal-10);return}
   if(b&&b.id==='m-sn'){mNewSort();renderMatter();return}
   if(b&&b.dataset.ms){const q=MV.sortQ,ks=[].concat(q.k),ok=ks.includes(b.dataset.ms),m=$('#m-smsg');document.querySelectorAll('#m-sch button').forEach(x=>{x.disabled=true;x.classList.toggle('right',ks.includes(x.dataset.ms))});
-    if(ok){m.textContent=t.yes;m.className='msg ok';tStar(1)}else{b.classList.add('no');m.textContent=ks.map(k=>MATTER[k].name[LX()]).join(' / ');m.className='msg bad'}
+    if(ok){m.textContent=MSORT_YES[LX()];m.className='msg ok';tStar(1)}else{b.classList.add('no');m.textContent=ks.map(k=>MATTER[k].name[LX()]).join(' / ');m.className='msg bad'}
     if(q.why){m.insertAdjacentHTML('afterend',factBox('m-swhy','',q.why)+`<div class="row"><button class="pill ib" id="m-sn"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="bl">${esc(t.exNext)}</span></button></div>`);return}
     setTimeout(()=>{mNewSort();renderMatter()},1700);return}
   const c=e.target.closest('[data-cy]');if(c){MV.sel=c.dataset.cy;renderMatter();say('',CYCLE[MV.sel].name[LX()])}});
@@ -3958,7 +4026,27 @@ function renderBody(){const t=TL(),who=BV.mode==='who'&&whoNow(WHO_BODY,'body');
 const BX={en:{bjob:'Find by job',jobYes:'Yes! That is: {x}.'},ru:{bjob:'Найди по работе',jobYes:'Да! Это: {x}.'},tr:{bjob:'Görevinden bul',jobYes:'Evet! Bu: {x}.'}};
 function bJobCard(){const t=TL(),q=BJOB[BV.find][LX()];
   return `<div class="bfbar"><div class="prompt"><div class="bjq">${esc(q)}</div></div><button class="pill alt ib" id="b-next"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="bl">${esc(t.next)}</span></button><button class="fexit" id="b-fexit" aria-label="${esc(L().back)}">✕</button></div><div class="msg" id="b-msg"></div>`}
-function bNewFind(){let q;do q=pick(ORGS_B);while(q===BV.find);BV.find=q}
+function bNewFind(){clearTimeout(BV.ft);BV.find=findPick('b-'+BV.mode,ORGS_B,BV.find);BV.tries=0;BV.lock=false}
+/* what each part of the body does, one sentence: said after a right find, and after a wrong tap in Find by job */
+const BWHY={
+brain:["It thinks, remembers and tells your body what to do.","Он думает, помнит и говорит телу, что делать.","Düşünür, hatırlar ve vücuduna ne yapacağını söyler."],
+heart:["It pumps blood round your body.","Оно гонит кровь по всему телу.","Kanı bütün vücuduna pompalar."],
+lungs:["They take oxygen from the air and pass it into your blood.","Они берут кислород из воздуха и передают его в кровь.","Havadaki oksijeni alıp kanına geçirirler."],
+stomach:["It squeezes and mixes food into mush.","Он сжимает и перемешивает еду в кашицу.","Yemeği sıkıp karıştırarak lapa hâline getirir."],
+intestines:["They pass bits of food into your blood.","Он передаёт кусочки еды в кровь.","Besin parçalarını kanına geçirir."],
+liver:["It stores energy and cleans your blood.","Она хранит энергию и очищает кровь.","Enerji depolar ve kanını temizler."],
+kidneys:["They clean your blood and make pee.","Они очищают кровь и делают мочу.","Kanını temizler ve çiş yaparlar."],
+bones:["It holds you up and protects what is inside you.","Он держит тело и защищает то, что внутри.","Seni dik tutar ve içindekileri korur."],
+muscles:["They pull your bones so you can move.","Они тянут кости, чтобы ты мог двигаться.","Hareket edebilmen için kemiklerini çekerler."],
+skin:["It keeps germs and water out and feels every touch.","Она не пускает внутрь микробов и воду и чувствует прикосновения.","Mikropları ve suyu dışarıda tutar, her dokunuşu hisseder."],
+eyes:["They catch light so you can see.","Они ловят свет, чтобы ты видел.","Görebilmen için ışığı yakalarlar."],
+ears:["They catch sounds so you can hear.","Они ловят звуки, чтобы ты слышал.","Duyabilmen için sesleri yakalarlar."],
+vessels:["They carry blood all over your body.","По ним кровь бежит по всему телу.","Kanı bütün vücuduna taşırlar."],
+foodpipe:["It takes food from your mouth to your stomach.","По нему еда идёт изо рта в желудок.","Yemeği ağzından midene götürür."],
+windpipe:["It takes air to your lungs.","По ней воздух идёт в лёгкие.","Havayı akciğerlerine götürür."],
+nerves:["They carry messages between your brain and your body.","Они несут сообщения между мозгом и телом.","Beyninle vücudun arasında mesaj taşırlar."],
+bladder:["It holds pee until you go to the toilet.","Он хранит мочу, пока ты не сходишь в туалет.","Tuvalete gidene kadar çişi tutar."]};
+function bShow(id){const svg=$('#tp-body .bart svg');if(!svg)return;svg.classList.add('focus');svg.querySelectorAll('.org').forEach(g=>g.classList.toggle('sel',g.dataset.b===id));const s=svg.querySelector(`.org[data-b="${id}"]`);if(s&&id!=='skin')svg.appendChild(s)}
 $('#tp-body').addEventListener('click',e=>{const t=TL();
   const mb=e.target.closest('#b-modes button');if(mb){BV.mode=mb.dataset.v;BV.sel='';if(BV.mode==='find'||BV.mode==='job')bNewFind();renderBody();
     if((BV.mode==='find'||BV.mode==='job')&&narrow())$('#tp-body .bfind').scrollIntoView({block:'start',behavior:'smooth'});return}
@@ -3971,7 +4059,11 @@ $('#tp-body').addEventListener('click',e=>{const t=TL();
   if(b&&b.id==='b-fexit'){BV.mode='organs';renderBody();scrollTo(0,0);return}
   if(b&&b.dataset.bs){BV.sel=b.dataset.bs;renderBody();say('',BODY[BV.sel].name[LX()]);return}
   const g=e.target.closest('[data-b]');if(!g)return;const id=g.dataset.b;
-  if(BV.mode==='find'||BV.mode==='job'){const m=$('#b-msg');if(id===BV.find){tStar(1);m.textContent=BV.mode==='job'?fill(BX[S.lang].jobYes,{x:BODY[id].name[LX()]}):t.yes;m.className='msg ok';say('',BODY[id].name[LX()]);setTimeout(()=>{bNewFind();renderBody()},1500)}else{m.textContent=fill(t.no,{x:BODY[id].name[LX()]});m.className='msg bad'}return}
+  if(BV.mode==='find'||BV.mode==='job'){if(BV.lock)return;const m=$('#b-msg'),li=LX(),nb=k=>BODY[k].name[li],again=()=>{if(BV.mode==='find'||BV.mode==='job'){bNewFind();renderBody()}};
+    if(id===BV.find){BV.lock=true;if(!BV.tries)tStar(1);m.textContent=fill(BX[S.lang].jobYes,{x:nb(id)})+' '+BWHY[id][li];m.className='msg ok';say('',nb(id));BV.ft=setTimeout(again,readMs(m.textContent))}
+    else{BV.tries++;
+      if(BV.tries>=2){BV.lock=true;findLater('b-'+BV.mode,BV.find);m.textContent=fill(FBT.shown[li],{x:nb(BV.find)});bShow(BV.find);BV.ft=setTimeout(again,readMs(m.textContent)+800)}
+      else m.textContent=BV.mode==='job'?fill(FBT.bJobNo[li],{x:nb(id),j:BWHY[id][li]}):fill(FBT.bNo[li],{x:nb(id),c:(DUBODY[BV.find]||BWHY[BV.find])[li]});m.className='msg bad'}return}
   BV.mode='organs';BV.sel=id;renderBody();say('',BODY[id].name[LX()])});
 
 Object.assign(TOPIC_RENDER,{zoom:renderZoom,space:renderSpace,matter:renderMatter,body:renderBody});
@@ -3995,7 +4087,10 @@ const PL=()=>PST[S.lang];
 const ABC={en:'ABCDEFGHIJKLMNOPRSTUVWY',ru:'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ',tr:'ABCÇDEFGHIİJKLMNOÖPRSŞTUÜVYZ'};
 const UP=w=>w.toLocaleUpperCase({en:'en',ru:'ru',tr:'tr'}[S.lang]);
 function maskName(text,word){const stem=word.slice(0,Math.max(3,word.length-2)).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-  return text.replace(new RegExp('(^|[^\\p{L}])('+stem+')\\p{L}*','giu'),'$1…')}
+  const out=text.replace(new RegExp('(^|[^\\p{L}])('+stem+')\\p{L}*','giu'),'$1…');if(out!==text)UNMASK.set(out,text);return out}
+/* a solved word's clue is shown again with the word in it, so the fact is read once more */
+const UNMASK=new Map();
+const clueOf=w=>!w.done?w.clues[0]:UNMASK.get(w.clues[0])||w.w+': '+w.clues[0];
 /* every answer: a word from the app, a category, and clues from hardest to easiest */
 function puzzlePool(){
   const l=S.lang,li=LX(),p=PL(),out=[],seen=new Set(),ok=w=>/^\p{L}{3,9}$/u.test(w);
@@ -4062,7 +4157,7 @@ function renderCross(){
   const arrow=(dir,ic)=>`<button class="xnav" data-step="${dir}" aria-label="${dir}"><svg class="ic" aria-hidden="true"><use href="#i-${ic}"/></svg></button>`;
   const dock=all?`<div class="prompt"><div class="word">${esc(p.allDone)}</div><button class="pill ib" id="pz-new"><svg class="ic" aria-hidden="true"><use href="#i-refresh-cw"/></svg><span class="bl">${esc(p.newP)}</span></button></div>`:
    `<div class="xbar">${arrow(-1,'chevron-left')}<div class="xclueb"><span class="qp">${sel.num} · ${esc(sel.d?p.down:p.across)} · ${sel.W.length}</span>
-      <div class="words xclue" id="pz-clue" data-text="${esc(sel.clues[0])}">${wordsHTML(sel.clues[0])}</div>${hintTxt?`<ol class="xh">${hintTxt}</ol>`:''}</div>${arrow(1,'chevron-right')}</div>
+      <div class="words xclue" id="pz-clue" data-text="${esc(clueOf(sel))}">${wordsHTML(clueOf(sel))}</div>${hintTxt?`<ol class="xh">${hintTxt}</ol>`:''}</div>${arrow(1,'chevron-right')}</div>
     ${sel.done?'':`<div class="bank xbank">${(PZ.bank||[]).map((ch,i)=>`<button data-ch="${i}">${esc(ch)}</button>`).join('')}<button data-del="1" aria-label="⌫"><svg class="ic" aria-hidden="true"><use href="#i-delete"/></svg></button></div>`}
     <div class="xtools"><button class="along" data-along="pz-clue"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>${esc(L().along)}</span></button>${sel.done?'':`<button class="pill alt" id="pz-hint" ${sel.hint>=3?'disabled':''}><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg>${esc(p.hint)}${sel.hint?' · '+sel.hint+'/3':''}</button>`}<span class="msg ${PZ.ok?'ok':'bad'}">${esc(PZ.msg)}</span></div>`;
   $('#pz-body').innerHTML=`<section class="tstage xstage"><div class="tfig"><div class="xgrid" style="--cols:${PZ.cols}">${g}</div></div>
@@ -4082,12 +4177,12 @@ function crossInput(ch){const w=PZ.words[PZ.sel];if(!w||w.done)return;const ks=w
   let k=PZ.cur&&ks.includes(PZ.cur)&&!isLock(PZ.cur)?PZ.cur:firstEmpty(w);if(!k)return;PZ.cells[k]=ch;PZ.bad=null;PZ.msg='';
   const i=ks.indexOf(k),nx=ks.slice(i+1).find(x=>!PZ.cells[x]&&!isLock(x))||ks.find(x=>!PZ.cells[x]&&!isLock(x))||ks.slice(i+1).find(x=>!isLock(x))||k;PZ.cur=nx;
   if(ks.every(x=>PZ.cells[x])){const got=ks.map(x=>PZ.cells[x]).join('');
-    if(got===w.W){w.done=true;ks.forEach(x=>PZ.cells['L'+x]=1);tStar(Math.max(1,3-w.hint));PZ.msg=PL().solved;PZ.ok=true;say('',w.w);
+    if(got===w.W){w.done=true;ks.forEach(x=>PZ.cells['L'+x]=1);tStar(Math.max(1,3-w.hint-(w.miss||0)));PZ.msg=PL().solved;PZ.ok=true;say('',w.w);
       PZ.words.forEach(o=>{if(!o.done&&wCells(o).every(x=>isLock(x))){o.done=true}});
       renderPuzzles();const o=clueOrder(),j=o.indexOf(PZ.sel),next=[...o.slice(j+1),...o.slice(0,j)].find(x=>!PZ.words[x].done);
-      if(next!==undefined)setTimeout(()=>{if(PZ.words[next]&&!PZ.words[next].done){selWord(next,null,true);renderPuzzles()}},1200);return}
+      if(next!==undefined)setTimeout(()=>{if(PZ.words[next]&&!PZ.words[next].done&&PZ.words[PZ.sel]===w){selWord(next,null,true);renderPuzzles()}},readMs(clueOf(w)));return}
     /* only the wrong letters turn red and are taken away, right ones stay */
-    PZ.bad=new Set(ks.filter((x,j)=>PZ.cells[x]!==w.W[j]));PZ.msg=PL().tryAgain;PZ.ok=false;renderPuzzles();
+    w.miss=(w.miss||0)+1;PZ.bad=new Set(ks.filter((x,j)=>PZ.cells[x]!==w.W[j]));PZ.msg=PL().tryAgain;PZ.ok=false;renderPuzzles();
     setTimeout(()=>{if(!PZ.bad)return;PZ.bad.forEach(x=>delete PZ.cells[x]);PZ.cur=ks.find(x=>PZ.bad.has(x));PZ.bad=null;renderPuzzles()},900);return}
   renderPuzzles()}
 function crossDel(){const w=PZ.words[PZ.sel];if(!w||w.done)return;const ks=wCells(w);PZ.bad=null;
@@ -4180,7 +4275,7 @@ function newMB(){const pool=S.sci?MB_EASY.concat(MB_SCI):MB_EASY;
   if(!bag.length){const built=S.mols||[],todo=shuffle(pool.filter(f=>!built.includes(f))),rest=shuffle(pool.filter(f=>built.includes(f)));bag=todo.concat(rest);
     if(MB.goal&&bag.length>1&&bag[0]===MB.goal.f)bag.push(bag.shift())}
   const f=bag.shift();S.mbBag=bag;save();
-  MB.goal=MOLS.concat(METALS).find(m=>m.f===f);MB.tray={};MB.done=false;MB.showF=false;
+  MB.goal=MOLS.concat(METALS).find(m=>m.f===f);MB.tray={};MB.done=false;MB.showF=false;MB.peek=false;
   const need=Object.keys(parseF(f)),extra=MB.goal.metal?shuffle(['Au','Ag','Cu','Al','Fe'].filter(e=>e!==MB.goal.metal)).slice(0,2).concat(shuffle(['O','C','S']).slice(0,1)):shuffle(['H','C','N','O','Cl','Na','S'].filter(e=>!need.includes(e))).slice(0,Math.max(2,5-need.length));
   MB.pal=shuffle(need.concat(extra));renderMB()}
 function renderMB(){
@@ -4196,7 +4291,7 @@ function renderMB(){
   if(box.dataset.k!==k){box.dataset.k=k;renderWords(box,g.d[S.lang]);
     $('#m-along').innerHTML=`<button class="along" data-along="m-words"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>${esc(t.along)}</span></button>`}
   if(ok){m.textContent=t.goalDone.split(/[!.]/)[0]+'!';m.className='bmsg ok';showMol(g);
-    if(!MB.done){MB.done=true;S.stars+=2;if(!S.mols.includes(g.f))S.mols.push(g.f);save();progress();toast('★ +2');say('',m.textContent+' '+g.n[S.lang])}}
+    if(!MB.done){MB.done=true;const n=MB.peek?1:2;S.stars+=n;if(!S.mols.includes(g.f))S.mols.push(g.f);save();progress();toast('★ +'+n);say('',m.textContent+' '+g.n[S.lang])}}
   else{const over=tr.find(([e,n])=>!need[e]||n>need[e]);m.textContent=over?fill(t.tooMany,{x:nm(zOf(over[0]))}):'';m.className='bmsg';drawLoose()}
   {const pool=S.sci?MB_EASY.concat(MB_SCI):MB_EASY;$('#m-goalL').textContent=t.molGoal+' · '+pool.filter(f=>(S.mols||[]).includes(f)).length+'/'+pool.length}
 }
@@ -4212,7 +4307,7 @@ function drawLoose(tray=MB.tray,title=MB.goal.n[S.lang]+' ?'){
 }
 $('#m-pal').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||MB.done)return;const a=b.dataset.a;if((MB.tray[a]||0)<16){MB.tray[a]=(MB.tray[a]||0)+1;renderMB()}});
 $('#m-tray').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b||MB.done)return;MB.tray[b.dataset.r]--;renderMB()});
-$('#m-formula').onclick=()=>{MB.showF=!MB.showF;renderMB()};
+$('#m-formula').onclick=()=>{MB.showF=!MB.showF;if(MB.showF&&!MB.done)MB.peek=true;renderMB()};
 $('#m-new').onclick=newMB;
 
 /* ---------- find it at home ---------- */
@@ -4230,6 +4325,7 @@ $('#h-new').onclick=newHunt;
 
 /* ---------- which is heavier ---------- */
 const HV={a:0,b:0,ans:0,th:0};
+const HVT=["Yes! {x} is heavier.","Да! {x} тяжелее.","Evet! {x} daha ağır."];
 function openHeavy(){showPanel('heavy',false);if(!HV.a)newHeavy();else renderHeavy()}
 function newHeavy(){let a,b;const pool=S.sci?SYM.map((_,i)=>i+1).filter(z=>z!==43&&z!==61&&(z<84||z>=90&&z<=92)):POOL;
   if(S.sci&&Math.random()<.3)[a,b]=[[18,19],[27,28],[52,53],[90,91]][Math.floor(Math.random()*4)];
@@ -4245,7 +4341,7 @@ function renderHeavy(){const t=L(),svg=$('#w-svg');svg.innerHTML=scaleSVG(HV.th)
 function tilt(to){const from=HV.th,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/700),e=1-Math.pow(1-k,3);HV.th=from+(to-from)*e;$('#w-svg').innerHTML=scaleSVG(HV.th);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 $('#w-pick').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b||HV.ans)return;const z=+b.dataset.w,o=z===HV.a?HV.b:HV.a,t=L(),m=$('#w-msg');
   const heavy=+MASS[z-1]>+MASS[o-1];HV.ans=z;S.heavy[heavy?0:1]++;
-  if(heavy){S.stars+=1;const y=t.yes;m.textContent=y[Math.floor(Math.random()*y.length)]+(z<o?' '+t.surprise:'');m.className='bmsg ok';progress()}
+  if(heavy){S.stars+=1;m.textContent=fill(HVT[{en:0,ru:1,tr:2}[S.lang]],{x:nm(z)})+(z<o?' '+t.surprise:'');m.className='bmsg ok';progress()}
   else{m.textContent=t.heavyNo+(o<z?' '+t.surprise:'');m.className='bmsg'}
   save();renderHeavy();tilt(+MASS[HV.b-1]>+MASS[HV.a-1]?.17:-.17)});
 $('#w-next').onclick=newHeavy;
